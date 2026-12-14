@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS public.registration_types (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+DROP TRIGGER IF EXISTS trg_registration_types_updated_at ON public.registration_types;
 CREATE TRIGGER trg_registration_types_updated_at
   BEFORE UPDATE ON public.registration_types
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -48,6 +49,7 @@ CREATE TABLE IF NOT EXISTS public.registration_forms (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+DROP TRIGGER IF EXISTS trg_registration_forms_updated_at ON public.registration_forms;
 CREATE TRIGGER trg_registration_forms_updated_at
   BEFORE UPDATE ON public.registration_forms
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -91,6 +93,7 @@ CREATE INDEX IF NOT EXISTS idx_registrations_type ON public.registrations(regist
 CREATE INDEX IF NOT EXISTS idx_registrations_phone ON public.registrations(phone);
 CREATE INDEX IF NOT EXISTS idx_registrations_created_at ON public.registrations(created_at DESC);
 
+DROP TRIGGER IF EXISTS trg_registrations_updated_at ON public.registrations;
 CREATE TRIGGER trg_registrations_updated_at
   BEFORE UPDATE ON public.registrations
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -115,6 +118,7 @@ CREATE TABLE IF NOT EXISTS public.event_tickets (
 CREATE INDEX IF NOT EXISTS idx_event_tickets_reg_id ON public.event_tickets(registration_id);
 CREATE INDEX IF NOT EXISTS idx_event_tickets_status ON public.event_tickets(status);
 
+DROP TRIGGER IF EXISTS trg_event_tickets_updated_at ON public.event_tickets;
 CREATE TRIGGER trg_event_tickets_updated_at
   BEFORE UPDATE ON public.event_tickets
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -185,47 +189,64 @@ ALTER TABLE public.website_seo ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_notifications ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies
+DROP POLICY IF EXISTS "Public reads enabled registration_types" ON public.registration_types;
 CREATE POLICY "Public reads enabled registration_types" ON public.registration_types
   FOR SELECT USING (is_enabled = true OR public.has_any_role(ARRAY['admin', 'registration_manager']));
+DROP POLICY IF EXISTS "Admin manages registration_types" ON public.registration_types;
 CREATE POLICY "Admin manages registration_types" ON public.registration_types
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'registration_manager']))
   WITH CHECK (public.has_any_role(ARRAY['admin', 'registration_manager']));
 
+DROP POLICY IF EXISTS "Public reads published forms" ON public.registration_forms;
 CREATE POLICY "Public reads published forms" ON public.registration_forms
   FOR SELECT USING (status = 'published' OR public.has_any_role(ARRAY['admin', 'registration_manager', 'content_editor']));
+DROP POLICY IF EXISTS "Staff manages forms" ON public.registration_forms;
 CREATE POLICY "Staff manages forms" ON public.registration_forms
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'registration_manager']))
   WITH CHECK (public.has_any_role(ARRAY['admin', 'registration_manager']));
 
+DROP POLICY IF EXISTS "Public reads versions of published forms" ON public.registration_form_versions;
 CREATE POLICY "Public reads versions of published forms" ON public.registration_form_versions
   FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Staff manages form versions" ON public.registration_form_versions;
 CREATE POLICY "Staff manages form versions" ON public.registration_form_versions
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'registration_manager']))
   WITH CHECK (public.has_any_role(ARRAY['admin', 'registration_manager']));
 
+DROP POLICY IF EXISTS "Staff manages registrations" ON public.registrations;
 CREATE POLICY "Staff manages registrations" ON public.registrations
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'registration_manager', 'payment_manager']))
   WITH CHECK (public.has_any_role(ARRAY['admin', 'registration_manager', 'payment_manager']));
 
+DROP POLICY IF EXISTS "Staff reads event_tickets" ON public.event_tickets;
 CREATE POLICY "Staff reads event_tickets" ON public.event_tickets
   FOR SELECT USING (public.has_any_role(ARRAY['admin', 'registration_manager', 'payment_manager', 'checkin_staff']));
+DROP POLICY IF EXISTS "Staff manages event_tickets" ON public.event_tickets;
 CREATE POLICY "Staff manages event_tickets" ON public.event_tickets
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'registration_manager', 'payment_manager']))
   WITH CHECK (public.has_any_role(ARRAY['admin', 'registration_manager', 'payment_manager']));
 
+DROP POLICY IF EXISTS "Checkin staff manages ticket_checkin_logs" ON public.ticket_checkin_logs;
 CREATE POLICY "Checkin staff manages ticket_checkin_logs" ON public.ticket_checkin_logs
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'checkin_staff']))
   WITH CHECK (public.has_any_role(ARRAY['admin', 'checkin_staff']));
 
+DROP POLICY IF EXISTS "Public reads website CMS" ON public.website_pages;
 CREATE POLICY "Public reads website CMS" ON public.website_pages FOR SELECT USING (is_published = true OR public.has_any_role(ARRAY['admin', 'content_editor']));
+DROP POLICY IF EXISTS "Editors manage website_pages" ON public.website_pages;
 CREATE POLICY "Editors manage website_pages" ON public.website_pages FOR ALL USING (public.has_any_role(ARRAY['admin', 'content_editor'])) WITH CHECK (public.has_any_role(ARRAY['admin', 'content_editor']));
 
+DROP POLICY IF EXISTS "Public reads website_navigation" ON public.website_navigation;
 CREATE POLICY "Public reads website_navigation" ON public.website_navigation FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Editors manage website_navigation" ON public.website_navigation;
 CREATE POLICY "Editors manage website_navigation" ON public.website_navigation FOR ALL USING (public.has_any_role(ARRAY['admin', 'content_editor'])) WITH CHECK (public.has_any_role(ARRAY['admin', 'content_editor']));
 
+DROP POLICY IF EXISTS "Public reads website_seo" ON public.website_seo;
 CREATE POLICY "Public reads website_seo" ON public.website_seo FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Editors manage website_seo" ON public.website_seo;
 CREATE POLICY "Editors manage website_seo" ON public.website_seo FOR ALL USING (public.has_any_role(ARRAY['admin', 'content_editor'])) WITH CHECK (public.has_any_role(ARRAY['admin', 'content_editor']));
 
+DROP POLICY IF EXISTS "Staff reads admin_notifications" ON public.admin_notifications;
 CREATE POLICY "Staff reads admin_notifications" ON public.admin_notifications
   FOR ALL USING (public.has_any_role(ARRAY['admin', 'content_editor', 'registration_manager', 'payment_manager', 'checkin_staff']))
   WITH CHECK (public.has_any_role(ARRAY['admin']));
