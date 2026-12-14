@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #244D38;
+  --color-forest-dark: #173325;
+  --color-sage: #6F9569;
+  --color-ivory: #F4F0E5;
+  --color-beige: #E9E1D2;
+  --color-gold: #D9B86C;
+  --color-gold-dark: #B69243;
+  --color-terracotta: #9C523B;
+  --color-ink: #202820;
+  --color-muted: #5F665C;
+  --color-white: #FFFFFF;
+
+  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F0E5;
+    color: #202820;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F0E5;
+    color: #202820;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.editorial-grid-pattern {
+  background-image: linear-gradient(to right, rgba(36, 77, 56, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 77, 56, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
