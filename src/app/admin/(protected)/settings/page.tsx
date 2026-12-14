@@ -1,7 +1,14 @@
 import { requireStaffRole } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { updateEventSettingsAction } from "@/features/admin/actions";
+import {
+  updateEventSettingsAction,
+  updatePaymentConfigAction,
+} from "@/features/admin/actions";
 import { updateBuffetTicketTypeAction } from "@/features/admin/cms-actions";
+import {
+  normalizePaymentConfig,
+  VIETQR_BANKS,
+} from "@/lib/payments/vietqr";
 
 export default async function AdminSettingsPage() {
   await requireStaffRole(["admin"]);
@@ -15,6 +22,7 @@ export default async function AdminSettingsPage() {
     buffet_reg_open: boolean;
     runner_reg_open: boolean;
     show_buffet_prices: boolean;
+    payment_config: Record<string, unknown> | null;
   } | null = null;
 
   let ticketTypes: Array<{
@@ -34,6 +42,8 @@ export default async function AdminSettingsPage() {
     settings = setRes.data;
     ticketTypes = ttRes.data ?? [];
   }
+
+  const payConfig = normalizePaymentConfig(settings?.payment_config);
 
   return (
     <div className="space-y-8">
@@ -142,6 +152,93 @@ export default async function AdminSettingsPage() {
           className="cursor-pointer bg-forest px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white hover:bg-forest-dark"
         >
           Lưu cấu hình sự kiện
+        </button>
+      </form>
+
+      {/* Bank Account & VietQR Configuration */}
+      <form
+        action={updatePaymentConfigAction}
+        className="max-w-2xl space-y-5 border border-forest/15 bg-white p-6 text-ink sm:p-8"
+      >
+        <div>
+          <h2 className="font-serif text-xl font-semibold">
+            Cấu hình Tài khoản Ngân hàng (VietQR) & Sức chứa Buffet
+          </h2>
+          <p className="mt-1 text-xs text-muted">
+            Thay đổi ngân hàng, số tài khoản, tên chủ tài khoản hoặc tổng số
+            suất Buffet bất cứ lúc nào.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider">
+              Ngân hàng (Mã VietQR) *
+            </label>
+            <select
+              name="bankId"
+              defaultValue={payConfig.bank_id}
+              className="mt-1.5 w-full border border-forest/20 px-3 py-2.5 text-sm"
+            >
+              {VIETQR_BANKS.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.id} — {b.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider">
+              Tên hiển thị Ngân hàng *
+            </label>
+            <input
+              name="bankName"
+              required
+              defaultValue={payConfig.bank_name}
+              className="mt-1.5 w-full border border-forest/20 px-3 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider">
+              Số tài khoản *
+            </label>
+            <input
+              name="accountNumber"
+              required
+              defaultValue={payConfig.account_number}
+              className="mt-1.5 w-full border border-forest/20 px-3 py-2.5 font-mono text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider">
+              Tên chủ tài khoản (Không dấu) *
+            </label>
+            <input
+              name="accountName"
+              required
+              defaultValue={payConfig.account_name}
+              className="mt-1.5 w-full border border-forest/20 px-3 py-2.5 text-sm uppercase"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider">
+              Tổng sức chứa Buffet tối đa (số suất, để trống hoặc 0 nếu không giới hạn)
+            </label>
+            <input
+              name="buffetMaxCapacity"
+              type="number"
+              min={0}
+              defaultValue={payConfig.buffet_max_capacity ?? 400}
+              className="mt-1.5 w-full border border-forest/20 px-3 py-2.5 text-sm"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          className="cursor-pointer bg-forest px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white hover:bg-forest-dark"
+        >
+          Lưu thông tin tài khoản VietQR
         </button>
       </form>
 

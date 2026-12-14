@@ -57,6 +57,11 @@ export function SiteFooter() {
                   Thư viện hình ảnh
                 </Link>
               </li>
+              <li>
+                <Link href="/tickets/lookup" className="hover:text-gold">
+                  Tra cứu vé Buffet QR
+                </Link>
+              </li>
             </ul>
           </div>
 

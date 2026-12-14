@@ -188,3 +188,50 @@ export async function updateUserRoleAction(formData: FormData) {
 
   revalidatePath("/admin/users");
 }
+
+export async function updatePaymentConfigAction(formData: FormData) {
+  const session = await requireStaffRole(["admin"]);
+  const admin = createSupabaseAdminClient();
+  if (!admin) return;
+
+  const { data: current } = await admin
+    .from("event_settings")
+    .select("id")
+    .limit(1)
+    .single();
+  if (!current) return;
+
+  const bankId = String(formData.get("bankId") ?? "MB").trim();
+  const bankName = String(formData.get("bankName") ?? "MB Bank").trim();
+  const accountNumber = String(formData.get("accountNumber") ?? "").trim();
+  const accountName = String(formData.get("accountName") ?? "").trim();
+  const maxCapRaw = Number(formData.get("buffetMaxCapacity") ?? 0);
+
+  if (!accountNumber || !accountName) return;
+
+  const paymentConfig = {
+    mode: "manual_bank",
+    is_configured: true,
+    bank_id: bankId,
+    bank_name: bankName,
+    account_number: accountNumber,
+    account_name: accountName,
+    buffet_max_capacity: maxCapRaw > 0 ? maxCapRaw : null,
+  };
+
+  await admin
+    .from("event_settings")
+    .update({ payment_config: paymentConfig })
+    .eq("id", current.id);
+
+  await writeAuditLog({
+    actorId: session.userId,
+    action: "update_payment_config",
+    entityType: "event_settings",
+    entityId: current.id,
+    newData: paymentConfig,
+  });
+
+  revalidatePath("/admin/settings");
+  revalidatePath("/register/buffet");
+}

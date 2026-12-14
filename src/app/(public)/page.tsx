@@ -239,9 +239,9 @@ export default function HomePage() {
                   Giá vé chính thức: 399.000 VNĐ / người
                 </p>
                 <p className="mt-1.5">
-                  Chính sách vé trẻ em, sức chứa và tài khoản thanh toán chính
-                  thức sẽ được hiển thị khi hoàn tất đối soát. Mỗi vé điện tử
-                  được cấp mã QR riêng biệt để check-in an toàn.
+                  Đặt vé trực tuyến và thanh toán nhanh qua mã VietQR (MB Bank).
+                  Mỗi vé đã đối soát được cấp mã QR riêng biệt và có thể tra cứu
+                  lại bất cứ lúc nào.
                 </p>
               </div>
 

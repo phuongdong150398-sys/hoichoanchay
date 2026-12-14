@@ -3,6 +3,7 @@ import { randomBytes } from "crypto";
 import { buffetOrderSchema } from "@/lib/validation/registrations";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { normalizePaymentConfig } from "@/lib/payments/vietqr";
 
 function generateOrderCode(): string {
   return `VFF27-${randomBytes(3).toString("hex").toUpperCase()}`;
@@ -58,6 +59,50 @@ export async function POST(request: NextRequest) {
         },
         { status: 403 }
       );
+    }
+
+    const paymentConfig = normalizePaymentConfig(
+      settings.payment_config as Record<string, unknown> | undefined
+    );
+
+    const requestedTotalQty =
+      parsed.data.adultQuantity + parsed.data.childQuantity;
+
+    // Enforce Buffet max capacity (counting pending_payment + paid orders)
+    if (paymentConfig.buffet_max_capacity) {
+      const { data: activeOrders } = await admin
+        .from("buffet_orders")
+        .select("id")
+        .in("status", ["pending_payment", "paid"]);
+
+      const activeIds = (activeOrders ?? []).map((o) => o.id);
+      let reservedCount = 0;
+      if (activeIds.length > 0) {
+        const { data: activeItems } = await admin
+          .from("buffet_order_items")
+          .select("quantity")
+          .in("order_id", activeIds);
+        reservedCount = (activeItems ?? []).reduce(
+          (sum, it) => sum + (it.quantity || 0),
+          0
+        );
+      }
+
+      const remaining = Math.max(
+        0,
+        paymentConfig.buffet_max_capacity - reservedCount
+      );
+      if (requestedTotalQty > remaining) {
+        return NextResponse.json(
+          {
+            error:
+              remaining === 0
+                ? "Đại tiệc Buffet 40 món đã hết suất. Xin cảm ơn bạn đã quan tâm!"
+                : `Số suất Buffet còn lại chỉ còn ${remaining} vé.`,
+          },
+          { status: 409 }
+        );
+      }
     }
 
     const { data: ticketTypes } = await admin
@@ -151,10 +196,11 @@ export async function POST(request: NextRequest) {
       {
         ok: true,
         orderCode: order.order_code,
+        customerPhone: parsed.data.phone,
         totalAmountVnd: order.total_amount_vnd,
         status: order.status,
         message:
-          "Đơn đặt vé đang chờ xác nhận thanh toán. Vé điện tử QR chỉ được phát hành sau khi thanh toán được đối soát.",
+          "Đơn đặt vé đang chờ thanh toán VietQR. Vé điện tử QR sẽ được cấp ngay sau khi đối soát.",
       },
       { status: 201 }
     );
