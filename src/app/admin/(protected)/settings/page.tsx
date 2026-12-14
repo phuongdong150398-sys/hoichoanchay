@@ -1,6 +1,7 @@
 import { requireStaffRole } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { updateEventSettingsAction } from "@/features/admin/actions";
+import { updateBuffetTicketTypeAction } from "@/features/admin/cms-actions";
 
 export default async function AdminSettingsPage() {
   await requireStaffRole(["admin"]);
@@ -16,35 +17,47 @@ export default async function AdminSettingsPage() {
     show_buffet_prices: boolean;
   } | null = null;
 
+  let ticketTypes: Array<{
+    id: string;
+    code: string;
+    name: string;
+    price_vnd: number;
+    is_active: boolean;
+    is_price_confirmed: boolean;
+  }> = [];
+
   if (supabase) {
-    const { data } = await supabase
-      .from("event_settings")
-      .select("*")
-      .limit(1)
-      .single();
-    settings = data;
+    const [setRes, ttRes] = await Promise.all([
+      supabase.from("event_settings").select("*").limit(1).single(),
+      supabase.from("buffet_ticket_types").select("*").order("code"),
+    ]);
+    settings = setRes.data;
+    ticketTypes = ttRes.data ?? [];
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-ink">
-          Cài đặt Sự kiện & Cổng đăng ký
+        <h1 className="font-serif text-3xl font-semibold">
+          Cài đặt Sự kiện, Cổng đăng ký & Giá vé Buffet
         </h1>
         <p className="mt-1 text-sm text-muted">
-          Bật/tắt các cổng đăng ký công khai và hiển thị giá vé Buffet sau khi
-          Ban Tổ chức chốt phương án chính thức.
+          Bật/tắt các cổng đăng ký công khai và cập nhật giá vé Buffet 40 món
+          trong Supabase.
         </p>
       </div>
 
       <form
         action={updateEventSettingsAction}
-        className="max-w-2xl space-y-5 border border-forest/15 bg-white p-6 sm:p-8"
+        className="max-w-2xl space-y-5 border border-forest/15 bg-white p-6 text-ink sm:p-8"
       >
+        <h2 className="font-serif text-xl font-semibold">
+          Thông tin địa điểm & Trạng thái cổng đăng ký
+        </h2>
         <div>
           <label
             htmlFor="venueName"
-            className="block text-xs font-semibold uppercase tracking-wider text-ink"
+            className="block text-xs font-semibold uppercase tracking-wider"
           >
             Tên địa điểm
           </label>
@@ -60,7 +73,7 @@ export default async function AdminSettingsPage() {
         <div>
           <label
             htmlFor="venueAddress"
-            className="block text-xs font-semibold uppercase tracking-wider text-ink"
+            className="block text-xs font-semibold uppercase tracking-wider"
           >
             Địa chỉ địa điểm
           </label>
@@ -77,7 +90,7 @@ export default async function AdminSettingsPage() {
         </div>
 
         <div className="space-y-3 border-t border-forest/10 pt-4 text-sm">
-          <label className="flex items-center gap-3">
+          <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="isVenueConfirmed"
@@ -86,7 +99,7 @@ export default async function AdminSettingsPage() {
             />
             <span>Đã xác nhận chính thức địa điểm tổ chức</span>
           </label>
-          <label className="flex items-center gap-3">
+          <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="exhibitorRegOpen"
@@ -95,42 +108,109 @@ export default async function AdminSettingsPage() {
             />
             <span>Mở cổng Đăng ký Gian hàng</span>
           </label>
-          <label className="flex items-center gap-3">
+          <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="buffetRegOpen"
-              defaultChecked={settings?.buffet_reg_open ?? false}
+              defaultChecked={settings?.buffet_reg_open ?? true}
               className="h-4 w-4 accent-forest"
             />
             <span>Mở cổng Đặt vé Buffet 40 món</span>
           </label>
-          <label className="flex items-center gap-3">
+          <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="showBuffetPrices"
-              defaultChecked={settings?.show_buffet_prices ?? false}
+              defaultChecked={settings?.show_buffet_prices ?? true}
               className="h-4 w-4 accent-forest"
             />
             <span>Hiển thị giá vé Buffet công khai</span>
           </label>
-          <label className="flex items-center gap-3">
+          <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="runnerRegOpen"
               defaultChecked={settings?.runner_reg_open ?? false}
               className="h-4 w-4 accent-forest"
             />
-            <span>Mở cổng Đăng ký Giải chạy bộ</span>
+            <span>Mở cổng Đăng ký Yoga Cộng Đồng</span>
           </label>
         </div>
 
         <button
           type="submit"
-          className="bg-forest px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white hover:bg-forest-dark"
+          className="cursor-pointer bg-forest px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white hover:bg-forest-dark"
         >
           Lưu cấu hình sự kiện
         </button>
       </form>
+
+      {/* Buffet Ticket Types Pricing */}
+      <div className="max-w-2xl space-y-4 border border-forest/15 bg-white p-6 text-ink sm:p-8">
+        <h2 className="font-serif text-xl font-semibold">
+          Cấu hình Giá vé Buffet (VNĐ)
+        </h2>
+        {ticketTypes.length === 0 ? (
+          <p className="text-sm text-muted">
+            Chưa có loại vé nào trong bảng <code>buffet_ticket_types</code>.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {ticketTypes.map((tt) => (
+              <form
+                key={tt.id}
+                action={updateBuffetTicketTypeAction}
+                className="flex flex-wrap items-end gap-4 border border-forest/10 bg-ivory/40 p-4"
+              >
+                <input type="hidden" name="id" value={tt.id} />
+                <div className="min-w-[160px] flex-1">
+                  <p className="font-mono text-xs font-bold text-forest">
+                    {tt.code}
+                  </p>
+                  <p className="text-sm font-semibold">{tt.name}</p>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase">
+                    Đơn giá (VNĐ)
+                  </label>
+                  <input
+                    name="priceVnd"
+                    type="number"
+                    min={0}
+                    step={1000}
+                    defaultValue={tt.price_vnd}
+                    className="mt-1 w-36 border border-forest/20 bg-white px-3 py-1.5 text-sm"
+                  />
+                </div>
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs">
+                  <input
+                    type="checkbox"
+                    name="isPriceConfirmed"
+                    defaultChecked={tt.is_price_confirmed}
+                    className="h-4 w-4 accent-forest"
+                  />
+                  <span>Đã chốt giá</span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs">
+                  <input
+                    type="checkbox"
+                    name="isActive"
+                    defaultChecked={tt.is_active}
+                    className="h-4 w-4 accent-forest"
+                  />
+                  <span>Đang bán</span>
+                </label>
+                <button
+                  type="submit"
+                  className="cursor-pointer bg-forest px-4 py-2 text-xs font-semibold text-white"
+                >
+                  Cập nhật
+                </button>
+              </form>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

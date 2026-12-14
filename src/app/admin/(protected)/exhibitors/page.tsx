@@ -141,26 +141,35 @@ export default async function AdminExhibitorsPage({
                   <td className="px-4 py-4">
                     <form
                       action={updateExhibitorStatusAction}
-                      className="flex flex-col gap-2 sm:flex-row"
+                      className="flex flex-col gap-2"
                     >
                       <input type="hidden" name="id" value={row.id} />
-                      <select
-                        name="status"
-                        defaultValue={row.status}
-                        className="border border-forest/20 px-2.5 py-1.5 text-xs"
-                      >
-                        {Object.entries(STATUS_LABELS).map(([k, label]) => (
-                          <option key={k} value={k}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="submit"
-                        className="bg-forest px-3 py-1.5 text-xs font-semibold text-white hover:bg-forest-dark"
-                      >
-                        Lưu
-                      </button>
+                      <input
+                        type="text"
+                        name="adminNotes"
+                        defaultValue={row.admin_notes}
+                        placeholder="Ghi chú nội bộ..."
+                        className="border border-forest/20 px-2.5 py-1 text-xs"
+                      />
+                      <div className="flex gap-2">
+                        <select
+                          name="status"
+                          defaultValue={row.status}
+                          className="border border-forest/20 px-2.5 py-1.5 text-xs"
+                        >
+                          {Object.entries(STATUS_LABELS).map(([k, label]) => (
+                            <option key={k} value={k}>
+                              {label}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="submit"
+                          className="cursor-pointer bg-forest px-3 py-1.5 text-xs font-semibold text-white hover:bg-forest-dark"
+                        >
+                          Lưu
+                        </button>
+                      </div>
                     </form>
                   </td>
                 </tr>

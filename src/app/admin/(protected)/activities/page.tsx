@@ -1,51 +1,171 @@
 import { requireStaffRole } from "@/lib/permissions/rbac";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { FEATURED_ACTIVITIES } from "@/data/event-content";
+import { upsertActivityAction } from "@/features/admin/cms-actions";
 
 export default async function AdminActivitiesPage() {
   await requireStaffRole(["admin", "content_editor"]);
+  const supabase = await createSupabaseServerClient();
+
+  let dbActivities: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    subtitle: string;
+    summary: string;
+    time_label: string;
+    location_label: string;
+    is_tentative: boolean;
+    tentative_note: string | null;
+    is_published: boolean;
+  }> = [];
+
+  if (supabase) {
+    const { data } = await supabase
+      .from("activities")
+      .select("*")
+      .order("sort_order");
+    dbActivities = data ?? [];
+  }
+
+  const items =
+    dbActivities.length > 0
+      ? dbActivities
+      : FEATURED_ACTIVITIES.map((a) => ({
+          id: "",
+          slug: a.slug,
+          title: a.title,
+          subtitle: a.subtitle,
+          summary: a.summary,
+          time_label: a.timeLabel,
+          location_label: a.locationLabel,
+          is_tentative: a.isTentative,
+          tentative_note: a.tentativeNote ?? "",
+          is_published: true,
+        }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <h1 className="font-serif text-3xl font-semibold">
           Quản lý Hoạt động Sự kiện
         </h1>
         <p className="mt-1 text-sm text-muted">
-          05 hoạt động trọng điểm của VEGAN FOOD FAIR 2027 (bao gồm trạng thái
-          dự kiến và ghi chú xác nhận).
+          Chỉnh sửa tiêu đề, thời gian, địa điểm và trạng thái Dự kiến/Chính
+          thức của từng hoạt động trong Supabase.
         </p>
       </div>
 
-      <div className="grid gap-4">
-        {FEATURED_ACTIVITIES.map((a) => (
-          <div
+      <div className="space-y-6">
+        {items.map((a) => (
+          <form
             key={a.slug}
-            className="flex flex-col justify-between gap-4 border border-forest/15 bg-white p-5 text-ink sm:flex-row sm:items-center"
+            action={upsertActivityAction}
+            className="space-y-4 border border-forest/15 bg-white p-6 text-ink"
           >
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold text-forest">
-                  {a.number}
-                </span>
-                <span className="text-xs uppercase text-muted">
-                  {a.timeLabel}
-                </span>
+            <input type="hidden" name="id" value={a.id} />
+            <input type="hidden" name="slug" value={a.slug} />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-forest/10 pb-3">
+              <span className="font-mono text-xs font-semibold text-forest">
+                /activities/{a.slug}
+              </span>
+              <div className="flex items-center gap-4 text-xs">
+                <label className="flex cursor-pointer items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    name="isTentative"
+                    defaultChecked={a.is_tentative}
+                    className="h-4 w-4 accent-forest"
+                  />
+                  <span>Đánh dấu Dự kiến</span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    name="isPublished"
+                    defaultChecked={a.is_published}
+                    className="h-4 w-4 accent-forest"
+                  />
+                  <span>Hiển thị công khai</span>
+                </label>
               </div>
-              <h2 className="mt-1 font-serif text-xl font-semibold">
-                {a.title}
-              </h2>
-              <p className="mt-1 text-xs text-muted">{a.summary}</p>
             </div>
-            <span
-              className={`shrink-0 border px-3 py-1 text-xs font-semibold ${
-                a.isTentative
-                  ? "border-gold bg-gold/15 text-ink"
-                  : "border-forest bg-forest/10 text-forest"
-              }`}
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold uppercase">
+                  Tên hoạt động
+                </label>
+                <input
+                  name="title"
+                  defaultValue={a.title}
+                  required
+                  className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase">
+                  Phụ đề
+                </label>
+                <input
+                  name="subtitle"
+                  defaultValue={a.subtitle}
+                  className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase">
+                  Thời gian
+                </label>
+                <input
+                  name="timeLabel"
+                  defaultValue={a.time_label}
+                  className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase">
+                  Địa điểm
+                </label>
+                <input
+                  name="locationLabel"
+                  defaultValue={a.location_label}
+                  className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase">
+                Tóm tắt
+              </label>
+              <textarea
+                name="summary"
+                rows={2}
+                defaultValue={a.summary}
+                className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase">
+                Ghi chú dự kiến (nếu có)
+              </label>
+              <input
+                name="tentativeNote"
+                defaultValue={a.tentative_note ?? ""}
+                className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="cursor-pointer bg-forest px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-forest-dark"
             >
-              {a.isTentative ? "Dự kiến" : "Đã chốt"}
-            </span>
-          </div>
+              Lưu thay đổi
+            </button>
+          </form>
         ))}
       </div>
     </div>
