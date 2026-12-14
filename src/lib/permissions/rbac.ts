@@ -1,5 +1,8 @@
 import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  createSupabaseAdminClient,
+  createSupabaseServerClient,
+} from "@/lib/supabase/server";
 import {
   ROLE_LABELS,
   hasAnyRole,
@@ -20,7 +23,11 @@ export async function getStaffSession(): Promise<StaffSession | null> {
 
   if (error || !user) return null;
 
-  const { data: profile } = await supabase
+  // Use admin client if configured to reliably read RBAC tables after verifying JWT above,
+  // falling back to the user-scoped SSR client.
+  const reader = createSupabaseAdminClient() ?? supabase;
+
+  const { data: profile } = await reader
     .from("profiles")
     .select("full_name, is_active")
     .eq("id", user.id)
@@ -30,7 +37,7 @@ export async function getStaffSession(): Promise<StaffSession | null> {
     return null;
   }
 
-  const { data: roleRows } = await supabase
+  const { data: roleRows } = await reader
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id);

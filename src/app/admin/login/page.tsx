@@ -37,6 +37,15 @@ export default function AdminLoginPage() {
       return;
     }
 
+    // Verify server-side session & role before navigating
+    const healthRes = await fetch("/api/admin/me").catch(() => null);
+    if (healthRes && healthRes.status === 403) {
+      setError(
+        "Tài khoản đăng nhập đúng nhưng chưa được cấp quyền Quản trị (user_roles) hoặc chưa chạy SQL GRANT quyền bảng trên Supabase."
+      );
+      return;
+    }
+
     router.push("/admin");
     router.refresh();
   };
