@@ -23,8 +23,12 @@ import { Badge } from "@/components/ui/Badge";
 import { ScheduleInteractive } from "@/components/sections/ScheduleInteractive";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { FestivalSeal, LotusDivider } from "@/components/ui/HeritageOrnament";
+import { getScheduleDays } from "@/lib/data/event-queries";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const scheduleDays = await getScheduleDays();
   const firstFourActivities = FEATURED_ACTIVITIES.slice(0, 4);
   const buffetActivity = FEATURED_ACTIVITIES[4];
 
@@ -53,6 +57,112 @@ export default function HomePage() {
               <p className="mt-1 text-xs text-muted">{stat.note}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 3.5 Event Highlights — 3 Themes */}
+      <section className="border-b border-forest/10 bg-ivory py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-sage">
+                Hành trình trải nghiệm 3 ngày
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+                Gieo Mầm — Lan Tỏa — Kết Nối
+              </h2>
+            </div>
+            <Link
+              href="/lich-trinh"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:text-gold-dark"
+            >
+              Xem toàn bộ lịch trình
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {scheduleDays.map((day) => (
+              <div
+                key={day.dateKey}
+                className="flex flex-col justify-between border border-forest/15 bg-white p-7"
+              >
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                    {day.dateLabel}
+                  </span>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-forest">
+                    {day.themeTitle}
+                  </h3>
+                  <p className="mt-2 text-sm italic text-muted">
+                    {day.themeSubtitle}
+                  </p>
+                  <p className="mt-4 text-xs text-muted">
+                    {day.slots.length} khung hoạt động chính thức & giao lưu
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-forest/10 pt-4">
+                  <Link
+                    href="/lich-trinh"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest hover:text-gold-dark"
+                  >
+                    Xem lịch trình
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3.8 Venue Section — KHÔNG GIAN HỘI CHỢ */}
+      <section className="border-b border-forest/10 bg-white py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-sage">
+              Địa điểm & Mặt bằng tổ chức
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              KHÔNG GIAN HỘI CHỢ
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Tổ chức tại <strong>Khu vực Bảo tàng Quảng Trị, đường Quang Trung</strong>.
+              Mặt bằng bố trí cổng chào chính phía đường Quang Trung, các cụm
+              gian hàng tiêu chuẩn <strong>3 × 3 m</strong> (Nhóm A và Nhóm B),
+              khu bảo vệ, khu sơ chế ẩm thực riêng biệt cùng hệ thống cây xanh và
+              lối đi bộ thoáng rộng.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/so-do-gian-hang"
+                className="inline-flex items-center gap-2 bg-forest px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-forest-dark"
+              >
+                Xem sơ đồ
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/exhibitors"
+                className="inline-flex items-center gap-2 border border-forest/30 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-forest hover:bg-ivory"
+              >
+                Khám phá gian hàng
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="border border-forest/15 bg-ivory p-6 text-sm text-ink">
+              <p className="font-serif text-xl font-semibold text-forest">
+                Quy chuẩn khu vực hội chợ
+              </p>
+              <ul className="mt-4 space-y-2.5 text-xs text-muted">
+                <li>• Cổng vào chính tiếp giáp đường Quang Trung</li>
+                <li>• Gian hàng tiêu chuẩn: 3 × 3 m (Nhóm A & Nhóm B)</li>
+                <li>• Khu vực Bảo vệ & Khu Sơ chế tách biệt an toàn</li>
+                <li>• Lối đi bộ trung tâm & bồn cây xanh thoáng mát</li>
+                <li>• Quét QR tại từng gian để xem thông tin chi tiết</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -294,7 +404,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10">
-            <ScheduleInteractive />
+            <ScheduleInteractive days={scheduleDays} />
           </div>
         </div>
       </section>

@@ -48,8 +48,11 @@ export function HeroSection() {
           </div>
 
           <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            VEGAN FOOD FAIR 2027
+            Hội chợ Ẩm thực Thuần chay 2027
           </h1>
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.26em] text-ivory/80">
+            {SITE_CONFIG.fullTitle}
+          </p>
 
           <LotusDivider tone="gold" className="my-5 justify-start" />
 
@@ -65,8 +68,7 @@ export function HeroSection() {
             <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
               <span>
-                {SITE_CONFIG.venue.name}, {SITE_CONFIG.venue.address}{" "}
-                <span className="text-xs text-gold/90">(Dự kiến)</span>
+                Bảo tàng Quảng Trị – đường Quang Trung, Quảng Trị
               </span>
             </div>
           </div>
@@ -79,26 +81,33 @@ export function HeroSection() {
             <CountdownTimer />
           </div>
 
-          <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
-              href={SITE_CONFIG.ctaLinks.exhibitor.href}
-              className="inline-flex items-center justify-center gap-2.5 bg-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-ink transition-colors hover:bg-ivory"
+              href={SITE_CONFIG.ctaLinks.schedule.href}
+              className="inline-flex items-center justify-center gap-2.5 bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ivory"
             >
-              {SITE_CONFIG.ctaLinks.exhibitor.label}
+              {SITE_CONFIG.ctaLinks.schedule.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={SITE_CONFIG.ctaLinks.boothMap.href}
+              className="inline-flex items-center justify-center gap-2.5 border border-ivory/75 bg-forest/70 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:bg-ivory hover:text-ink"
+            >
+              {SITE_CONFIG.ctaLinks.boothMap.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={SITE_CONFIG.ctaLinks.visitor.href}
+              className="inline-flex items-center justify-center gap-2.5 border border-gold/60 bg-forest-dark/60 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-gold transition-colors hover:bg-gold hover:text-ink"
+            >
+              {SITE_CONFIG.ctaLinks.visitor.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href={SITE_CONFIG.ctaLinks.buffet.href}
-              className="inline-flex items-center justify-center gap-2.5 border border-ivory/70 bg-forest/60 px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors hover:bg-ivory hover:text-ink"
+              className="inline-flex items-center justify-center gap-2.5 border border-gold/60 bg-transparent px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-gold transition-colors hover:bg-gold hover:text-ink"
             >
               {SITE_CONFIG.ctaLinks.buffet.label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href={SITE_CONFIG.ctaLinks.run.href}
-              className="inline-flex items-center justify-center gap-2.5 border border-gold/60 bg-transparent px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-gold transition-colors hover:bg-gold hover:text-ink"
-            >
-              {SITE_CONFIG.ctaLinks.run.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

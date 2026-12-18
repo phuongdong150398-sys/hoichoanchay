@@ -1,25 +1,29 @@
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScheduleInteractive } from "@/components/sections/ScheduleInteractive";
+import { getScheduleDays } from "@/lib/data/event-queries";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Lịch trình 03 ngày sự kiện",
+  title: "Hành trình trải nghiệm 3 ngày | Lịch trình",
   description:
-    "Lịch trình dự kiến 03 ngày Vegan Food Fair 2027 (31/12/2026 – 02/01/2027): Gieo mầm, Kết nối và Lan tỏa.",
+    "Hành trình trải nghiệm 3 ngày GENKAN VEGAN — VEGAN FOOD FAIR 2027 (31/12/2026 – 02/01/2027): Gieo mầm, Lan tỏa, Kết nối.",
 };
 
-export default function SchedulePage() {
+export default async function SchedulePage() {
+  const days = await getScheduleDays();
+
   return (
     <>
       <PageHeader
-        eyebrow="31/12/2026 – 02/01/2027"
-        title="Lịch trình tổng thể 03 ngày"
-        description="Theo dõi các khung giờ hoạt động, sân khấu văn nghệ và ẩm thực trong ba ngày diễn ra lễ hội."
-        isTentative
+        eyebrow="31/12/2026 – 02/01/2027 • Bảo tàng Quảng Trị – đường Quang Trung"
+        title="Hành trình trải nghiệm 3 ngày"
+        description="Khởi đầu xanh – Lan tỏa yêu thương"
       />
 
-      <section className="bg-ivory py-16 sm:py-20">
+      <section className="bg-ivory py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScheduleInteractive />
+          <ScheduleInteractive days={days} defaultView="columns" />
         </div>
       </section>
     </>

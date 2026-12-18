@@ -61,9 +61,9 @@ export default async function AdminSchedulePage() {
               required
               className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
             >
-              <option value="2026-12-31">31/12/2026 (Gieo Mầm)</option>
-              <option value="2027-01-01">01/01/2027 (Kết Nối)</option>
-              <option value="2027-01-02">02/01/2027 (Lan Tỏa)</option>
+              <option value="2026-12-31">31/12/2026 (Ngày 01 – Gieo Mầm)</option>
+              <option value="2027-01-01">01/01/2027 (Ngày 02 – Lan Tỏa)</option>
+              <option value="2027-01-02">02/01/2027 (Ngày 03 – Kết Nối)</option>
             </select>
           </div>
           <div>

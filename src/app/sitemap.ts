@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FEATURED_ACTIVITIES, NEWS_ARTICLES } from "@/data/event-content";
+import { INITIAL_BOOTHS } from "@/data/booth-map";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -8,9 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/activities",
     "/schedule",
+    "/lich-trinh",
+    "/so-do-gian-hang",
     "/exhibitors",
+    "/register/visitor",
     "/register/exhibitor",
     "/register/buffet",
+    "/dang-ky/buffet-40-mon",
     "/register/run",
     "/tickets/lookup",
     "/news",
@@ -33,5 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...activityRoutes, ...newsRoutes];
+  const boothRoutes = INITIAL_BOOTHS.map((b) => ({
+    url: `${baseUrl}/gian-hang/${b.boothCode}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticRoutes, ...activityRoutes, ...newsRoutes, ...boothRoutes];
 }

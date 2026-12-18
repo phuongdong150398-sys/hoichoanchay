@@ -72,6 +72,32 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const requestedBooth = parsed.data.requestedBoothCode?.trim().toUpperCase();
+    let targetBoothId: string | null = null;
+    if (requestedBooth) {
+      const { data: boothRow } = await admin
+        .from("booths")
+        .select("id, booth_status")
+        .eq("booth_code", requestedBooth)
+        .single();
+
+      if (boothRow) {
+        if (
+          boothRow.booth_status === "reserved" ||
+          boothRow.booth_status === "occupied" ||
+          boothRow.booth_status === "unavailable"
+        ) {
+          return NextResponse.json(
+            {
+              error: `Gian hàng ${requestedBooth} hiện không còn khả dụng để đăng ký mới. Vui lòng chọn mã gian hàng khác trên sơ đồ.`,
+            },
+            { status: 409 }
+          );
+        }
+        targetBoothId = boothRow.id;
+      }
+    }
+
     const { data: inserted, error: insertError } = await admin
       .from("exhibitors")
       .insert({
@@ -94,6 +120,16 @@ export async function POST(request: NextRequest) {
         { error: "Không thể lưu hồ sơ đăng ký. Vui lòng thử lại sau." },
         { status: 500 }
       );
+    }
+
+    if (requestedBooth) {
+      await admin.from("booth_applications").insert({
+        booth_id: targetBoothId,
+        exhibitor_id: inserted.id,
+        requested_booth_code: requestedBooth,
+        application_status: "pending",
+        notes: parsed.data.notes ?? "",
+      });
     }
 
     return NextResponse.json(

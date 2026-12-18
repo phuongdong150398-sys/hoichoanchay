@@ -7,11 +7,17 @@ export const metadata = {
     "Đăng ký tham gia gian hàng ẩm thực thuần chay, đặc sản OCOP và sản phẩm xanh tại Vegan Food Fair 2027.",
 };
 
-export default function RegisterExhibitorPage() {
+export default async function RegisterExhibitorPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ booth?: string }>;
+}) {
+  const { booth = "" } = await searchParams;
+
   return (
     <>
       <PageHeader
-        eyebrow="30 Gian hàng dự kiến"
+        eyebrow="Sơ đồ Gian hàng 3 × 3 m"
         title="Đăng ký Gian hàng"
         description="Dành cho các đơn vị ẩm thực thuần chay, nông sản sạch, đặc sản Quảng Trị, sản phẩm OCOP và thương hiệu tiêu dùng xanh."
         isTentative
@@ -19,7 +25,7 @@ export default function RegisterExhibitorPage() {
 
       <section className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <ExhibitorForm />
+          <ExhibitorForm initialBoothCode={booth} />
         </div>
       </section>
     </>

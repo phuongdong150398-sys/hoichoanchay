@@ -97,9 +97,9 @@ export default async function RegisterBuffetPage() {
   return (
     <>
       <PageHeader
-        eyebrow="16h00 – 20h00 | 02/01/2027"
+        eyebrow="02/01/2027 • 16:00 – 20:00 (Lễ bế mạc & Đại tiệc Buffet)"
         title="Đại tiệc Buffet Thuần chay 40 món"
-        description="Hương vị xanh – Lan tỏa yêu thương. Đặt vé trực tuyến, thanh toán nhanh qua VietQR và nhận vé điện tử QR riêng từng vé."
+        description="Hoạt động ẩm thực diễn ra trong khung chương trình Lễ bế mạc & Đại tiệc Buffet (16:00 – 20:00 ngày 02/01/2027). Vé đăng ký riêng."
       />
 
       <section className="bg-ivory py-14 sm:py-20">

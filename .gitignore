@@ -41,3 +41,5 @@ next-env.d.ts
 
 # Agent local config / credentials
 .gemini/
+
+.vercel

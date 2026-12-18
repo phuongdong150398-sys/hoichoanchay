@@ -12,11 +12,12 @@ export const SITE_CONFIG = {
   timezone: "Asia/Ho_Chi_Minh",
   venue: {
     name: "Bảo tàng Quảng Trị",
-    address: "08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị",
+    address: "Đường Quang Trung, Quảng Trị, Việt Nam",
     isProvisional: true,
-    provisionalNote: "Địa điểm dự kiến (đang chờ xác nhận chính thức từ Ban Tổ chức)",
+    provisionalNote:
+      "Khu vực Bảo tàng Quảng Trị, đường Quang Trung (đang hoàn thiện xác nhận chi tiết từ Ban Tổ chức)",
     mapsQueryUrl:
-      "https://www.google.com/maps/search/?api=1&query=B%E1%BA%A3o+t%C3%A0ng+Qu%E1%BA%A3ng+Tr%E1%BB%8B+08+H%C3%B9ng+V%C6%B0%C6%A1ng+%C4%90%E1%BB%93ng+H%E1%BB%9Bi",
+      "https://www.google.com/maps/search/?api=1&query=B%E1%BA%A3o+t%C3%A0ng+Qu%E1%BA%A3ng+Tr%E1%BB%8B+%C4%91%C6%B0%E1%BB%9Dng+Quang+Trung",
   },
   admission: "Vào cửa tự do (không bao gồm vé buffet và dịch vụ có thu phí).",
   contact: {
@@ -27,9 +28,9 @@ export const SITE_CONFIG = {
   navLinks: [
     { label: "Giới thiệu", href: "/#gioi-thieu" },
     { label: "Hoạt động", href: "/activities" },
-    { label: "Lịch trình", href: "/schedule" },
+    { label: "Lịch trình", href: "/lich-trinh" },
+    { label: "Sơ đồ gian hàng", href: "/so-do-gian-hang" },
     { label: "Gian hàng", href: "/exhibitors" },
-    { label: "Tin tức", href: "/news" },
     { label: "Thư viện", href: "/gallery" },
     { label: "Liên hệ", href: "/contact" },
   ],
@@ -39,8 +40,20 @@ export const SITE_CONFIG = {
       href: "/register/exhibitor",
     },
     buffet: {
-      label: "ĐĂNG KÝ MUA VÉ BUFFET",
-      href: "/register/buffet",
+      label: "ĐĂNG KÝ BUFFET 40 MÓN",
+      href: "/dang-ky/buffet-40-mon",
+    },
+    visitor: {
+      label: "ĐĂNG KÝ THAM GIA",
+      href: "/register/visitor",
+    },
+    schedule: {
+      label: "KHÁM PHÁ LỊCH TRÌNH",
+      href: "/lich-trinh",
+    },
+    boothMap: {
+      label: "XEM SƠ ĐỒ GIAN HÀNG",
+      href: "/so-do-gian-hang",
     },
     run: {
       label: "ĐĂNG KÝ YOGA CỘNG ĐỒNG",

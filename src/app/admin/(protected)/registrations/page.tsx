@@ -20,10 +20,16 @@ const DEFAULT_TYPES = [
 export default async function AdminRegistrationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; type?: string; page?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    status?: string;
+    type?: string;
+    date?: string;
+    page?: string;
+  }>;
 }) {
   await requireStaffRole(["admin", "registration_manager", "payment_manager"]);
-  const { q, status, type, page = "1" } = await searchParams;
+  const { q, status, type, date, page = "1" } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const pageSize = 25;
 
@@ -49,6 +55,7 @@ export default async function AdminRegistrationsPage({
 
     if (status && status !== "all") query = query.eq("status", status);
     if (type && type !== "all") query = query.eq("registration_type_code", type);
+    if (date && date !== "all") query = query.eq("attendance_date", date);
     if (q) {
       query = query.or(
         `full_name.ilike.%${q}%,phone.ilike.%${q}%,email.ilike.%${q}%,registration_code.ilike.%${q}%`
@@ -122,6 +129,16 @@ export default async function AdminRegistrationsPage({
               {t.name}
             </option>
           ))}
+        </select>
+        <select
+          name="date"
+          defaultValue={date ?? "all"}
+          className="border border-forest/20 px-3 py-2 text-sm"
+        >
+          <option value="all">Tất cả ngày tham dự</option>
+          <option value="2026-12-31">31/12/2026 (Gieo Mầm)</option>
+          <option value="2027-01-01">01/01/2027 (Lan Tỏa)</option>
+          <option value="2027-01-02">02/01/2027 (Kết Nối)</option>
         </select>
         <select
           name="status"

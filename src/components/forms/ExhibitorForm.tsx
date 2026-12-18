@@ -10,7 +10,13 @@ import {
   type ExhibitorRegistrationInput,
 } from "@/lib/validation/registrations";
 
-export function ExhibitorForm() {
+import { INITIAL_BOOTHS } from "@/data/booth-map";
+
+export function ExhibitorForm({
+  initialBoothCode = "",
+}: {
+  initialBoothCode?: string;
+}) {
   const [submittedRecord, setSubmittedRecord] = useState<{
     id: string;
     message: string;
@@ -27,6 +33,7 @@ export function ExhibitorForm() {
     resolver: zodResolver(exhibitorRegistrationSchema),
     defaultValues: {
       boothCount: 1,
+      requestedBoothCode: initialBoothCode.toUpperCase(),
       privacyConsent: undefined,
     },
   });
@@ -130,9 +137,12 @@ export function ExhibitorForm() {
       <div className="flex items-start gap-3 border-l-2 border-gold bg-ivory p-4 text-xs leading-relaxed text-muted">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
         <span>
-          <strong>Thông tin phí gian hàng:</strong> Phí tham gia gian hàng và
-          điều kiện chi tiết chưa được công bố công khai; Ban Tổ chức sẽ liên hệ
-          trực tiếp sau khi tiếp nhận hồ sơ.
+          <strong>Lưu ý quan trọng:</strong> Gửi biểu mẫu đăng ký chỉ ghi nhận
+          hồ sơ ở trạng thái <strong>Chờ xác nhận (Pending)</strong>, không
+          đồng nghĩa gian hàng đã được giữ chỗ chính thức.{" "}
+          <Link href="/so-do-gian-hang" className="font-semibold text-forest underline">
+            Xem sơ đồ gian hàng →
+          </Link>
         </span>
       </div>
 
@@ -280,9 +290,32 @@ export function ExhibitorForm() {
         </div>
       </div>
 
-      <div>
-        <label
-          htmlFor="supportRequirements"
+        <div>
+          <label
+            htmlFor="requestedBoothCode"
+            className="block text-xs font-semibold uppercase tracking-wider text-ink"
+          >
+            Mã gian hàng quan tâm (tùy chọn)
+          </label>
+          <select
+            id="requestedBoothCode"
+            {...register("requestedBoothCode")}
+            className="mt-2 w-full border border-forest/20 bg-ivory/40 px-4 py-3 text-sm text-ink focus:border-forest focus:outline-none"
+          >
+            <option value="">-- Ban Tổ chức sắp xếp --</option>
+            {INITIAL_BOOTHS.filter(
+              (b) => b.status === "available" || b.status === "pending"
+            ).map((b) => (
+              <option key={b.boothCode} value={b.boothCode}>
+                Gian {b.boothCode} ({b.widthM}×{b.depthM}m)
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="supportRequirements"
           className="block text-xs font-semibold uppercase tracking-wider text-ink"
         >
           Nhu cầu hỗ trợ (điện, nước, thiết bị...)

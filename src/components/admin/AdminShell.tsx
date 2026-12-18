@@ -141,6 +141,12 @@ const ADMIN_GROUPS: NavGroup[] = [
         roles: ["admin", "registration_manager"],
       },
       {
+        label: "Sơ đồ gian hàng",
+        href: "/admin/booth-map",
+        icon: Store,
+        roles: ["admin", "registration_manager", "content_editor"],
+      },
+      {
         label: "Đối tác",
         href: "/admin/partners",
         icon: Handshake,
@@ -214,6 +220,7 @@ const BREADCRUMB_MAP: Record<string, string> = {
   activities: "Hoạt động",
   schedule: "Lịch trình",
   exhibitors: "Gian hàng",
+  "booth-map": "Sơ đồ gian hàng",
   partners: "Đối tác",
   website: "Website CMS",
   homepage: "Trang chủ",

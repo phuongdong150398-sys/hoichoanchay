@@ -19,18 +19,27 @@ export interface ActivityItem {
 
 export interface ScheduleSlot {
   id: string;
+  startTime: string;
+  endTime: string;
   time: string;
   title: string;
   description: string;
   location: string;
+  category: string;
   isTentative: boolean;
   activitySlug?: string;
+  registrationHref?: string;
+  registrationLabel?: string;
+  imageSrc?: string;
 }
 
 export interface ScheduleDay {
   dateKey: string;
   dateLabel: string;
+  dayNumberLabel: string;
+  themeName: string;
   themeTitle: string;
+  themeSubtitle: string;
   slots: ScheduleSlot[];
 }
 

@@ -25,6 +25,7 @@ export const exhibitorRegistrationSchema = z.object({
     .int()
     .min(1, "Số lượng gian hàng tối thiểu là 1")
     .max(10, "Tối đa 10 gian hàng cho mỗi lần đăng ký"),
+  requestedBoothCode: z.string().trim().max(20).optional().default(""),
   supportRequirements: z.string().trim().max(500).optional().default(""),
   notes: z.string().trim().max(1000).optional().default(""),
   privacyConsent: z.literal(true, {
@@ -103,3 +104,29 @@ export const runnerRegistrationSchema = z.object({
 });
 
 export type RunnerRegistrationInput = z.infer<typeof runnerRegistrationSchema>;
+
+export const visitorRegistrationSchema = z.object({
+  fullName: z.string().trim().min(2, "Vui lòng nhập họ và tên"),
+  phone: z
+    .string()
+    .trim()
+    .regex(vietnamPhoneRegex, "Số điện thoại không hợp lệ"),
+  email: z
+    .string()
+    .trim()
+    .email("Email không hợp lệ")
+    .optional()
+    .or(z.literal("")),
+  attendanceDate: z.enum(["2026-12-31", "2027-01-01", "2027-01-02"]),
+  attendeeCount: z.coerce.number().int().min(1).max(20).default(1),
+  notes: z.string().trim().max(500).optional().default(""),
+  privacyConsent: z.literal(true, {
+    errorMap: () => ({
+      message: "Bạn cần đồng ý với chính sách bảo mật thông tin",
+    }),
+  }),
+});
+
+export type VisitorRegistrationInput = z.infer<
+  typeof visitorRegistrationSchema
+>;

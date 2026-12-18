@@ -109,9 +109,9 @@ export async function createScheduleSlotAction(formData: FormData) {
   if (!eventDate || !startTime || !title) return;
 
   const dayThemes: Record<string, string> = {
-    "2026-12-31": "Ngày 01 — GIEO MẦM",
-    "2027-01-01": "Ngày 02 — KẾT NỐI",
-    "2027-01-02": "Ngày 03 — LAN TỎA",
+    "2026-12-31": "Ngày 01 – GIEO MẦM",
+    "2027-01-01": "Ngày 02 – LAN TỎA",
+    "2027-01-02": "Ngày 03 – KẾT NỐI",
   };
 
   const admin = createSupabaseAdminClient();
@@ -143,6 +143,8 @@ export async function createScheduleSlotAction(formData: FormData) {
 
   revalidatePath("/admin/schedule");
   revalidatePath("/schedule");
+  revalidatePath("/lich-trinh");
+  revalidatePath("/");
 }
 
 export async function deleteScheduleSlotAction(formData: FormData) {
@@ -163,6 +165,8 @@ export async function deleteScheduleSlotAction(formData: FormData) {
 
   revalidatePath("/admin/schedule");
   revalidatePath("/schedule");
+  revalidatePath("/lich-trinh");
+  revalidatePath("/");
 }
 
 // --- PARTNERS ---
