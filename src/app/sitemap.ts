@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/register/exhibitor",
     "/register/buffet",
     "/dang-ky/buffet-40-mon",
-    "/register/run",
     "/tickets/lookup",
     "/news",
     "/gallery",

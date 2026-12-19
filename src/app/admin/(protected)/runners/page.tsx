@@ -32,10 +32,11 @@ export default async function AdminRunnersPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="font-serif text-3xl font-semibold text-ink">
-            Quản lý Đăng ký Yoga Cộng Đồng
+            Hồ sơ Lưu trữ Cũ (Không còn trong Chương trình mới)
           </h1>
           <p className="mt-1 text-sm text-muted">
-            Danh sách người tham gia, nhóm lớp và liên hệ khẩn cấp.
+            Danh sách lưu trữ chỉ đọc từ cấu trúc trước đây, giữ nguyên để bảo
+            toàn dữ liệu lịch sử.
           </p>
         </div>
         <Link

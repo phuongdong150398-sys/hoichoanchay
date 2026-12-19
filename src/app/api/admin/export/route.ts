@@ -74,7 +74,7 @@ export async function GET(request: NextRequest) {
       sheet.addRow(row);
     }
   } else {
-    const sheet = workbook.addWorksheet("Yoga Cong Dong");
+    const sheet = workbook.addWorksheet("Ho So Luu Tru");
     sheet.columns = [
       { header: "Họ tên", key: "full_name", width: 24 },
       { header: "Năm sinh", key: "birth_year", width: 12 },

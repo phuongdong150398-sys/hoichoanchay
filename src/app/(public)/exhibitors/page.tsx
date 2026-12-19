@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 export const metadata = {
   title: "Gian hàng & Sản phẩm xanh",
   description:
-    "Không gian 30 gian hàng ẩm thực thuần chay, đặc sản Quảng Trị, sản phẩm OCOP và sản phẩm thân thiện môi trường.",
+    "Không gian gian hàng tiêu chuẩn 3 × 3 m ẩm thực thuần chay, đặc sản Quảng Trị, sản phẩm OCOP và sản phẩm thân thiện môi trường.",
 };
 
 export default function ExhibitorsPage() {
@@ -20,7 +20,7 @@ export default function ExhibitorsPage() {
       <PageHeader
         eyebrow="Danh bạ gian hàng"
         title="Không gian Ẩm thực Thuần chay & Sản phẩm xanh"
-        description="Dự kiến quy tụ 30 gian hàng ẩm thực thực vật, nông sản sạch, sản phẩm OCOP và giải pháp tiêu dùng bền vững."
+        description="Hệ thống gian hàng tiêu chuẩn 3 × 3 m phân khu Nhóm A và Nhóm B dành cho ẩm thực thực vật, nông sản sạch, sản phẩm OCOP và tiêu dùng bền vững."
         isTentative
       />
 

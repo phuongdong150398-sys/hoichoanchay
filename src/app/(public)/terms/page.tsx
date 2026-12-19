@@ -27,10 +27,10 @@ export default function TermsPage() {
               2. Thông tin dự kiến & Cập nhật
             </h2>
             <p className="mt-2">
-              Các thông tin gắn nhãn &ldquo;Dự kiến&rdquo; (lịch trình chi tiết,
-              giá vé buffet, cung đường giải chạy, danh sách đối tác) có thể được
-              Ban Tổ chức điều chỉnh trước ngày khai mạc và sẽ được cập nhật
-              công khai trên trang chủ.
+              Các thông tin gắn nhãn &ldquo;Dự kiến&rdquo; (chẳng hạn chương trình
+              Đêm hội ngộ xanh, danh sách gian hàng chưa đối chiếu, chính sách
+              đối tác) có thể được Ban Tổ chức điều chỉnh trước ngày khai mạc và
+              sẽ được cập nhật công khai trên website.
             </p>
           </div>
           <div>

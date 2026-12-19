@@ -34,12 +34,17 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
               <li>
                 <Link href="/activities" className="hover:text-gold">
-                  05 Hoạt động trọng điểm
+                  Hoạt động lễ hội
                 </Link>
               </li>
               <li>
-                <Link href="/schedule" className="hover:text-gold">
+                <Link href="/lich-trinh" className="hover:text-gold">
                   Lịch trình 03 ngày
+                </Link>
+              </li>
+              <li>
+                <Link href="/so-do-gian-hang" className="hover:text-gold">
+                  Sơ đồ gian hàng 3 × 3 m
                 </Link>
               </li>
               <li>

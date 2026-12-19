@@ -52,7 +52,7 @@ export default async function AdminFormsPage() {
           <input
             name="title"
             required
-            placeholder="VD: Đăng ký Yoga Cộng Đồng"
+            placeholder="VD: Đăng ký Workshop Gian bếp xanh"
             className="mt-1.5 w-full border border-forest/20 px-3 py-2 text-sm"
           />
         </div>
@@ -63,7 +63,7 @@ export default async function AdminFormsPage() {
           <input
             name="slug"
             required
-            placeholder="yoga-cong-dong"
+            placeholder="workshop-gian-bep-xanh"
             className="mt-1.5 w-full border border-forest/20 px-3 py-2 font-mono text-sm"
           />
         </div>

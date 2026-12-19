@@ -214,7 +214,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-sage">
-                05 Hoạt động trọng điểm
+                Chương trình theo Hành trình 3 ngày
               </span>
               <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
                 Dấu ấn văn hóa, ẩm thực & cộng đồng
@@ -395,11 +395,11 @@ export default async function HomePage() {
               Lịch trình tổng thể
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-              Ba ngày lễ hội: Gieo mầm — Kết nối — Lan tỏa
+              Ba ngày lễ hội: Gieo Mầm — Lan Tỏa — Kết Nối
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Các khung giờ và hoạt động hiện đang ở trạng thái dự kiến và có
-              thể được Ban Tổ chức cập nhật trực tiếp từ hệ thống quản trị.
+              Lịch trình có thể được điều chỉnh theo thông báo của Ban Tổ chức
+              và được đồng bộ trực tiếp từ hệ thống quản trị.
             </p>
           </div>
 
@@ -450,7 +450,7 @@ export default async function HomePage() {
                 Không gian giao thương xanh
               </span>
               <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-                30 Gian hàng Ẩm thực Thuần chay & Sản phẩm Xanh
+                Gian hàng Ẩm thực Thuần chay & Sản phẩm Xanh
               </h2>
             </div>
             <Link
@@ -680,9 +680,8 @@ export default async function HomePage() {
             Đồng hành cùng Vegan Food Fair 2027
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-ivory/80 sm:text-base">
-            Đăng ký gian hàng xanh, đặt vé Đại tiệc Buffet Thuần chay 40 món
-            (399.000 VNĐ/người) hoặc theo dõi lịch mở cổng Chương trình Yoga
-            Cộng Đồng.
+            Đăng ký tham quan lễ hội, đăng ký gian hàng xanh 3 × 3 m hoặc đặt vé
+            Đại tiệc Buffet Thuần chay 40 món (399.000 VNĐ/người) tối 02/01/2027.
           </p>
 
           <div className="mt-9 flex flex-col justify-center gap-3.5 sm:flex-row sm:flex-wrap">
@@ -699,10 +698,10 @@ export default async function HomePage() {
               {SITE_CONFIG.ctaLinks.buffet.label}
             </Link>
             <Link
-              href={SITE_CONFIG.ctaLinks.run.href}
+              href={SITE_CONFIG.ctaLinks.visitor.href}
               className="border border-gold/60 px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-gold transition-colors hover:bg-gold hover:text-ink"
             >
-              {SITE_CONFIG.ctaLinks.run.label}
+              {SITE_CONFIG.ctaLinks.visitor.label}
             </Link>
           </div>
         </div>

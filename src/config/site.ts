@@ -55,9 +55,5 @@ export const SITE_CONFIG = {
       label: "XEM SƠ ĐỒ GIAN HÀNG",
       href: "/so-do-gian-hang",
     },
-    run: {
-      label: "ĐĂNG KÝ YOGA CỘNG ĐỒNG",
-      href: "/register/run",
-    },
   },
 } as const;

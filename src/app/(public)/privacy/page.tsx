@@ -23,8 +23,8 @@ export default function PrivacyPage() {
             <p className="mt-2">
               {SITE_CONFIG.organizer} chỉ thu thập các thông tin cần thiết phục
               vụ công tác tổ chức sự kiện Vegan Food Fair 2027: tiếp nhận đăng
-              ký gian hàng, phát hành vé điện tử Buffet và quản lý an toàn cho
-              người tham gia giải chạy bộ (khi cổng giải chạy được mở).
+              ký tham quan, đăng ký gian hàng, đăng ký workshop cộng đồng (khi
+              cổng mở) và phát hành vé điện tử Buffet 40 món.
             </p>
           </div>
           <div>

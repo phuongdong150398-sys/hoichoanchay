@@ -9,9 +9,9 @@ import { toggleRegistrationTypeAction } from "@/features/admin/registration-acti
 const DEFAULT_TYPES = [
   { code: "visitor", name: "Khách tham quan" },
   { code: "buffet", name: "Buffet 40 món" },
-  { code: "yoga", name: "Yoga Cộng Đồng" },
-  { code: "banh-loc", name: "Hoạt động Bánh bột lọc" },
-  { code: "ao-dai", name: "Trình diễn Áo dài" },
+  { code: "workshop-gian-bep-xanh", name: "Workshop Gian bếp xanh" },
+  { code: "ve-tranh-hoa-binh", name: "Vẽ tranh vì hòa bình" },
+  { code: "workshop-sinh-khi", name: "Workshop Đánh thức sinh khí" },
   { code: "exhibitor", name: "Đăng ký Gian hàng" },
   { code: "volunteer", name: "Tình nguyện viên" },
   { code: "partner", name: "Đối tác & Nhà tài trợ" },

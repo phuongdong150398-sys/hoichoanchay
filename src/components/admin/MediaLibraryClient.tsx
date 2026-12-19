@@ -138,10 +138,10 @@ export function MediaLibraryClient({
               className="mt-2 w-full border border-forest/20 px-3 py-2 text-sm"
             >
               <option value="Không gian hội chợ">Không gian hội chợ</option>
-              <option value="Hoạt động kỷ lục">Hoạt động kỷ lục</option>
+              <option value="Nghi thức & Văn hóa">Nghi thức & Văn hóa</option>
               <option value="Buffet 40 món">Buffet 40 món</option>
               <option value="Văn hóa nghệ thuật">Văn hóa nghệ thuật</option>
-              <option value="Sức khỏe cộng đồng">Sức khỏe cộng đồng</option>
+              <option value="Workshop & Cộng đồng">Workshop & Cộng đồng</option>
               <option value="Cộng đồng">Cộng đồng</option>
             </select>
           </div>

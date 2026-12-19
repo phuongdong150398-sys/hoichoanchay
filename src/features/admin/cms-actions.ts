@@ -6,6 +6,7 @@ import { requireStaffRole, type StaffRole } from "@/lib/permissions/rbac";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { signTicketToken } from "@/lib/qr/token";
 import { writeAuditLog } from "@/lib/audit/log";
+import { FEATURED_ACTIVITIES } from "@/data/event-content";
 
 // --- MEDIA & GALLERY ---
 export async function deleteMediaAssetAction(formData: FormData) {
@@ -98,6 +99,48 @@ export async function upsertActivityAction(formData: FormData) {
 
   revalidatePath("/admin/activities");
   revalidatePath("/activities");
+}
+
+export async function syncProgramActivitiesAction() {
+  const session = await requireStaffRole(["admin", "content_editor"]);
+  const admin = createSupabaseAdminClient();
+  if (!admin) return;
+
+  await admin
+    .from("activities")
+    .delete()
+    .in("slug", [
+      "banh-loc-que-huong",
+      "ao-dai-viet-sac-xuan",
+      "quang-tri-buoc-chan-xanh",
+    ]);
+
+  const rows = FEATURED_ACTIVITIES.map((a, idx) => ({
+    slug: a.slug,
+    title: a.title,
+    subtitle: a.subtitle,
+    summary: a.summary,
+    time_label: a.timeLabel,
+    location_label: a.locationLabel,
+    is_tentative: a.isTentative,
+    tentative_note: a.tentativeNote ?? "",
+    is_published: true,
+    sort_order: idx + 1,
+  }));
+
+  await admin.from("activities").upsert(rows, { onConflict: "slug" });
+
+  await writeAuditLog({
+    actorId: session.userId,
+    action: "sync_program_activities",
+    entityType: "activities",
+    entityId: null,
+    newData: { count: rows.length },
+  });
+
+  revalidatePath("/admin/activities");
+  revalidatePath("/activities");
+  revalidatePath("/");
 }
 
 // --- SCHEDULE ---

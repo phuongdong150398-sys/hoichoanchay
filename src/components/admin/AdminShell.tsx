@@ -235,7 +235,7 @@ const BREADCRUMB_MAP: Record<string, string> = {
   "audit-logs": "Nhật ký Audit",
   buffet: "Buffet",
   orders: "Đơn hàng",
-  runners: "Yoga Cộng Đồng",
+  runners: "Hồ sơ lưu trữ",
   content: "Nội dung",
 };
 

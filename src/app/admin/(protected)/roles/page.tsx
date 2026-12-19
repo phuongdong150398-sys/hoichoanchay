@@ -10,7 +10,7 @@ const ROLE_DESCRIPTIONS: Record<string, string[]> = {
     "Không truy cập dữ liệu tài chính & phân quyền",
   ],
   registration_manager: [
-    "Quản lý hồ sơ đăng ký, Dynamic Form Builder, Gian hàng & Yoga",
+    "Quản lý hồ sơ đăng ký, Dynamic Form Builder & Sơ đồ gian hàng",
     "Xuất/nhập danh sách CSV/Excel",
   ],
   payment_manager: [

@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) {
       return NextResponse.json(
         {
-          error: "Thông tin đăng ký giải chạy không hợp lệ",
+          error: "Thông tin đăng ký không hợp lệ",
           details: parsed.error.flatten().fieldErrors,
         },
         { status: 400 }
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Cổng đăng ký giải chạy Quảng Trị – Bước chân xanh chưa được mở chính thức.",
+            "Cổng đăng ký này hiện đã đóng và không nằm trong Chương trình 3 ngày mới.",
         },
         { status: 403 }
       );
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
 
     if (insertError || !inserted) {
       return NextResponse.json(
-        { error: "Không thể lưu thông tin đăng ký giải chạy." },
+        { error: "Không thể lưu thông tin đăng ký." },
         { status: 500 }
       );
     }

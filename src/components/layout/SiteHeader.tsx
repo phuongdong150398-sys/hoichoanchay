@@ -98,10 +98,10 @@ export function SiteHeader() {
                   {SITE_CONFIG.ctaLinks.buffet.label}
                 </Link>
                 <Link
-                  href={SITE_CONFIG.ctaLinks.run.href}
+                  href={SITE_CONFIG.ctaLinks.visitor.href}
                   className="block px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-beige"
                 >
-                  {SITE_CONFIG.ctaLinks.run.label}
+                  {SITE_CONFIG.ctaLinks.visitor.label}
                 </Link>
               </div>
             )}
@@ -146,10 +146,10 @@ export function SiteHeader() {
               {SITE_CONFIG.ctaLinks.buffet.label}
             </Link>
             <Link
-              href={SITE_CONFIG.ctaLinks.run.href}
+              href={SITE_CONFIG.ctaLinks.visitor.href}
               className="border border-gold bg-gold/20 px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-ink"
             >
-              {SITE_CONFIG.ctaLinks.run.label}
+              {SITE_CONFIG.ctaLinks.visitor.label}
             </Link>
           </div>
         </div>

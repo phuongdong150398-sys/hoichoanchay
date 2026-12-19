@@ -45,9 +45,17 @@ ON CONFLICT (code) DO UPDATE SET
 
 INSERT INTO public.activities (slug, title, subtitle, summary, time_label, location_label, is_tentative, tentative_note, sort_order)
 VALUES
-  ('banh-loc-que-huong', 'Bánh lọc quê hương – Kết nối non sông', 'Trình diễn nghệ thuật ẩm thực truyền thống Quảng Trị', 'Trình diễn nghệ thuật ẩm thực với mục tiêu đề xuất 10.000 chiếc bánh bột lọc thuần chay tạo hình bản đồ Việt Nam kết hợp mô hình Quảng Bình Quan.', '15h00 – 20h00 | 31/12/2026', 'Bảo tàng Quảng Trị (Dự kiến)', true, 'Mục tiêu đề xuất 10.000 bánh; hồ sơ Kỷ lục Việt Nam đang chờ xác nhận.', 1),
-  ('ao-dai-viet-sac-xuan', 'Áo dài Việt – Sắc xuân quê hương', 'Chương trình trình diễn áo dài truyền thống', 'Dự kiến phối hợp với Nghệ nhân Áo dài Đoan Trang tôn vinh vẻ đẹp trang phục Việt Nam.', 'Tối 01/01/2027 (Dự kiến)', 'Sân khấu chính Hội chợ', true, 'Lịch trình và khách mời đang chờ xác nhận chính thức.', 2),
-  ('quang-tri-buoc-chan-xanh', 'Chương trình Yoga Cộng Đồng', 'Khơi nguồn năng lượng xanh', 'Chương trình Yoga Cộng Đồng ngoài trời hưởng ứng lối sống tỉnh thức và bảo vệ môi trường.', '06h00 – 08h30 | 02/01/2027 (Dự kiến)', 'Khuôn viên Bảo tàng Quảng Trị (Dự kiến)', true, 'Chỉ mở đăng ký khi thống nhất phương án tổ chức và điều kiện an toàn.', 3),
-  ('khong-gian-am-thuc-va-san-pham-xanh', 'Không gian văn hóa ẩm thực thuần chay & sản phẩm xanh', 'Hội chợ trải nghiệm 30 gian hàng dự kiến', '30 gian hàng ẩm thực thuần chay, đặc sản địa phương, nông sản, OCOP và sản phẩm thân thiện môi trường.', '31/12/2026 – 02/01/2027', 'Khuôn viên Bảo tàng Quảng Trị (Dự kiến)', true, 'Phí gian hàng và danh sách đơn vị tham gia cập nhật sau.', 4),
-  ('dai-tiec-buffet-thuan-chay-40-mon', 'Đại tiệc Buffet Thuần chay 40 món', 'Hương vị xanh – Lan tỏa yêu thương', 'Thực đơn dự kiến 40 món thuần chay kết hợp nghệ thuật chế biến và nguyên liệu địa phương.', '16h00 – 20h00 | 02/01/2027', 'Khuôn viên Bảo tàng Quảng Trị (Dự kiến)', true, 'Giá vé và phương thức thanh toán chờ xác nhận chính thức.', 5)
-ON CONFLICT (slug) DO NOTHING;
+  ('khai-mac-van-nghe-ao-dai-doan-trang', 'Ngày 01 – GIEO MẦM: Khai mạc, Văn nghệ & Áo dài Đoan Trang', 'Khởi đầu hành trình xanh • Nghi thức Thắp sáng hồn Việt', 'Đêm khai mạc chào đón năm mới với Lễ khai mạc, Văn nghệ dân tộc Quảng Trị, Trình diễn áo dài Đoan Trang và Nghi thức Thắp sáng hồn Việt.', '17:00 – 19:00 | 31/12/2026', 'Sân khấu chính – Khu vực Bảo tàng Quảng Trị', false, NULL, 1),
+  ('banh-mi-yeu-thuong-va-workshop-xanh', 'Ngày 02 – LAN TỎA: Bánh mì yêu thương, Gian bếp xanh & Vẽ tranh', 'Trao yêu thương – Gửi an lành', 'Chuỗi hoạt động cộng đồng ngày đầu năm: Bánh mì yêu thương – Trao lộc đầu năm, Workshop Gian bếp xanh, Vẽ tranh vì hòa bình và Đêm hội ngộ xanh (dự kiến).', '07:30 – 21:00 | 01/01/2027', 'Khuôn viên Bảo tàng Quảng Trị', true, 'Chương trình Đêm hội ngộ xanh (19:00 – 21:00) hiện ở trạng thái Dự kiến.', 2),
+  ('workshop-danh-thuc-sinh-khi', 'Workshop Đánh thức sinh khí – Dinh dưỡng & Vận động', 'Ngày 03 – KẾT NỐI • Hội tụ những giá trị xanh', 'Chia sẻ kiến thức dinh dưỡng thuần thực vật và thực hành vận động nâng cao sức khỏe cho cộng đồng.', '08:30 – 10:15 | 02/01/2027', 'Khuôn viên Bảo tàng Quảng Trị', false, NULL, 3),
+  ('khong-gian-am-thuc-va-san-pham-xanh', 'Không gian văn hóa ẩm thực thuần chay & sản phẩm xanh', 'Hệ thống gian hàng tiêu chuẩn 3 × 3 m (Nhóm A & Nhóm B)', 'Các cụm gian hàng ẩm thực thuần chay, đặc sản địa phương, nông sản sạch, OCOP và sản phẩm thân thiện môi trường.', '31/12/2026 – 02/01/2027', 'Khu vực Bảo tàng Quảng Trị, đường Quang Trung', true, 'Trạng thái từng gian hàng đang được Ban Tổ chức rà soát và cập nhật trên Sơ đồ gian hàng.', 4),
+  ('dai-tiec-buffet-thuan-chay-40-mon', 'Lễ bế mạc & Đại tiệc Buffet Thuần chay 40 món', 'Ngày 03 – KẾT NỐI • Vé đăng ký riêng', 'Nghi thức tổng kết hành trình 3 ngày kết hợp Đại tiệc Buffet Thuần chay 40 món (vé đăng ký riêng).', '16:00 – 20:00 | 02/01/2027', 'Khuôn viên Bảo tàng Quảng Trị', false, 'Khung giờ 16:00 – 20:00 bao gồm cả Lễ bế mạc và Đại tiệc Buffet.', 5)
+ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  subtitle = EXCLUDED.subtitle,
+  summary = EXCLUDED.summary,
+  time_label = EXCLUDED.time_label,
+  location_label = EXCLUDED.location_label,
+  is_tentative = EXCLUDED.is_tentative,
+  tentative_note = EXCLUDED.tentative_note,
+  sort_order = EXCLUDED.sort_order;

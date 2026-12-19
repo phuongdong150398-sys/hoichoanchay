@@ -1,7 +1,16 @@
 import { requireStaffRole } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { FEATURED_ACTIVITIES } from "@/data/event-content";
-import { upsertActivityAction } from "@/features/admin/cms-actions";
+import {
+  syncProgramActivitiesAction,
+  upsertActivityAction,
+} from "@/features/admin/cms-actions";
+
+const DEPRECATED_SLUGS = new Set([
+  "banh-loc-que-huong",
+  "ao-dai-viet-sac-xuan",
+  "quang-tri-buoc-chan-xanh",
+]);
 
 export default async function AdminActivitiesPage() {
   await requireStaffRole(["admin", "content_editor"]);
@@ -28,11 +37,19 @@ export default async function AdminActivitiesPage() {
     dbActivities = data ?? [];
   }
 
+  const activeDbActivities = dbActivities.filter(
+    (a) => !DEPRECATED_SLUGS.has(a.slug)
+  );
+  const hasDeprecatedOrMissing =
+    dbActivities.some((a) => DEPRECATED_SLUGS.has(a.slug)) ||
+    activeDbActivities.length < FEATURED_ACTIVITIES.length;
+
   const items =
-    dbActivities.length > 0
-      ? dbActivities
+    activeDbActivities.length > 0 && !hasDeprecatedOrMissing
+      ? activeDbActivities
       : FEATURED_ACTIVITIES.map((a) => ({
-          id: "",
+          id:
+            activeDbActivities.find((d) => d.slug === a.slug)?.id ?? "",
           slug: a.slug,
           title: a.title,
           subtitle: a.subtitle,
@@ -46,14 +63,25 @@ export default async function AdminActivitiesPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold">
-          Quản lý Hoạt động Sự kiện
-        </h1>
-        <p className="mt-1 text-sm text-muted">
-          Chỉnh sửa tiêu đề, thời gian, địa điểm và trạng thái Dự kiến/Chính
-          thức của từng hoạt động trong Supabase.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="font-serif text-3xl font-semibold">
+            Quản lý Hoạt động Sự kiện
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            Chỉnh sửa tiêu đề, thời gian, địa điểm và trạng thái Dự kiến/Chính
+            thức của từng hoạt động trong Supabase.
+          </p>
+        </div>
+
+        <form action={syncProgramActivitiesAction}>
+          <button
+            type="submit"
+            className="cursor-pointer border border-forest bg-forest px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-forest-dark"
+          >
+            Đồng bộ theo Chương trình 3 ngày mới
+          </button>
+        </form>
       </div>
 
       <div className="space-y-6">

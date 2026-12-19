@@ -1,9 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { FEATURED_ACTIVITIES } from "@/data/event-content";
 import { PageHeader } from "@/components/ui/PageHeader";
+
+const LEGACY_ACTIVITY_SLUGS = new Set([
+  "banh-loc-que-huong",
+  "ao-dai-viet-sac-xuan",
+  "quang-tri-buoc-chan-xanh",
+]);
 
 export function generateStaticParams() {
   return FEATURED_ACTIVITIES.map((a) => ({ slug: a.slug }));
@@ -15,6 +21,9 @@ export default async function ActivityDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (LEGACY_ACTIVITY_SLUGS.has(slug)) {
+    redirect("/lich-trinh");
+  }
   const activity = FEATURED_ACTIVITIES.find((a) => a.slug === slug);
 
   if (!activity) {

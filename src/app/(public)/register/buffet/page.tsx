@@ -17,7 +17,7 @@ export const metadata = {
 const BUFFET_GROUPS = [
   {
     name: "Khai vị & Gỏi thanh mát",
-    desc: "Gỏi cuốn ngũ sắc, nộm hoa chuối, súp sen nấm đông cô, bánh lọc thuần chay Quảng Trị.",
+    desc: "Gỏi cuốn ngũ sắc, nộm hoa chuối, súp sen nấm đông cô, bánh truyền thống miền Trung.",
   },
   {
     name: "Món chính & Đặc sản bản địa",

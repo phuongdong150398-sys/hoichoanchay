@@ -143,7 +143,7 @@ export default async function AdminSettingsPage() {
               defaultChecked={settings?.runner_reg_open ?? false}
               className="h-4 w-4 accent-forest"
             />
-            <span>Mở cổng Đăng ký Yoga Cộng Đồng</span>
+            <span>Mở cổng Đăng ký Workshop Dinh dưỡng & Vận động</span>
           </label>
         </div>
 

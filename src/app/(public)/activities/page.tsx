@@ -6,19 +6,18 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 
 export const metadata = {
-  title: "05 Hoạt động trọng điểm",
+  title: "Chương trình & Hoạt động Lễ hội",
   description:
-    "Khám phá 05 hoạt động văn hóa, ẩm thực thuần chay, trình diễn áo dài, giải chạy bộ và đại tiệc buffet 40 món tại Vegan Food Fair 2027.",
+    "Khám phá hành trình trải nghiệm 3 ngày Gieo Mầm – Lan Tỏa – Kết Nối, không gian gian hàng xanh và Đại tiệc Buffet Thuần chay 40 món tại Vegan Food Fair 2027.",
 };
 
 export default function ActivitiesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Chương trình lễ hội"
-        title="Năm hoạt động trọng điểm"
-        description="Hội tụ ẩm thực thuần chay, nghệ thuật truyền thống, thể thao cộng đồng và kết nối văn hóa địa phương tại Quảng Trị."
-        isTentative
+        eyebrow="Hành trình trải nghiệm 3 ngày"
+        title="Các hoạt động theo Chương trình chính thức"
+        description="Gieo Mầm (31/12/2026) — Lan Tỏa (01/01/2027) — Kết Nối (02/01/2027) cùng không gian gian hàng thuần chay và Đại tiệc Buffet 40 món."
       />
 
       <section className="bg-ivory py-16 sm:py-20">
