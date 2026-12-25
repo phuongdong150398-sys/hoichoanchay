@@ -9,6 +9,9 @@ const LEGACY_ACTIVITY_SLUGS = new Set([
   "banh-loc-que-huong",
   "ao-dai-viet-sac-xuan",
   "quang-tri-buoc-chan-xanh",
+  "khai-mac-van-nghe-ao-dai-doan-trang",
+  "banh-mi-yeu-thuong-va-workshop-xanh",
+  "workshop-danh-thuc-sinh-khi",
 ]);
 
 export function generateStaticParams() {

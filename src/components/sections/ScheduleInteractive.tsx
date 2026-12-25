@@ -48,10 +48,10 @@ function SlotCard({
   compact?: boolean;
 }) {
   return (
-    <article className="flex flex-col justify-between border border-forest/15 bg-white p-5 transition-colors hover:border-forest/35">
+    <article className="flex flex-col justify-between rounded-2xl border border-border-green bg-white p-5 shadow-xs transition-all hover:border-sage/45 hover:shadow-md">
       <div>
         {!compact && slot.imageSrc && (
-          <div className="relative mb-4 aspect-[16/9] overflow-hidden border border-forest/10 bg-beige">
+          <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-border-gold bg-cream">
             <Image
               src={slot.imageSrc}
               alt={slot.title}
@@ -63,17 +63,17 @@ function SlotCard({
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 bg-forest/10 px-2.5 py-1 text-xs font-bold text-forest">
-            <Clock className="h-3.5 w-3.5 text-gold-dark" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-green bg-surface-green px-3 py-1 text-xs font-bold text-heading">
+            <Clock className="h-3.5 w-3.5 text-sage" aria-hidden="true" />
             {slot.time}
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-sage">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-sage">
             {slot.category}
           </span>
           {slot.isTentative && <Badge variant="tentative">Dự kiến</Badge>}
         </div>
 
-        <h3 className="mt-3 font-serif text-xl font-semibold text-ink">
+        <h3 className="mt-3 font-serif text-xl font-bold text-heading">
           {slot.title}
         </h3>
         <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
@@ -81,7 +81,7 @@ function SlotCard({
         </p>
       </div>
 
-      <div className="mt-4 space-y-3 border-t border-forest/10 pt-3">
+      <div className="mt-4 space-y-3 border-t border-border-green pt-3">
         <div className="flex items-center gap-1.5 text-xs text-muted">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-sage" aria-hidden="true" />
           <span>{slot.location}</span>
@@ -91,7 +91,7 @@ function SlotCard({
           {slot.registrationHref && (
             <Link
               href={slot.registrationHref}
-              className="bg-forest px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-forest-dark"
+              className="btn-primary-gold px-3.5 py-1.5 text-[11px] uppercase tracking-wider"
             >
               {slot.registrationLabel ?? "Đăng ký"}
             </Link>
@@ -99,19 +99,21 @@ function SlotCard({
           {slot.activitySlug && (
             <Link
               href={`/activities/${slot.activitySlug}`}
-              className="border border-forest/25 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-forest hover:bg-ivory"
+              className="rounded-[10px] border border-border-green bg-cream px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-heading hover:bg-surface-green"
             >
               Chi tiết
             </Link>
           )}
-          <button
-            type="button"
-            onClick={() => buildIcsFile(dateKey, slot)}
-            className="inline-flex cursor-pointer items-center gap-1 border border-forest/20 px-2.5 py-1.5 text-[11px] font-semibold text-muted hover:border-forest hover:text-forest"
-          >
-            <CalendarPlus className="h-3.5 w-3.5" />
-            Thêm vào lịch
-          </button>
+          {slot.startTime && (
+            <button
+              type="button"
+              onClick={() => buildIcsFile(dateKey, slot)}
+              className="inline-flex cursor-pointer items-center gap-1 border border-forest/20 px-2.5 py-1.5 text-[11px] font-semibold text-muted hover:border-forest hover:text-forest"
+            >
+              <CalendarPlus className="h-3.5 w-3.5" />
+              Thêm vào lịch
+            </button>
+          )}
         </div>
       </div>
     </article>
@@ -139,14 +141,14 @@ export function ScheduleInteractive({
           Lịch trình có thể được điều chỉnh theo thông báo của Ban Tổ chức.
         </p>
         <div className="hidden items-center gap-1.5 lg:flex">
-          <button
+            <button
             type="button"
             onClick={() => setViewMode("columns")}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-xs font-semibold",
               viewMode === "columns"
-                ? "border-forest bg-forest text-white"
-                : "border-forest/20 bg-white text-ink"
+                ? "border-forest bg-forest text-ivory"
+                : "border-border-green bg-white text-heading hover:bg-surface-green"
             )}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
@@ -156,10 +158,10 @@ export function ScheduleInteractive({
             type="button"
             onClick={() => setViewMode("tabs")}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-xs font-semibold",
               viewMode === "tabs"
-                ? "border-forest bg-forest text-white"
-                : "border-forest/20 bg-white text-ink"
+                ? "border-forest bg-forest text-ivory"
+                : "border-border-green bg-white text-heading hover:bg-surface-green"
             )}
           >
             <List className="h-3.5 w-3.5" />
@@ -174,16 +176,16 @@ export function ScheduleInteractive({
           {days.map((day) => (
             <section
               key={day.dateKey}
-              className="flex flex-col border border-forest/15 bg-beige/35"
+              className="flex flex-col overflow-hidden rounded-2xl border border-border-green bg-surface-green/60 shadow-xs"
             >
-              <div className="border-b border-gold/40 bg-forest p-6 text-white">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+              <div className="bg-brand-gradient border-b border-gold/50 p-6 text-ivory">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
                   {day.dayNumberLabel} • {day.dateLabel}
                 </span>
-                <h3 className="mt-1 font-serif text-2xl font-semibold">
+                <h3 className="mt-1 font-serif text-2xl font-bold text-ivory">
                   {day.themeName}
                 </h3>
-                <p className="mt-1 text-xs italic text-ivory/85">
+                <p className="mt-1 text-xs italic text-gold-light">
                   {day.themeSubtitle}
                 </p>
               </div>
@@ -217,27 +219,27 @@ export function ScheduleInteractive({
                   type="button"
                   onClick={() => setActiveKey(day.dateKey)}
                   className={cn(
-                    "cursor-pointer border px-5 py-4 text-left transition-all",
+                    "cursor-pointer rounded-2xl border px-5 py-4 text-left transition-all",
                     isSelected
-                      ? "border-forest bg-forest text-white shadow-sm"
-                      : "border-forest/15 bg-white text-ink hover:border-forest/40 hover:bg-beige/40"
+                      ? "bg-brand-gradient border-gold/60 text-ivory shadow-md"
+                      : "border-border-green bg-white text-heading hover:border-sage/45 hover:bg-surface-green"
                   )}
                 >
                   <span
                     className={cn(
-                      "block text-[11px] font-semibold uppercase tracking-[0.2em]",
+                      "block text-[11px] font-bold uppercase tracking-[0.2em]",
                       isSelected ? "text-gold" : "text-muted"
                     )}
                   >
                     {day.dateLabel}
                   </span>
-                  <span className="mt-1 block font-serif text-xl font-semibold">
+                  <span className="mt-1 block font-serif text-xl font-bold">
                     {day.themeTitle}
                   </span>
                   <span
                     className={cn(
                       "mt-0.5 block text-xs italic",
-                      isSelected ? "text-ivory/85" : "text-muted"
+                      isSelected ? "text-gold-light" : "text-muted"
                     )}
                   >
                     {day.themeSubtitle}

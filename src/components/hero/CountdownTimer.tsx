@@ -89,12 +89,12 @@ export function CountdownTimer() {
       {blocks.map((block) => (
         <div
           key={block.label}
-          className="flex min-w-[68px] flex-col items-center border border-gold/35 bg-forest-dark/70 px-3 py-2.5 backdrop-blur-md sm:min-w-[82px] sm:px-4 sm:py-3"
+          className="flex min-w-[68px] flex-col items-center rounded-xl border border-gold/50 bg-forest-dark/75 px-3 py-2.5 shadow-sm backdrop-blur-md sm:min-w-[82px] sm:px-4 sm:py-3"
         >
-          <span className="font-serif text-2xl font-semibold text-gold sm:text-3xl">
+          <span className="font-serif text-2xl font-bold text-gold sm:text-3xl">
             {String(block.value).padStart(2, "0")}
           </span>
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-ivory/80">
+          <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory/90">
             {block.label}
           </span>
         </div>

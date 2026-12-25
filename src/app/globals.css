@@ -1,16 +1,61 @@
 @import "tailwindcss";
 
+:root {
+  --brand-primary: #004D25;
+  --brand-primary-dark: #00351C;
+  --brand-primary-hover: #006B30;
+  --brand-secondary: #327D0B;
+  --brand-fresh-green: #83C923;
+  --brand-light-green: #B6E35A;
+
+  --brand-gold: #F4C52C;
+  --brand-gold-light: #FFE477;
+  --brand-gold-dark: #C99513;
+  --brand-gold-soft: #FFF0AE;
+
+  --background: #FFF8E5;
+  --surface: #FFFFFF;
+  --surface-cream: #FFFCF2;
+  --surface-green: #EDF6E5;
+
+  --heading: #075221;
+  --foreground: #243524;
+  --muted-foreground: #64745E;
+  --inverse-foreground: #FFF8E5;
+  --text-on-gold: #00351C;
+
+  --price-highlight: #C51019;
+  --logo-teal: #07877F;
+  --border: #D5E5CC;
+  --border-gold: #E4D6A4;
+}
+
 @theme {
-  --color-forest: #244D38;
-  --color-forest-dark: #173325;
-  --color-sage: #6F9569;
-  --color-ivory: #F4F0E5;
-  --color-beige: #E9E1D2;
-  --color-gold: #D9B86C;
-  --color-gold-dark: #B69243;
-  --color-terracotta: #9C523B;
-  --color-ink: #202820;
-  --color-muted: #5F665C;
+  --color-forest: #004D25;
+  --color-forest-dark: #00351C;
+  --color-forest-hover: #006B30;
+  --color-sage: #327D0B;
+  --color-fresh-green: #83C923;
+  --color-light-green: #B6E35A;
+
+  --color-ivory: #FFF8E5;
+  --color-cream: #FFFCF2;
+  --color-beige: #EDF6E5;
+  --color-surface-green: #EDF6E5;
+
+  --color-gold: #F4C52C;
+  --color-gold-light: #FFE477;
+  --color-gold-dark: #C99513;
+  --color-gold-soft: #FFF0AE;
+
+  --color-heading: #075221;
+  --color-ink: #243524;
+  --color-muted: #64745E;
+  --color-price: #C51019;
+  --color-logo-teal: #07877F;
+  --color-terracotta: #C51019;
+  --color-border-green: #D5E5CC;
+  --color-border-gold: #E4D6A4;
   --color-white: #FFFFFF;
 
   --font-serif: var(--font-cormorant), "Georgia", serif;
@@ -20,14 +65,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F4F0E5;
-    color: #202820;
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #F4F0E5;
-    color: #202820;
+    background-color: var(--background);
+    color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -35,6 +80,107 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     letter-spacing: -0.015em;
+  }
+}
+
+@layer utilities {
+  .bg-brand-gradient {
+    background-image: linear-gradient(
+      135deg,
+      #00351C 0%,
+      #004D25 45%,
+      #327D0B 100%
+    );
+  }
+
+  .bg-fresh-gradient {
+    background-image: linear-gradient(
+      135deg,
+      #327D0B 0%,
+      #83C923 100%
+    );
+  }
+
+  .bg-gold-gradient {
+    background-image: linear-gradient(
+      135deg,
+      #FFE477 0%,
+      #F4C52C 50%,
+      #C99513 100%
+    );
+  }
+
+  .bg-cream-gradient {
+    background-image: linear-gradient(
+      180deg,
+      #FFFCF2 0%,
+      #FFF8E5 100%
+    );
+  }
+
+  .bg-hero-overlay {
+    background-image: linear-gradient(
+      90deg,
+      rgba(0, 53, 28, 0.96) 0%,
+      rgba(0, 77, 37, 0.78) 35%,
+      rgba(0, 77, 37, 0.25) 70%,
+      rgba(0, 77, 37, 0.05) 100%
+    );
+  }
+
+  .btn-primary-gold {
+    background-image: linear-gradient(135deg, #FFE477 0%, #F4C52C 50%, #C99513 100%);
+    color: #00351C;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(201, 149, 19, 0.25);
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary-gold:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 18px rgba(201, 149, 19, 0.34);
+  }
+
+  .btn-primary-gold:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary-gold:focus-visible {
+    outline: 2px solid #FFE477;
+    outline-offset: 2px;
+  }
+
+  .btn-primary-gold:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary-green {
+    background-color: #004D25;
+    color: #FFF8E5;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0, 53, 28, 0.16);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .btn-secondary-green:hover {
+    background-color: #006B30;
+  }
+
+  .btn-secondary-green:active {
+    transform: translateY(1px);
+  }
+
+  .btn-secondary-green:focus-visible {
+    outline: 2px solid #F4C52C;
+    outline-offset: 2px;
+  }
+
+  .btn-secondary-green:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 }
 
@@ -50,7 +196,7 @@
 }
 
 .editorial-grid-pattern {
-  background-image: linear-gradient(to right, rgba(36, 77, 56, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(36, 77, 56, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(0, 77, 37, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 77, 37, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }

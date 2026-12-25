@@ -66,7 +66,7 @@ export default function RegisterVisitorPage() {
       <PageHeader
         eyebrow="Miễn phí vé tham quan • 31/12/2026 – 02/01/2027"
         title="Đăng ký Tham gia Lễ hội"
-        description="Đăng ký trước thông tin tham quan tại Khu vực Bảo tàng Quảng Trị, đường Quang Trung để Ban Tổ chức đón tiếp chu đáo."
+        description="Đăng ký trước thông tin tham quan tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới để Ban Tổ chức đón tiếp chu đáo."
       />
 
       <section className="bg-ivory py-14 sm:py-20">
@@ -145,7 +145,7 @@ export default function RegisterVisitorPage() {
                     type="tel"
                     {...register("phone")}
                     className="mt-1.5 w-full border border-forest/20 bg-ivory/40 px-3.5 py-2.5 text-sm"
-                    placeholder="0984 283 607"
+                    placeholder="0989 631 186"
                   />
                   {errors.phone && (
                     <p className="mt-1 text-xs text-red-700">

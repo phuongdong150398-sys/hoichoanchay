@@ -1,8 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { INITIAL_BOOTHS } from "@/data/booth-map";
 import { FEATURED_ACTIVITIES, SCHEDULE_DAYS } from "@/data/event-content";
+import {
+  BUFFET_MENU_CATEGORIES,
+  OFFICIAL_BUFFET_INFO,
+  OFFICIAL_PUBLICATIONS,
+} from "@/data/official-buffet";
 
-describe("Booth Map & 3-Day Schedule Integrity", () => {
+describe("Booth Map, 3-Day Schedule & Official Buffet Integrity", () => {
   it("contains unique booth codes for 1A-16A, 1B-16B, and 1BM", () => {
     const codes = INITIAL_BOOTHS.map((b) => b.boothCode);
     const unique = new Set(codes);
@@ -28,16 +33,18 @@ describe("Booth Map & 3-Day Schedule Integrity", () => {
     expect(unmarked.every((b) => b.status === "pending")).toBe(true);
   });
 
-  it("matches official 3-day schedule themes and marks Đêm hội ngộ xanh tentative", () => {
+  it("matches official 3-day schedule themes and 16:00-20:00 Buffet slot on 02/01/2027", () => {
     expect(SCHEDULE_DAYS).toHaveLength(3);
     expect(SCHEDULE_DAYS[0]?.themeName).toBe("GIEO MẦM");
     expect(SCHEDULE_DAYS[1]?.themeName).toBe("LAN TỎA");
     expect(SCHEDULE_DAYS[2]?.themeName).toBe("KẾT NỐI");
 
-    const day2Night = SCHEDULE_DAYS[1]?.slots.find((s) =>
-      s.title.includes("Đêm hội ngộ xanh")
+    const day3Buffet = SCHEDULE_DAYS[2]?.slots.find((s) =>
+      s.title.includes("Đại tiệc Buffet Thuần chay 40 món")
     );
-    expect(day2Night?.isTentative).toBe(true);
+    expect(day3Buffet?.startTime).toBe("16:00");
+    expect(day3Buffet?.endTime).toBe("20:00");
+    expect(day3Buffet?.isTentative).toBe(false);
   });
 
   it("excludes deprecated activities from FEATURED_ACTIVITIES", () => {
@@ -45,8 +52,19 @@ describe("Booth Map & 3-Day Schedule Integrity", () => {
     expect(slugs).not.toContain("banh-loc-que-huong");
     expect(slugs).not.toContain("ao-dai-viet-sac-xuan");
     expect(slugs).not.toContain("quang-tri-buoc-chan-xanh");
-    expect(slugs).toContain("khai-mac-van-nghe-ao-dai-doan-trang");
-    expect(slugs).toContain("banh-mi-yeu-thuong-va-workshop-xanh");
-    expect(slugs).toContain("workshop-danh-thuc-sinh-khi");
+    expect(slugs).toContain("khong-gian-am-thuc-va-san-pham-xanh");
+    expect(slugs).toContain("dai-tiec-buffet-thuan-chay-40-mon");
+  });
+
+  it("stores official 129,000 VND adult & 59,000 VND child ticket prices and 41 menu items", () => {
+    expect(OFFICIAL_BUFFET_INFO.adultTicket.priceVnd).toBe(129000);
+    expect(OFFICIAL_BUFFET_INFO.childTicket.priceVnd).toBe(59000);
+
+    const totalItems = BUFFET_MENU_CATEGORIES.reduce(
+      (sum, c) => sum + c.items.length,
+      0
+    );
+    expect(totalItems).toBe(41);
+    expect(OFFICIAL_PUBLICATIONS).toHaveLength(4);
   });
 });

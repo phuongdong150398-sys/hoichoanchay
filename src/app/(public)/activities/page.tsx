@@ -25,10 +25,10 @@ export default function ActivitiesPage() {
           {FEATURED_ACTIVITIES.map((activity) => (
             <article
               key={activity.slug}
-              className="grid items-center gap-8 border border-forest/15 bg-white p-6 sm:p-10 lg:grid-cols-12"
+              className="grid items-center gap-8 rounded-2xl border border-border-green bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden border border-forest/15 bg-beige">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border-gold bg-cream">
                   <Image
                     src={activity.imageSrc}
                     alt={activity.imageAlt}
@@ -41,7 +41,7 @@ export default function ActivitiesPage() {
 
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-serif text-2xl font-semibold text-gold-dark">
+                  <span className="rounded-lg bg-gold-soft px-3 py-1 font-serif text-xl font-bold text-forest-dark">
                     Hoạt động {activity.number}
                   </span>
                   {activity.isTentative && (
@@ -49,7 +49,7 @@ export default function ActivitiesPage() {
                   )}
                 </div>
 
-                <h2 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+                <h2 className="mt-2 font-serif text-2xl font-bold text-heading sm:text-3xl">
                   {activity.title}
                 </h2>
                 <p className="mt-1 text-sm font-medium text-sage">
@@ -74,7 +74,7 @@ export default function ActivitiesPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={`/activities/${activity.slug}`}
-                    className="inline-flex items-center gap-2 bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-forest-dark"
+                    className="btn-secondary-green inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.12em]"
                   >
                     Xem chi tiết
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -82,7 +82,7 @@ export default function ActivitiesPage() {
                   {activity.ctaHref && activity.ctaLabel && (
                     <Link
                       href={activity.ctaHref}
-                      className="inline-flex items-center gap-2 border border-forest/30 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest hover:bg-beige"
+                      className="inline-flex items-center gap-2 rounded-[10px] border border-forest/35 bg-cream px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-heading hover:bg-surface-green"
                     >
                       {activity.ctaLabel}
                     </Link>

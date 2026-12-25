@@ -18,7 +18,7 @@ export default async function BoothMapPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Khu vực Bảo tàng Quảng Trị – đường Quang Trung"
+        eyebrow="Khu vực Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới"
         title="Sơ đồ Gian hàng Hội chợ"
         description="Nhấn vào từng gian hàng (3 × 3 m) để xem trạng thái, thông tin công khai, mã QR riêng và gửi yêu cầu đăng ký gian hàng."
         isTentative

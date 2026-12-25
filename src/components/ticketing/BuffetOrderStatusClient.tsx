@@ -226,7 +226,7 @@ export function BuffetOrderStatusClient({
   return (
     <div className="grid gap-8 lg:grid-cols-12">
       <div className="space-y-5 border border-forest/15 bg-white p-6 sm:p-8 lg:col-span-6">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-dark">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sage">
           <Clock className="h-4 w-4" />
           <span>Chờ chuyển khoản & đối soát</span>
         </div>

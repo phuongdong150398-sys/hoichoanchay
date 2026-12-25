@@ -234,4 +234,77 @@ export async function updatePaymentConfigAction(formData: FormData) {
 
   revalidatePath("/admin/settings");
   revalidatePath("/register/buffet");
+  revalidatePath("/dat-ve");
+}
+
+export async function syncOfficialPricingAndVenueAction() {
+  const session = await requireStaffRole(["admin"]);
+  const admin = createSupabaseAdminClient();
+  if (!admin) return;
+
+  const { data: current } = await admin
+    .from("event_settings")
+    .select("id")
+    .limit(1)
+    .single();
+
+  if (current) {
+    await admin
+      .from("event_settings")
+      .update({
+        venue_name: "Bảo tàng Quảng Trị",
+        venue_address: "08 Hùng Vương, Đồng Hới, Quảng Trị",
+        is_venue_confirmed: true,
+        buffet_reg_open: true,
+        show_buffet_prices: true,
+        contact_info: {
+          hotlines: ["0989 631 186", "0773 665 656"],
+          email: "lehoiamthucthuanchay@gmail.com",
+          fanpage: "Lễ Hội Ẩm Thực Thuần Chay – Vegan Food Fair",
+        },
+      })
+      .eq("id", current.id);
+  }
+
+  await admin.from("buffet_ticket_types").upsert(
+    [
+      {
+        code: "ADULT",
+        name: "Vé Người lớn (Cao từ 1,3m trở lên)",
+        description:
+          "Áp dụng cho 01 khách tham dự Đại tiệc Buffet Thuần chay 40 món (16h00 – 20h00, 02/01/2027)",
+        price_vnd: 129000,
+        is_active: true,
+        is_price_confirmed: true,
+      },
+      {
+        code: "CHILD",
+        name: "Vé Trẻ em (Từ đủ 3 tuổi, cao dưới 1,3m)",
+        description:
+          "Áp dụng cho 01 trẻ em tham dự Đại tiệc Buffet Thuần chay 40 món (16h00 – 20h00, 02/01/2027)",
+        price_vnd: 59000,
+        is_active: true,
+        is_price_confirmed: true,
+      },
+    ],
+    { onConflict: "code" }
+  );
+
+  await writeAuditLog({
+    actorId: session.userId,
+    action: "sync_official_pricing_and_venue",
+    entityType: "event_settings",
+    entityId: current?.id ?? null,
+    newData: {
+      adultPriceVnd: 129000,
+      childPriceVnd: 59000,
+      venueAddress: "08 Hùng Vương, Đồng Hới, Quảng Trị",
+    },
+  });
+
+  revalidatePath("/admin/settings");
+  revalidatePath("/dat-ve");
+  revalidatePath("/register/buffet");
+  revalidatePath("/dang-ky/buffet-40-mon");
+  revalidatePath("/");
 }

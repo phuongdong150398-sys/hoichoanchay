@@ -24,32 +24,34 @@ INSERT INTO public.event_settings (
   '2026-12-31T08:00:00+07:00',
   '2027-01-02T22:00:00+07:00',
   'Bảo tàng Quảng Trị',
-  '08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị',
+  '08 Hùng Vương, Đồng Hới, Quảng Trị',
+  true,
+  true,
+  true,
   false,
   true,
-  true,
-  false,
-  true,
-  '{"hotlines": ["0984 283 607", "0989 631 186"], "email": "lehoiamthucthuanchay@gmail.com", "fanpage": "Lễ Hội Ẩm Thực Thuần Chay – Vegan Food Fair"}'::jsonb,
+  '{"hotlines": ["0989 631 186", "0773 665 656"], "email": "lehoiamthucthuanchay@gmail.com", "fanpage": "Lễ Hội Ẩm Thực Thuần Chay – Vegan Food Fair"}'::jsonb,
   '{"mode": "manual_bank", "is_configured": false}'::jsonb
 );
 
 INSERT INTO public.buffet_ticket_types (code, name, description, price_vnd, is_active, is_price_confirmed)
 VALUES
-  ('ADULT', 'Vé Buffet Người lớn', 'Áp dụng cho Đại tiệc Buffet Thuần chay 40 món tối 02/01/2027', 399000, true, true),
-  ('CHILD', 'Vé Buffet Trẻ em', 'Áp dụng theo chính sách vé trẻ em được Ban Tổ chức duyệt (chờ chốt giá)', 0, false, false)
+  ('ADULT', 'Vé Người lớn (Cao từ 1,3m trở lên)', 'Áp dụng cho 01 khách tham dự Đại tiệc Buffet Thuần chay 40 món (16h00 – 20h00, 02/01/2027)', 129000, true, true),
+  ('CHILD', 'Vé Trẻ em (Từ đủ 3 tuổi, cao dưới 1,3m)', 'Áp dụng cho 01 trẻ em tham dự Đại tiệc Buffet Thuần chay 40 món (16h00 – 20h00, 02/01/2027)', 59000, true, true)
 ON CONFLICT (code) DO UPDATE SET
+  name = EXCLUDED.name,
+  description = EXCLUDED.description,
   price_vnd = EXCLUDED.price_vnd,
   is_active = EXCLUDED.is_active,
   is_price_confirmed = EXCLUDED.is_price_confirmed;
 
 INSERT INTO public.activities (slug, title, subtitle, summary, time_label, location_label, is_tentative, tentative_note, sort_order)
 VALUES
-  ('khai-mac-van-nghe-ao-dai-doan-trang', 'Ngày 01 – GIEO MẦM: Khai mạc, Văn nghệ & Áo dài Đoan Trang', 'Khởi đầu hành trình xanh • Nghi thức Thắp sáng hồn Việt', 'Đêm khai mạc chào đón năm mới với Lễ khai mạc, Văn nghệ dân tộc Quảng Trị, Trình diễn áo dài Đoan Trang và Nghi thức Thắp sáng hồn Việt.', '17:00 – 19:00 | 31/12/2026', 'Sân khấu chính – Khu vực Bảo tàng Quảng Trị', false, NULL, 1),
-  ('banh-mi-yeu-thuong-va-workshop-xanh', 'Ngày 02 – LAN TỎA: Bánh mì yêu thương, Gian bếp xanh & Vẽ tranh', 'Trao yêu thương – Gửi an lành', 'Chuỗi hoạt động cộng đồng ngày đầu năm: Bánh mì yêu thương – Trao lộc đầu năm, Workshop Gian bếp xanh, Vẽ tranh vì hòa bình và Đêm hội ngộ xanh (dự kiến).', '07:30 – 21:00 | 01/01/2027', 'Khuôn viên Bảo tàng Quảng Trị', true, 'Chương trình Đêm hội ngộ xanh (19:00 – 21:00) hiện ở trạng thái Dự kiến.', 2),
-  ('workshop-danh-thuc-sinh-khi', 'Workshop Đánh thức sinh khí – Dinh dưỡng & Vận động', 'Ngày 03 – KẾT NỐI • Hội tụ những giá trị xanh', 'Chia sẻ kiến thức dinh dưỡng thuần thực vật và thực hành vận động nâng cao sức khỏe cho cộng đồng.', '08:30 – 10:15 | 02/01/2027', 'Khuôn viên Bảo tàng Quảng Trị', false, NULL, 3),
-  ('khong-gian-am-thuc-va-san-pham-xanh', 'Không gian văn hóa ẩm thực thuần chay & sản phẩm xanh', 'Hệ thống gian hàng tiêu chuẩn 3 × 3 m (Nhóm A & Nhóm B)', 'Các cụm gian hàng ẩm thực thuần chay, đặc sản địa phương, nông sản sạch, OCOP và sản phẩm thân thiện môi trường.', '31/12/2026 – 02/01/2027', 'Khu vực Bảo tàng Quảng Trị, đường Quang Trung', true, 'Trạng thái từng gian hàng đang được Ban Tổ chức rà soát và cập nhật trên Sơ đồ gian hàng.', 4),
-  ('dai-tiec-buffet-thuan-chay-40-mon', 'Lễ bế mạc & Đại tiệc Buffet Thuần chay 40 món', 'Ngày 03 – KẾT NỐI • Vé đăng ký riêng', 'Nghi thức tổng kết hành trình 3 ngày kết hợp Đại tiệc Buffet Thuần chay 40 món (vé đăng ký riêng).', '16:00 – 20:00 | 02/01/2027', 'Khuôn viên Bảo tàng Quảng Trị', false, 'Khung giờ 16:00 – 20:00 bao gồm cả Lễ bế mạc và Đại tiệc Buffet.', 5)
+  ('khong-gian-am-thuc-va-san-pham-xanh', '30 Gian hàng Ẩm thực, OCOP & Sản phẩm xanh', 'Không gian ẩm thực xanh • Hội chợ vào cửa tự do', 'Hội tụ 30 gian hàng ẩm thực thuần chay, trải nghiệm OCOP và đặc sản địa phương Quảng Trị.', '31/12/2026 – 02/01/2027', 'Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới', false, NULL, 1),
+  ('van-hoa-nghe-thuat-va-ao-dai', 'Biểu diễn văn hóa nghệ thuật & Trình diễn áo dài', 'Ngày 01 – GIEO MẦM • 31/12/2026', 'Khai mạc Hội chợ, biểu diễn văn hóa nghệ thuật, trình diễn áo dài và không gian ẩm thực xanh.', '31/12/2026 (Chờ BTC chốt giờ)', 'Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới', true, 'Khung giờ chi tiết từng tiết mục Ngày 01 sẽ được Ban Tổ chức công bố.', 2),
+  ('thien-nguyen-va-ve-tranh-vi-hoa-binh', 'Hoạt động thiện nguyện & Vẽ tranh Vì Hòa Bình', 'Ngày 02 – LAN TỎA • 01/01/2027', 'Chuỗi hoạt động cộng đồng lan tỏa lòng nhân ái với Hoạt động thiện nguyện và Vẽ tranh Vì Hòa Bình.', '01/01/2027 (Chờ BTC chốt giờ)', 'Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới', true, 'Khung giờ chi tiết Ngày 02 đang chờ xác nhận.', 3),
+  ('yoga-cong-dong-va-workshop-dinh-duong', 'Yoga cộng đồng & Workshop dinh dưỡng', 'Ngày 03 – KẾT NỐI • 02/01/2027', 'Yoga cộng đồng ngoài trời và Workshop dinh dưỡng thuần thực vật.', '02/01/2027 (Chờ BTC chốt giờ)', 'Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới', true, 'Khung giờ chi tiết buổi sáng Ngày 03 đang chờ xác nhận.', 4),
+  ('dai-tiec-buffet-thuan-chay-40-mon', 'Đại tiệc Buffet Thuần chay 40 món', '16h00 – 20h00, Thứ Bảy, 02/01/2027 • Vé đăng ký riêng', 'Đại tiệc Buffet Thuần chay 40 món với Vé Người lớn 129.000 VNĐ và Vé Trẻ em 59.000 VNĐ.', '16:00 – 20:00 | 02/01/2027', 'Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới', false, NULL, 5)
 ON CONFLICT (slug) DO UPDATE SET
   title = EXCLUDED.title,
   subtitle = EXCLUDED.subtitle,

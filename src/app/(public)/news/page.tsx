@@ -24,7 +24,7 @@ export default function NewsPage() {
           {NEWS_ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="flex flex-col justify-between border border-forest/15 bg-white p-7"
+              className="flex flex-col justify-between rounded-2xl border border-border-green bg-white p-7 shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-muted">
@@ -53,7 +53,7 @@ export default function NewsPage() {
               <div className="mt-6 border-t border-forest/10 pt-4">
                 <Link
                   href={`/news/${article.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest hover:text-gold-dark"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-heading hover:text-forest-hover"
                 >
                   Đọc chi tiết
                   <ArrowRight className="h-3.5 w-3.5" />

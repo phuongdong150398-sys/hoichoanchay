@@ -3,19 +3,21 @@ import type { ReactNode } from "react";
 
 interface BadgeProps {
   children: ReactNode;
-  variant?: "tentative" | "forest" | "gold" | "ivory";
+  variant?: "tentative" | "forest" | "gold" | "ivory" | "official";
   className?: string;
 }
 
 const variantClasses: Record<NonNullable<BadgeProps["variant"]>, string> = {
   tentative:
-    "border border-gold/60 bg-gold/15 text-ink",
+    "border border-border-gold bg-gold-soft text-forest-dark",
   forest:
-    "border border-forest/20 bg-forest text-white",
+    "border border-forest/20 bg-forest text-ivory",
   gold:
-    "border border-gold bg-gold text-ink",
+    "bg-gold-gradient border border-gold-dark/40 text-forest-dark",
   ivory:
-    "border border-forest/20 bg-ivory text-forest",
+    "border border-border-green bg-surface-green text-heading",
+  official:
+    "border border-sage/35 bg-surface-green text-heading",
 };
 
 export function Badge({
@@ -26,7 +28,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em]",
         variantClasses[variant],
         className
       )}

@@ -3,13 +3,16 @@ import { FEATURED_ACTIVITIES, NEWS_ARTICLES } from "@/data/event-content";
 import { INITIAL_BOOTHS } from "@/data/booth-map";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hoichoamthuc.vercel.app";
 
   const staticRoutes = [
     "",
     "/activities",
     "/schedule",
     "/lich-trinh",
+    "/buffet-thuan-chay",
+    "/dat-ve",
     "/so-do-gian-hang",
     "/exhibitors",
     "/register/visitor",

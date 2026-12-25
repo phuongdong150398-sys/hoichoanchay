@@ -29,7 +29,7 @@ export default async function BoothDetailPage({
       <PageHeader
         eyebrow={`Nhóm ${booth.boothGroup} • Sơ đồ Gian hàng`}
         title={`Gian hàng ${booth.boothCode}`}
-        description={`Kích thước tiêu chuẩn ${booth.widthM} × ${booth.depthM} m • Khu vực Bảo tàng Quảng Trị – đường Quang Trung`}
+        description={`Kích thước tiêu chuẩn ${booth.widthM} × ${booth.depthM} m • Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới`}
         isTentative={booth.needsVerification}
       />
 

@@ -207,7 +207,7 @@ export function ExhibitorForm({
             type="tel"
             {...register("phone")}
             className="mt-2 w-full border border-forest/20 bg-ivory/40 px-4 py-3 text-sm text-ink focus:border-forest focus:outline-none"
-            placeholder="0984 283 607"
+            placeholder="0989 631 186"
           />
           {errors.phone && (
             <p className="mt-1.5 text-xs text-red-700">

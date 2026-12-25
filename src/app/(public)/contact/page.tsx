@@ -20,8 +20,8 @@ export default function ContactPage() {
       <section className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-5">
-            <div className="border border-forest/15 bg-white p-7">
-              <h2 className="font-serif text-2xl font-semibold text-ink">
+            <div className="rounded-2xl border border-border-gold bg-white p-7 shadow-xs">
+              <h2 className="font-serif text-2xl font-bold text-heading">
                 Thông tin chính thức
               </h2>
               <ul className="mt-6 space-y-5 text-sm">
@@ -31,9 +31,18 @@ export default function ContactPage() {
                     <p className="text-xs uppercase tracking-wider text-muted">
                       Hotline
                     </p>
-                    <p className="mt-0.5 font-semibold text-ink">
-                      {SITE_CONFIG.contact.hotlines.join(" – ")}
-                    </p>
+                    <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold text-ink">
+                      {SITE_CONFIG.contact.hotlines.map((num, idx) => (
+                        <a
+                          key={num}
+                          href={`tel:${num.replace(/\s+/g, "")}`}
+                          className="text-forest hover:underline"
+                        >
+                          {num}
+                          {idx === 0 ? " –" : ""}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -54,15 +63,12 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-4 w-4 text-forest" />
                   <div>
                     <p className="text-xs uppercase tracking-wider text-muted">
-                      Địa điểm dự kiến
+                      Địa điểm tổ chức
                     </p>
                     <p className="mt-0.5 font-semibold text-ink">
                       {SITE_CONFIG.venue.name}
                     </p>
                     <p className="text-muted">{SITE_CONFIG.venue.address}</p>
-                    <p className="mt-1 text-xs text-gold-dark">
-                      {SITE_CONFIG.venue.provisionalNote}
-                    </p>
                   </div>
                 </li>
               </ul>
@@ -78,7 +84,7 @@ export default function ContactPage() {
                 href={SITE_CONFIG.venue.mapsQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-forest-dark"
+                className="btn-secondary-green mt-6 inline-flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.12em]"
               >
                 Chỉ đường Google Maps
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -87,11 +93,11 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="h-full min-h-[380px] border border-forest/15 bg-white p-3">
+            <div className="h-full min-h-[380px] rounded-2xl border-2 border-border-gold bg-white p-3 shadow-xs">
               <iframe
                 title="Bản đồ Bảo tàng Quảng Trị"
                 src="https://www.google.com/maps?q=B%E1%BA%A3o+t%C3%A0ng+Qu%E1%BA%A3ng+Tr%E1%BB%8B,+08+H%C3%B9ng+V%C6%B0%C6%A1ng,+%C4%90%E1%BB%93ng+H%E1%BB%9Bi&output=embed"
-                className="h-full min-h-[360px] w-full border-0"
+                className="h-full min-h-[360px] w-full rounded-xl border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

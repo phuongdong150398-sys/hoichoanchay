@@ -30,12 +30,12 @@ export default function ExhibitorsPage() {
             {EXHIBITOR_CATEGORIES.map((cat) => (
               <div
                 key={cat.id}
-                className="border border-forest/15 bg-white p-7"
+                className="rounded-2xl border border-border-gold bg-white p-7 shadow-xs"
               >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-sage">
                   {cat.countLabel}
                 </span>
-                <h2 className="mt-2 font-serif text-xl font-semibold text-ink">
+                <h2 className="mt-2 font-serif text-xl font-bold text-heading">
                   {cat.name}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -52,7 +52,7 @@ export default function ExhibitorsPage() {
               </h2>
               <Link
                 href={SITE_CONFIG.ctaLinks.exhibitor.href}
-                className="inline-flex items-center gap-2 bg-forest px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-forest-dark"
+                className="btn-secondary-green inline-flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.12em]"
               >
                 {SITE_CONFIG.ctaLinks.exhibitor.label}
                 <ArrowRight className="h-4 w-4" />
@@ -63,7 +63,7 @@ export default function ExhibitorsPage() {
               {EXHIBITOR_PREVIEW_SLOTS.map((slot) => (
                 <div
                   key={slot.id}
-                  className="border border-forest/15 bg-white p-6"
+                  className="rounded-2xl border border-border-green bg-white p-6 shadow-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-forest">

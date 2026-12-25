@@ -93,7 +93,7 @@ export default async function AdminTicketsPage() {
           <input
             name="phone"
             required
-            placeholder="0984 283 607"
+            placeholder="0989 631 186"
             className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
           />
         </div>
@@ -103,7 +103,7 @@ export default async function AdminTicketsPage() {
           </label>
           <input
             name="ticketTypeLabel"
-            defaultValue="Vé Buffet 40 món (399k)"
+            defaultValue="Vé Buffet Người lớn (129k)"
             className="mt-1 w-full border border-forest/20 px-3 py-2 text-sm"
           />
         </div>

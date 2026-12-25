@@ -37,7 +37,7 @@ export async function createFormAction(formData: FormData) {
       key: "phone",
       type: "phone",
       label: "Số điện thoại",
-      placeholder: "0984 283 607",
+      placeholder: "0989 631 186",
       required: true,
       enabled: true,
       step: 1,

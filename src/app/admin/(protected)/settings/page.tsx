@@ -1,6 +1,7 @@
 import { requireStaffRole } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
+  syncOfficialPricingAndVenueAction,
   updateEventSettingsAction,
   updatePaymentConfigAction,
 } from "@/features/admin/actions";
@@ -47,14 +48,25 @@ export default async function AdminSettingsPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold">
-          Cài đặt Sự kiện, Cổng đăng ký & Giá vé Buffet
-        </h1>
-        <p className="mt-1 text-sm text-muted">
-          Bật/tắt các cổng đăng ký công khai và cập nhật giá vé Buffet 40 món
-          trong Supabase.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="font-serif text-3xl font-semibold">
+            Cài đặt Sự kiện, Cổng đăng ký & Giá vé Buffet
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            Bật/tắt các cổng đăng ký công khai và cập nhật giá vé Buffet 40 món
+            trong Supabase.
+          </p>
+        </div>
+
+        <form action={syncOfficialPricingAndVenueAction}>
+          <button
+            type="submit"
+            className="cursor-pointer border border-forest bg-forest px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-forest-dark"
+          >
+            Đồng bộ Giá vé (129k / 59k) & Địa điểm chính thức
+          </button>
+        </form>
       </div>
 
       <form
@@ -92,8 +104,7 @@ export default async function AdminSettingsPage() {
             name="venueAddress"
             type="text"
             defaultValue={
-              settings?.venue_address ??
-              "08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị"
+              settings?.venue_address ?? "08 Hùng Vương, Đồng Hới, Quảng Trị"
             }
             className="mt-2 w-full border border-forest/20 px-4 py-2.5 text-sm"
           />

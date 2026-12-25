@@ -14,7 +14,7 @@ export const exhibitorRegistrationSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(vietnamPhoneRegex, "Số điện thoại không hợp lệ (VD: 0984283607)"),
+    .regex(vietnamPhoneRegex, "Số điện thoại không hợp lệ (VD: 0989631186)"),
   email: z.string().trim().email("Địa chỉ email không hợp lệ"),
   productCategory: z
     .string()

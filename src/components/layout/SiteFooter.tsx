@@ -5,41 +5,54 @@ import { SITE_CONFIG } from "@/config/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-gold/25 bg-forest-dark text-ivory">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="bg-brand-gradient border-t-2 border-gold/60 text-ivory">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 md:pb-16 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Image
-              src="/images/logo-light.png"
-              alt={SITE_CONFIG.fullTitle}
-              width={200}
-              height={60}
-              className="h-12 w-auto object-contain"
-            />
-            <p className="mt-4 text-sm leading-relaxed text-ivory/80">
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-xl border border-gold/55 bg-[#F4F0E5] px-3 py-1.5 shadow-xs"
+            >
+              <Image
+                src="/images/logo-dark.png"
+                alt={SITE_CONFIG.fullTitle}
+                width={200}
+                height={60}
+                className="h-11 w-auto object-contain"
+              />
+            </Link>
+            <p className="mt-4 text-sm leading-relaxed text-ivory/90">
               {SITE_CONFIG.theme} • {SITE_CONFIG.slogan}
             </p>
-            <p className="mt-4 font-serif text-base italic text-gold">
+            <p className="mt-3 font-serif text-lg italic text-gold-light">
               &ldquo;{SITE_CONFIG.closingMessage}&rdquo;
             </p>
-            <p className="mt-6 text-xs text-ivory/65">
+            <p className="mt-4 text-xs text-gold-soft/90">
+              {SITE_CONFIG.admission}
+            </p>
+            <p className="mt-2 text-xs text-ivory/75">
               Đơn vị tổ chức: {SITE_CONFIG.organizer}
             </p>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
               Khám phá
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
+            <ul className="mt-4 space-y-2.5 text-sm text-ivory/90">
               <li>
-                <Link href="/activities" className="hover:text-gold">
-                  Hoạt động lễ hội
+                <Link href="/lich-trinh" className="hover:text-gold">
+                  Chương trình 03 ngày
                 </Link>
               </li>
               <li>
-                <Link href="/lich-trinh" className="hover:text-gold">
-                  Lịch trình 03 ngày
+                <Link href="/buffet-thuan-chay" className="hover:text-gold">
+                  Thực đơn Buffet 40 món
+                </Link>
+              </li>
+              <li>
+                <Link href="/dat-ve" className="hover:text-gold">
+                  Giá vé & Đặt vé Buffet
                 </Link>
               </li>
               <li>
@@ -48,18 +61,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/exhibitors" className="hover:text-gold">
-                  Gian hàng & Sản phẩm xanh
-                </Link>
-              </li>
-              <li>
-                <Link href="/news" className="hover:text-gold">
-                  Tin tức & Cập nhật
-                </Link>
-              </li>
-              <li>
                 <Link href="/gallery" className="hover:text-gold">
-                  Thư viện hình ảnh
+                  Ấn phẩm chính thức & Thư viện
                 </Link>
               </li>
               <li>
@@ -71,22 +74,28 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
               Liên hệ Ban Tổ chức
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-ivory/85">
+            <ul className="mt-4 space-y-3 text-sm text-ivory/90">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>
-                  {SITE_CONFIG.venue.name}, {SITE_CONFIG.venue.address}{" "}
-                  <span className="text-xs text-gold/90">(Dự kiến)</span>
-                </span>
+                <span>{SITE_CONFIG.venue.shortAddress}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>
-                  {SITE_CONFIG.contact.hotlines.join(" – ")}
-                </span>
+                <div className="flex flex-wrap gap-x-2 gap-y-1">
+                  {SITE_CONFIG.contact.hotlines.map((num, idx) => (
+                    <a
+                      key={num}
+                      href={`tel:${num.replace(/\s+/g, "")}`}
+                      className="font-semibold text-gold-light hover:text-gold"
+                    >
+                      {num}
+                      {idx === 0 ? " –" : ""}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
@@ -104,7 +113,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ivory/15 pt-8 text-xs text-ivory/65 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-gold/25 pt-8 text-xs text-ivory/75 sm:flex-row sm:items-center">
           <p>
             © 2026–2027 {SITE_CONFIG.organizer}. Bảo lưu mọi quyền.
           </p>
