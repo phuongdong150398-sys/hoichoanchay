@@ -61,7 +61,7 @@ export default async function AdminWebsiteSeoPage() {
             </label>
             <input
               name="ogImageUrl"
-              defaultValue="/images/og-cover.jpg"
+              defaultValue="https://hoichoamthuc.vercel.app/images/og-cover-2027-v2.jpg"
               className="mt-1 w-full border border-forest/20 px-3 py-2 font-mono text-sm"
             />
           </div>

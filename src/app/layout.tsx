@@ -20,6 +20,9 @@ const beVietnam = Be_Vietnam_Pro({
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.productionUrl;
 
+const OG_IMAGE_URL = "https://hoichoamthuc.vercel.app/images/og-cover-2027-v2.jpg";
+const OG_IMAGE_ALT = `${SITE_CONFIG.fullTitle} — ${SITE_CONFIG.theme}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -58,10 +61,24 @@ export const metadata: Metadata = {
     url: SITE_URL,
     images: [
       {
-        url: "/images/og-cover.jpg",
+        url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.fullTitle} — ${SITE_CONFIG.theme}`,
+        alt: OG_IMAGE_ALT,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hội chợ Ẩm thực Thuần chay 2027 | Vegan Food Fair Quảng Trị",
+    description:
+      "Khám phá Hội chợ Ẩm thực Thuần chay 2027 tại Bảo tàng Quảng Trị, Đồng Hới từ 31/12/2026 đến 02/01/2027. 30 gian hàng xanh, hơn 40 món Buffet và nhiều hoạt động văn hóa, cộng đồng. Vào cửa tự do.",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
       },
     ],
   },
