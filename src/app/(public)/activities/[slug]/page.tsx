@@ -6,12 +6,23 @@ import { FEATURED_ACTIVITIES } from "@/data/event-content";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 const LEGACY_ACTIVITY_SLUGS = new Set([
-  "banh-loc-que-huong",
   "ao-dai-viet-sac-xuan",
   "quang-tri-buoc-chan-xanh",
   "khai-mac-van-nghe-ao-dai-doan-trang",
   "banh-mi-yeu-thuong-va-workshop-xanh",
   "workshop-danh-thuc-sinh-khi",
+  "van-hoa-nghe-thuat-va-ao-dai",
+  "thien-nguyen-va-ve-tranh-vi-hoa-binh",
+  "yoga-cong-dong-va-workshop-dinh-duong",
+]);
+
+const PROFILE_REDIRECT_SLUGS = new Set([
+  "ao-dai-doan-trang",
+  "banh-mi-yeu-thuong",
+  "gian-bep-xanh",
+  "ve-tranh-vi-hoa-binh",
+  "danh-thuc-sinh-khi",
+  "ky-luc-ban-do-viet-nam-bang-banh-loc-chay",
 ]);
 
 export function generateStaticParams() {
@@ -24,6 +35,12 @@ export default async function ActivityDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "banh-loc-que-huong") {
+    redirect("/hoat-dong/ky-luc-ban-do-viet-nam-bang-banh-loc-chay");
+  }
+  if (PROFILE_REDIRECT_SLUGS.has(slug)) {
+    redirect(`/hoat-dong/${slug}`);
+  }
   if (LEGACY_ACTIVITY_SLUGS.has(slug)) {
     redirect("/lich-trinh");
   }

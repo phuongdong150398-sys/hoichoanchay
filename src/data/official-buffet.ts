@@ -11,11 +11,12 @@ export interface BuffetMenuCategory {
 }
 
 export const OFFICIAL_BUFFET_INFO = {
-  title: "Đại tiệc Buffet Thuần chay 40 món – Vegan Food Fair 2027",
-  shortTitle: "Đại tiệc Buffet Thuần chay 40 món",
+  title: "Đại tiệc Buffet Thuần chay — hơn 40 món | Vegan Food Fair 2027",
+  shortTitle: "Đại tiệc Buffet Thuần chay — hơn 40 món",
   timeLabel: "16h00 – 20h00, Thứ Bảy, 02/01/2027",
-  venueLabel: "Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới",
-  slogan: "Ăn Thuần Chay – Tạo Hòa Bình",
+  venueLabel:
+    "Bảo tàng Quảng Trị – 08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị",
+  slogan: "Hòa bình bắt đầu từ những lựa chọn xanh.",
   theme: "Khởi đầu xanh – Lan tỏa yêu thương",
   adultTicket: {
     code: "ADULT" as const,
@@ -46,7 +47,7 @@ export const OFFICIAL_BUFFET_INFO = {
     height: 554,
   },
   menuCountDiscrepancyNote:
-    "Poster sử dụng tên chương trình chính thức là Đại tiệc Buffet Thuần chay 40 món, trong khi bảng thực đơn in ấn có tổng cộng 41 mục (bao gồm 02 món nước uống: Trà đào cam sả và Nước sâm). Website giữ nguyên tên chương trình và toàn bộ danh sách thực đơn để đảm bảo thông tin trung thực trong lúc chờ Ban Tổ chức xác nhận.",
+    "Chương trình được truyền thông là Đại tiệc Buffet Thuần chay hơn 40 món; bảng thực đơn in ấn chính thức liệt kê đầy đủ 41 mục (bao gồm 02 món nước uống: Trà đào cam sả và Nước sâm). Website giữ nguyên toàn bộ 41 mục thực đơn và hình ảnh poster gốc.",
 } as const;
 
 export const BUFFET_MENU_CATEGORIES: BuffetMenuCategory[] = [

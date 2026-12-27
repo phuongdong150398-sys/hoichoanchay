@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Ticket, UtensilsCrossed } from "lucide-react";
+import { Map, Phone, Ticket } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 export function MobileStickyCta() {
@@ -18,24 +18,24 @@ export function MobileStickyCta() {
           className="flex items-center justify-center gap-1 rounded-[10px] border border-gold/45 bg-forest px-1.5 py-2.5 text-[11px] font-semibold tracking-tight text-ivory transition-colors hover:bg-forest-hover"
         >
           <Phone className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
-          <span className="whitespace-nowrap">Gọi hotline</span>
+          <span className="whitespace-nowrap">Hotline</span>
         </a>
         <Link
-          href="/buffet-thuan-chay"
+          href="/so-do-hoi-cho"
           className="flex items-center justify-center gap-1 rounded-[10px] border border-gold/45 bg-forest px-1.5 py-2.5 text-[11px] font-semibold tracking-tight text-ivory transition-colors hover:bg-forest-hover"
         >
-          <UtensilsCrossed
+          <Map
             className="h-3.5 w-3.5 shrink-0 text-gold"
             aria-hidden="true"
           />
-          <span className="whitespace-nowrap">Xem thực đơn</span>
+          <span className="whitespace-nowrap">Sơ đồ hội chợ</span>
         </Link>
         <Link
           href="/dat-ve"
           className="btn-primary-gold flex items-center justify-center gap-1 px-1.5 py-2.5 text-[11px] tracking-tight"
         >
           <Ticket className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="whitespace-nowrap">Đặt vé Buffet</span>
+          <span className="whitespace-nowrap">Đặt vé</span>
         </Link>
       </div>
     </div>

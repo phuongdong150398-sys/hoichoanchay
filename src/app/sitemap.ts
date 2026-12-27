@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-import { FEATURED_ACTIVITIES, NEWS_ARTICLES } from "@/data/event-content";
+import { FEATURED_ACTIVITIES } from "@/data/event-content";
+import { ACTIVITY_PROFILES } from "@/data/activity-profiles";
+import { OFFICIAL_NEWS_ARTICLES } from "@/data/news";
 import { INITIAL_BOOTHS } from "@/data/booth-map";
+import { SITE_CONFIG } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hoichoamthuc.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL ?? SITE_CONFIG.productionUrl;
 
   const staticRoutes = [
     "",
@@ -13,20 +16,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/lich-trinh",
     "/buffet-thuan-chay",
     "/dat-ve",
+    "/so-do-hoi-cho",
     "/so-do-gian-hang",
+    "/gian-hang",
     "/exhibitors",
-    "/register/visitor",
-    "/register/exhibitor",
-    "/register/buffet",
-    "/dang-ky/buffet-40-mon",
-    "/tickets/lookup",
+    "/tin-tuc",
     "/news",
     "/gallery",
     "/contact",
+    "/tickets/lookup",
     "/privacy",
     "/terms",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+  }));
+
+  const profileRoutes = ACTIVITY_PROFILES.map((p) => ({
+    url: `${baseUrl}/hoat-dong/${p.slug}`,
     lastModified: new Date(),
   }));
 
@@ -35,8 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const newsRoutes = NEWS_ARTICLES.map((n) => ({
-    url: `${baseUrl}/news/${n.slug}`,
+  const newsRoutes = OFFICIAL_NEWS_ARTICLES.map((n) => ({
+    url: `${baseUrl}/tin-tuc/${n.slug}`,
     lastModified: new Date(),
   }));
 
@@ -45,5 +52,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...activityRoutes, ...newsRoutes, ...boothRoutes];
+  return [
+    ...staticRoutes,
+    ...profileRoutes,
+    ...activityRoutes,
+    ...newsRoutes,
+    ...boothRoutes,
+  ];
 }

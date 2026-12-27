@@ -1,15 +1,33 @@
 import { SITE_CONFIG } from "@/config/site";
 import { OFFICIAL_BUFFET_INFO } from "@/data/official-buffet";
+import type { EditorialNewsArticle } from "@/data/news";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://hoichoamthuc.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.productionUrl;
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.organizer,
+    url: SITE_URL,
+    sameAs: [SITE_CONFIG.facebookPageUrl],
+    contactPoint: SITE_CONFIG.contact.hotlines.map((tel) => ({
+      "@type": "ContactPoint",
+      telephone: `+84${tel.replace(/\s+/g, "").replace(/^0/, "")}`,
+      contactType: "customer service",
+      areaServed: "VN",
+      availableLanguage: "Vietnamese",
+    })),
+  };
+}
 
 export function buildFestivalEventJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Festival",
     name: SITE_CONFIG.fullTitle,
-    description: `${SITE_CONFIG.theme} • ${SITE_CONFIG.slogan}. Hội chợ vào cửa tự do với 30 gian hàng ẩm thực thuần chay, OCOP, đặc sản địa phương, văn hóa nghệ thuật, áo dài, thiện nguyện, Vẽ tranh Vì Hòa Bình, Yoga cộng đồng và Workshop dinh dưỡng.`,
+    description: `${SITE_CONFIG.theme} • ${SITE_CONFIG.mainMessage} Quy mô 30 gian hàng, 07 nhóm hoạt động trọng điểm (gồm Kỷ lục ẩm thực Bản đồ Việt Nam bằng Bánh Lọc Chay) và Đại tiệc Buffet Thuần chay hơn 40 món. Hội chợ vào cửa tự do.`,
     startDate: "2026-12-31T08:00:00+07:00",
     endDate: "2027-01-02T22:00:00+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -20,7 +38,7 @@ export function buildFestivalEventJsonLd() {
       name: SITE_CONFIG.venue.name,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "08 Hùng Vương",
+        streetAddress: "08 Hùng Vương, phường Đồng Hới",
         addressLocality: "Đồng Hới",
         addressRegion: "Quảng Trị",
         addressCountry: "VN",
@@ -38,7 +56,7 @@ export function buildFestivalEventJsonLd() {
       price: 0,
       priceCurrency: "VND",
       availability: "https://schema.org/InStock",
-      url: `${SITE_URL}/register/visitor`,
+      url: `${SITE_URL}/so-do-hoi-cho`,
     },
   };
 }
@@ -49,7 +67,7 @@ export function buildBuffetEventJsonLd() {
     "@type": "FoodEvent",
     name: OFFICIAL_BUFFET_INFO.title,
     description:
-      "Đại tiệc Buffet Thuần chay 40 món thuộc khuôn khổ Vegan Food Fair 2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới.",
+      "Đại tiệc Buffet Thuần chay hơn 40 món thuộc khuôn khổ Vegan Food Fair 2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị.",
     startDate: "2027-01-02T16:00:00+07:00",
     endDate: "2027-01-02T20:00:00+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -60,7 +78,7 @@ export function buildBuffetEventJsonLd() {
       name: SITE_CONFIG.venue.name,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "08 Hùng Vương",
+        streetAddress: "08 Hùng Vương, phường Đồng Hới",
         addressLocality: "Đồng Hới",
         addressRegion: "Quảng Trị",
         addressCountry: "VN",
@@ -78,7 +96,7 @@ export function buildBuffetEventJsonLd() {
     offers: [
       {
         "@type": "Offer",
-        name: "Vé Người lớn — Đại tiệc Buffet Thuần chay 40 món",
+        name: "Vé Người lớn — Đại tiệc Buffet Thuần chay hơn 40 món",
         description: OFFICIAL_BUFFET_INFO.adultTicket.condition,
         price: OFFICIAL_BUFFET_INFO.adultTicket.priceVnd,
         priceCurrency: "VND",
@@ -87,7 +105,7 @@ export function buildBuffetEventJsonLd() {
       },
       {
         "@type": "Offer",
-        name: "Vé Trẻ em — Đại tiệc Buffet Thuần chay 40 món",
+        name: "Vé Trẻ em — Đại tiệc Buffet Thuần chay hơn 40 món",
         description: OFFICIAL_BUFFET_INFO.childTicket.condition,
         price: OFFICIAL_BUFFET_INFO.childTicket.priceVnd,
         priceCurrency: "VND",
@@ -95,5 +113,25 @@ export function buildBuffetEventJsonLd() {
         url: `${SITE_URL}/dat-ve`,
       },
     ],
+  };
+}
+
+export function buildArticleJsonLd(article: EditorialNewsArticle) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.metaDescription,
+    image: [`${SITE_URL}${article.imageSrc}`],
+    datePublished: "2026-12-27T09:00:00+07:00",
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.organizer,
+      url: SITE_URL,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/tin-tuc/${article.slug}`,
+    },
   };
 }

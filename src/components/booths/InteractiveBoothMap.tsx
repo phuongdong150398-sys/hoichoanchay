@@ -26,9 +26,11 @@ import { cn } from "@/lib/utils/cn";
 export function InteractiveBoothMap({
   booths,
   siteUrl,
+  allowRegistration = false,
 }: {
   booths: BoothItem[];
   siteUrl: string;
+  allowRegistration?: boolean;
 }) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -658,18 +660,19 @@ export function InteractiveBoothMap({
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
-              {(selected.status === "available" ||
-                selected.status === "pending") && (
-                <Link
-                  href={`/register/exhibitor?booth=${encodeURIComponent(
-                    selected.boothCode
-                  )}`}
-                  className="flex w-full items-center justify-center gap-2 bg-forest px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-forest-dark"
-                >
-                  Đăng ký gian hàng {selected.boothCode}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              )}
+              {allowRegistration &&
+                (selected.status === "available" ||
+                  selected.status === "pending") && (
+                  <Link
+                    href={`/register/exhibitor?booth=${encodeURIComponent(
+                      selected.boothCode
+                    )}`}
+                    className="btn-secondary-green flex w-full items-center justify-center gap-2 px-5 py-3 text-xs uppercase tracking-wider"
+                  >
+                    Đăng ký gian hàng {selected.boothCode}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
             </div>
           </div>
         </div>

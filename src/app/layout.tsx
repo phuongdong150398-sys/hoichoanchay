@@ -18,26 +18,29 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://hoichoamthuc.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.productionUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_CONFIG.fullTitle} | ${SITE_CONFIG.theme}`,
+    default: "Hội chợ Ẩm thực Thuần chay 2027 | Vegan Food Fair Quảng Trị",
     template: `%s | ${SITE_CONFIG.eventName}`,
   },
   description:
-    "Hội chợ Ẩm thực Thuần chay GENKAN VEGAN — VEGAN FOOD FAIR 2027 từ 31/12/2026 – 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới. Vào cửa tự do, 30 gian hàng xanh và Đại tiệc Buffet Thuần chay 40 món.",
+    "Khám phá Hội chợ Ẩm thực Thuần chay 2027 tại Bảo tàng Quảng Trị, Đồng Hới từ 31/12/2026 đến 02/01/2027. 30 gian hàng xanh, hơn 40 món Buffet và nhiều hoạt động văn hóa, cộng đồng. Vào cửa tự do.",
   keywords: [
     "Hội chợ ẩm thực thuần chay 2027",
     "Vegan Food Fair 2027",
-    "Genkan Vegan",
-    "Lễ hội ẩm thực chay Quảng Trị",
+    "Hội chợ ẩm thực Quảng Trị",
     "Hội chợ ẩm thực Đồng Hới",
+    "Lễ hội ẩm thực chay Đồng Hới",
     "Buffet chay Đồng Hới",
     "Đại tiệc Buffet Thuần chay",
     "Sự kiện Tết Dương lịch 2027 tại Đồng Hới",
-    "Địa điểm vui chơi Tết Dương lịch tại Quảng Trị",
+    "Địa điểm vui chơi Tết Dương lịch Quảng Trị",
+    "Genkan Vegan",
+    "Workshop Đánh thức sinh khí",
+    "Áo dài Đoan Trang",
   ],
   alternates: {
     canonical: "/",
@@ -47,8 +50,9 @@ export const metadata: Metadata = {
     apple: "/images/favicon.png",
   },
   openGraph: {
-    title: SITE_CONFIG.fullTitle,
-    description: `${SITE_CONFIG.theme} • ${SITE_CONFIG.slogan} • ${SITE_CONFIG.dateRangeLabel} tại ${SITE_CONFIG.venue.shortAddress}`,
+    title: "Hội chợ Ẩm thực Thuần chay 2027 | Vegan Food Fair Quảng Trị",
+    description:
+      "Khám phá Hội chợ Ẩm thực Thuần chay 2027 tại Bảo tàng Quảng Trị, Đồng Hới từ 31/12/2026 đến 02/01/2027. 30 gian hàng xanh, hơn 40 món Buffet và nhiều hoạt động văn hóa, cộng đồng. Vào cửa tự do.",
     type: "website",
     locale: "vi_VN",
     url: SITE_URL,

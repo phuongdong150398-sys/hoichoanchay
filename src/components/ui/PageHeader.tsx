@@ -15,7 +15,7 @@ export function PageHeader({
   isTentative = false,
 }: PageHeaderProps) {
   return (
-    <section className="bg-brand-gradient relative overflow-hidden border-b-2 border-gold/55 pt-32 pb-16 text-ivory">
+    <section className="bg-brand-gradient relative overflow-hidden border-b-2 border-gold/55 pt-36 pb-16 text-ivory">
       <LeafAccent className="pointer-events-none absolute top-28 right-8 hidden h-9 w-12 opacity-60 md:block" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-3">

@@ -1,13 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { INITIAL_BOOTHS } from "@/data/booth-map";
 import { FEATURED_ACTIVITIES, SCHEDULE_DAYS } from "@/data/event-content";
+import { ACTIVITY_PROFILES } from "@/data/activity-profiles";
+import { OFFICIAL_NEWS_ARTICLES } from "@/data/news";
+import { BUFFET_PROMO_CONFIG, isPromoActive } from "@/data/promotion";
 import {
   BUFFET_MENU_CATEGORIES,
   OFFICIAL_BUFFET_INFO,
   OFFICIAL_PUBLICATIONS,
 } from "@/data/official-buffet";
 
-describe("Booth Map, 3-Day Schedule & Official Buffet Integrity", () => {
+describe("V3 Vegan Food Fair 2027 Integrity", () => {
   it("contains unique booth codes for 1A-16A, 1B-16B, and 1BM", () => {
     const codes = INITIAL_BOOTHS.map((b) => b.boothCode);
     const unique = new Set(codes);
@@ -33,27 +36,39 @@ describe("Booth Map, 3-Day Schedule & Official Buffet Integrity", () => {
     expect(unmarked.every((b) => b.status === "pending")).toBe(true);
   });
 
-  it("matches official 3-day schedule themes and 16:00-20:00 Buffet slot on 02/01/2027", () => {
+  it("matches official 3-day schedule and confirmed 16:00-20:00 Buffet slot on 02/01/2027", () => {
     expect(SCHEDULE_DAYS).toHaveLength(3);
     expect(SCHEDULE_DAYS[0]?.themeName).toBe("GIEO MẦM");
     expect(SCHEDULE_DAYS[1]?.themeName).toBe("LAN TỎA");
     expect(SCHEDULE_DAYS[2]?.themeName).toBe("KẾT NỐI");
 
     const day3Buffet = SCHEDULE_DAYS[2]?.slots.find((s) =>
-      s.title.includes("Đại tiệc Buffet Thuần chay 40 món")
+      s.title.includes("Đại tiệc Buffet Thuần chay")
     );
     expect(day3Buffet?.startTime).toBe("16:00");
     expect(day3Buffet?.endTime).toBe("20:00");
     expect(day3Buffet?.isTentative).toBe(false);
   });
 
-  it("excludes deprecated activities from FEATURED_ACTIVITIES", () => {
-    const slugs = FEATURED_ACTIVITIES.map((a) => a.slug);
-    expect(slugs).not.toContain("banh-loc-que-huong");
-    expect(slugs).not.toContain("ao-dai-viet-sac-xuan");
-    expect(slugs).not.toContain("quang-tri-buoc-chan-xanh");
-    expect(slugs).toContain("khong-gian-am-thuc-va-san-pham-xanh");
-    expect(slugs).toContain("dai-tiec-buffet-thuan-chay-40-mon");
+  it("includes 7 official activity groups (with confirmed Bánh Lọc map) and 6 activity profile pages", () => {
+    expect(FEATURED_ACTIVITIES).toHaveLength(7);
+    expect(
+      FEATURED_ACTIVITIES.some(
+        (a) => a.slug === "ky-luc-ban-do-viet-nam-bang-banh-loc-chay"
+      )
+    ).toBe(true);
+    expect(ACTIVITY_PROFILES).toHaveLength(6);
+    expect(OFFICIAL_NEWS_ARTICLES).toHaveLength(10);
+  });
+
+  it("enforces Mua 5 Tang 1 promo expiry after 30/12/2026 23:59:59+07:00", () => {
+    expect(BUFFET_PROMO_CONFIG.endsAtIso).toBe("2026-12-30T23:59:59+07:00");
+    expect(isPromoActive(new Date("2026-12-27T19:00:00+07:00").getTime())).toBe(
+      true
+    );
+    expect(isPromoActive(new Date("2026-12-31T00:00:01+07:00").getTime())).toBe(
+      false
+    );
   });
 
   it("stores official 129,000 VND adult & 59,000 VND child ticket prices and 41 menu items", () => {

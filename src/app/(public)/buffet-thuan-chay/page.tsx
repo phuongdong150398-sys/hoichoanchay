@@ -57,7 +57,7 @@ export default function BuffetMenuPage() {
       <PageHeader
         eyebrow={`${OFFICIAL_BUFFET_INFO.timeLabel} • Vé đăng ký riêng`}
         title={OFFICIAL_BUFFET_INFO.title}
-        description="Hội tụ tinh hoa ẩm thực thực vật Quảng Trị và món chay đặc sắc trong không gian Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới."
+        description="Hội tụ hơn 40 món thuần chay kết hợp ẩm thực truyền thống Quảng Trị và món chay đặc sắc tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới."
       />
 
       {/* Hero Info + Visual Showcase */}
@@ -152,7 +152,7 @@ export default function BuffetMenuPage() {
       </section>
 
       {/* Structured HTML Menu */}
-      <section className="bg-ivory py-14 sm:py-20">
+      <section id="thuc-don" className="bg-ivory py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-sage">

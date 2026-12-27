@@ -21,7 +21,7 @@ export function HomeBuffetHighlight() {
           </div>
 
           <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight text-ivory sm:text-4xl lg:text-5xl">
-            Đại tiệc Buffet Thuần chay 40 món
+            Đại tiệc Buffet Thuần chay — hơn 40 món
           </h2>
           <p className="mt-3 font-serif text-xl italic text-gold-light">
             {OFFICIAL_BUFFET_INFO.slogan}
@@ -29,9 +29,9 @@ export function HomeBuffetHighlight() {
 
           <p className="mt-6 text-base leading-relaxed text-ivory/90">
             Diễn ra từ <strong>16h00 – 20h00, Thứ Bảy, 02/01/2027</strong> tại{" "}
-            <strong>{OFFICIAL_BUFFET_INFO.venueLabel}</strong>. Thực đơn đa
-            dạng từ Khai vị, Món chính, Món nước, Nước uống đến Bánh ngọt –
-            Tráng miệng kết hợp hương vị thuần chay Quảng Trị và hiện đại.
+            <strong>{OFFICIAL_BUFFET_INFO.venueLabel}</strong>. Thực đơn hơn 40
+            món đa dạng từ Khai vị, Món chính, Món nước, Nước uống đến Bánh ngọt
+            – Tráng miệng kết hợp hương vị thuần chay Quảng Trị và hiện đại.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -69,8 +69,8 @@ export function HomeBuffetHighlight() {
           <p className="mt-4 rounded-r-xl border-l-4 border-gold bg-forest-dark/65 px-4 py-3 text-xs leading-relaxed text-ivory/90">
             <strong className="text-gold">Lưu ý phân biệt:</strong> Khu vực 30
             gian hàng Hội chợ mở cửa tự do suốt 03 ngày. Riêng khu vực{" "}
-            <strong>Đại tiệc Buffet Thuần chay 40 món</strong> áp dụng vé tham
-            dự riêng.
+            <strong>Đại tiệc Buffet Thuần chay — hơn 40 món</strong> áp dụng
+            vé tham dự riêng.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">

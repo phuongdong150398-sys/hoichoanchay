@@ -8,6 +8,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { normalizePaymentConfig } from "@/lib/payments/vietqr";
 import { OFFICIAL_BUFFET_INFO } from "@/data/official-buffet";
 import { SITE_CONFIG } from "@/config/site";
+import { PromoOfferSection } from "@/components/promo/PromoOfferSection";
 import { buildBuffetEventJsonLd } from "@/lib/seo/structured-data";
 
 export const dynamic = "force-dynamic";
@@ -118,9 +119,11 @@ export default async function TicketBookingPage() {
 
       <PageHeader
         eyebrow={`${OFFICIAL_BUFFET_INFO.timeLabel} • ${OFFICIAL_BUFFET_INFO.venueLabel}`}
-        title="Giá vé & Đặt vé Đại tiệc Buffet"
-        description="Hội chợ vào cửa tự do; Đại tiệc Buffet Thuần chay 40 món áp dụng vé Người lớn 129.000 VNĐ và vé Trẻ em 59.000 VNĐ."
+        title="Giá vé & Đặt vé Đại tiệc Buffet hơn 40 món"
+        description="Hội chợ vào cửa tự do; Đại tiệc Buffet Thuần chay hơn 40 món áp dụng vé Người lớn 129.000 VNĐ và vé Trẻ em 59.000 VNĐ."
       />
+
+      <PromoOfferSection />
 
       <section className="bg-ivory py-14 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">

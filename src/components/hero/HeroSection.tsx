@@ -10,7 +10,7 @@ import { LeafAccent, LotusDivider } from "@/components/ui/HeritageOrnament";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-forest-dark pt-28 pb-20 text-ivory">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-forest-dark pt-36 pb-20 text-ivory">
       {/* Static Cinematic Hero Banner Image */}
       <Image
         src="/images/hero-banner.jpg"
@@ -51,8 +51,8 @@ export function HeroSection() {
           <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.05] tracking-tight text-ivory sm:text-6xl lg:text-7xl">
             Hội chợ Ẩm thực Thuần chay
           </h1>
-          <p className="mt-3 text-sm font-bold uppercase tracking-[0.24em] text-gold">
-            {SITE_CONFIG.eventName} • {SITE_CONFIG.slogan}
+          <p className="mt-3 text-sm font-bold uppercase tracking-[0.2em] text-gold">
+            {SITE_CONFIG.eventName} • {SITE_CONFIG.mainMessage}
           </p>
 
           <LotusDivider tone="gold" className="my-5 justify-start" />
@@ -97,9 +97,16 @@ export function HeroSection() {
             </Link>
             <Link
               href={SITE_CONFIG.ctaLinks.buffetMenu.href}
-              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-ivory/45 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-ivory transition-colors hover:border-gold hover:text-gold"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-ivory/45 bg-transparent px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-ivory transition-colors hover:border-gold hover:text-gold"
             >
               {SITE_CONFIG.ctaLinks.buffetMenu.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={SITE_CONFIG.ctaLinks.venueMap.href}
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-ivory/45 bg-transparent px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-ivory transition-colors hover:border-gold hover:text-gold"
+            >
+              {SITE_CONFIG.ctaLinks.venueMap.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

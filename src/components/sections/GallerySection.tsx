@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Expand } from "lucide-react";
 import { GALLERY_PREVIEW_ITEMS } from "@/data/event-content";
@@ -9,12 +9,37 @@ import {
   ImageLightbox,
   type LightboxImageItem,
 } from "@/components/ui/ImageLightbox";
+import { cn } from "@/lib/utils/cn";
 
-export function GallerySection({ limit }: { limit?: number }) {
+export function GallerySection({
+  limit,
+  showFilters = false,
+}: {
+  limit?: number;
+  showFilters?: boolean;
+}) {
+  const [activeCategory, setActiveCategory] = useState("Tất cả");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const items = limit
+
+  const baseItems = limit
     ? GALLERY_PREVIEW_ITEMS.slice(0, limit)
     : GALLERY_PREVIEW_ITEMS;
+
+  const categories = useMemo(
+    () => [
+      "Tất cả",
+      ...Array.from(new Set(baseItems.map((item) => item.category))),
+    ],
+    [baseItems]
+  );
+
+  const items = useMemo(
+    () =>
+      activeCategory === "Tất cả"
+        ? baseItems
+        : baseItems.filter((item) => item.category === activeCategory),
+    [baseItems, activeCategory]
+  );
 
   const lightboxItems: LightboxImageItem[] = items.map((item) => ({
     id: item.id,
@@ -27,11 +52,40 @@ export function GallerySection({ limit }: { limit?: number }) {
     height: 900,
     notice: item.isRealEventPhoto
       ? undefined
-      : "Ảnh concept minh họa trước sự kiện.",
+      : "Ảnh concept minh họa trước sự kiện — không phải ảnh chụp thực tế 2027.",
   }));
 
   return (
     <>
+      {showFilters && (
+        <div
+          role="tablist"
+          aria-label="Phân loại thư viện hình ảnh"
+          className="mb-6 flex flex-wrap gap-2"
+        >
+          {categories.map((cat) => {
+            const selected = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                role="tab"
+                type="button"
+                aria-selected={selected}
+                onClick={() => setActiveCategory(cat)}
+                className={cn(
+                  "cursor-pointer rounded-[10px] border px-3.5 py-2 text-xs font-semibold transition-colors",
+                  selected
+                    ? "border-forest bg-forest text-ivory"
+                    : "border-border-green bg-white text-heading hover:bg-surface-green"
+                )}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, idx) => (
           <button
