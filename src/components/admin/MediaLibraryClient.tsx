@@ -139,7 +139,7 @@ export function MediaLibraryClient({
             >
               <option value="Không gian hội chợ">Không gian hội chợ</option>
               <option value="Nghi thức & Văn hóa">Nghi thức & Văn hóa</option>
-              <option value="Buffet 40 món">Buffet 40 món</option>
+              <option value="Buffet 40 món">Buffet hơn 40 món</option>
               <option value="Văn hóa nghệ thuật">Văn hóa nghệ thuật</option>
               <option value="Workshop & Cộng đồng">Workshop & Cộng đồng</option>
               <option value="Cộng đồng">Cộng đồng</option>

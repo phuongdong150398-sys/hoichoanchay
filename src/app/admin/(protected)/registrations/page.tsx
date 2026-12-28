@@ -8,7 +8,7 @@ import { toggleRegistrationTypeAction } from "@/features/admin/registration-acti
 
 const DEFAULT_TYPES = [
   { code: "visitor", name: "Khách tham quan" },
-  { code: "buffet", name: "Buffet 40 món" },
+  { code: "buffet", name: "Buffet hơn 40 món" },
   { code: "workshop-gian-bep-xanh", name: "Workshop Gian bếp xanh" },
   { code: "ve-tranh-hoa-binh", name: "Vẽ tranh vì hòa bình" },
   { code: "workshop-sinh-khi", name: "Workshop Đánh thức sinh khí" },

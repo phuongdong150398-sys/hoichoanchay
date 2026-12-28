@@ -54,7 +54,7 @@ export default async function AdminSettingsPage() {
             Cài đặt Sự kiện, Cổng đăng ký & Giá vé Buffet
           </h1>
           <p className="mt-1 text-sm text-muted">
-            Bật/tắt các cổng đăng ký công khai và cập nhật giá vé Buffet 40 món
+            Bật/tắt các cổng đăng ký công khai và cập nhật giá vé Buffet hơn 40 món
             trong Supabase.
           </p>
         </div>
@@ -136,7 +136,7 @@ export default async function AdminSettingsPage() {
               defaultChecked={settings?.buffet_reg_open ?? true}
               className="h-4 w-4 accent-forest"
             />
-            <span>Mở cổng Đặt vé Buffet 40 món</span>
+            <span>Mở cổng Đặt vé Buffet hơn 40 món</span>
           </label>
           <label className="flex cursor-pointer items-center gap-3">
             <input

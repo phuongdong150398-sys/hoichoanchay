@@ -7,7 +7,7 @@ import {
 } from "@/features/admin/cms-actions";
 
 const TIER_LABELS: Record<string, string> = {
-  organizer: "Đơn vị tổ chức",
+  organizer: "Đại diện tổ chức",
   co_organizer: "Đơn vị đồng tổ chức",
   sponsor: "Nhà tài trợ",
   media_partner: "Bảo trợ truyền thông",

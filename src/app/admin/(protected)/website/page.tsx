@@ -5,7 +5,7 @@ import { requireStaffRole } from "@/lib/permissions/rbac";
 const CMS_MODULES = [
   {
     title: "Trang chủ (Homepage)",
-    desc: "Cấu hình nội dung Hero, Câu chuyện, Buffet 40 món và Linh vật Lộc Lọc.",
+    desc: "Cấu hình nội dung Hero, Câu chuyện, Buffet hơn 40 món và Linh vật Lộc Lọc.",
     href: "/admin/website/homepage",
     icon: Layout,
   },
