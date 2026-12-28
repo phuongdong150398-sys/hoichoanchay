@@ -124,10 +124,10 @@ export function BuffetMenuTabs() {
           {
             id: "official-menu-poster",
             title: "Poster thực đơn Đại tiệc Buffet Thuần chay",
-            subtitle: "16h00 – 20h00, Thứ Bảy, 02/01/2027",
+            subtitle: "17h00 – 20h00, Thứ Bảy, 02/01/2027",
             description:
               "Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới • Hotline: 0989 631 186 – 0773 665 656",
-            imageSrc: "/images/official/official-buffet-menu.webp",
+            imageSrc: "/images/official/official-buffet-menu-v2.webp",
             imageAlt:
               "Poster thực đơn chính thức Đại tiệc Buffet Thuần chay Vegan Food Fair 2027",
             width: 582,

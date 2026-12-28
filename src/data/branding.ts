@@ -12,11 +12,11 @@ export const BRANDING_LOGOS: BrandLogoSpec[] = [
   {
     id: "genkan",
     name: "GENKAN VEGAN",
-    role: "Đơn vị tổ chức — Công ty TNHH TM&DV Genkan Vegan",
+    role: "Đại diện tổ chức — Công ty TNHH TM&DV Genkan Vegan",
     expectedTargetPath: "/images/branding/logo-genkan-vegan.png",
     currentActiveSrc: "/images/branding/logo-genkan-vegan.png",
     hasDedicatedHighResFile: true,
-    note: "Logo chính thức của Công ty TNHH TM&DV Genkan Vegan — đơn vị tổ chức Hội chợ Ẩm thực Thuần chay 2027.",
+    note: "Logo chính thức của Công ty TNHH TM&DV Genkan Vegan — đại diện tổ chức Hội chợ Ẩm thực Thuần chay 2027.",
   },
   {
     id: "vff",

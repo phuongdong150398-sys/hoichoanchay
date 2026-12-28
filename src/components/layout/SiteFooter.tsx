@@ -48,7 +48,7 @@ export function SiteFooter() {
             </p>
             <div className="mt-3 space-y-1 text-xs text-ivory/80">
               <p>
-                <strong>Đơn vị tổ chức:</strong> {SITE_CONFIG.organizer}
+                <strong>Đại diện tổ chức:</strong> {SITE_CONFIG.organizer}
               </p>
               <p>
                 <strong>Đơn vị phối hợp:</strong> {SITE_CONFIG.coOrganizer}

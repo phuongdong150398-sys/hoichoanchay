@@ -111,7 +111,7 @@ export function buildBuffetEventJsonLd() {
     name: OFFICIAL_BUFFET_INFO.title,
     description:
       "Đại tiệc Buffet Thuần chay hơn 40 món thuộc khuôn khổ Vegan Food Fair 2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị.",
-    startDate: "2027-01-02T16:00:00+07:00",
+    startDate: "2027-01-02T17:00:00+07:00",
     endDate: "2027-01-02T20:00:00+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
@@ -133,8 +133,8 @@ export function buildBuffetEventJsonLd() {
       url: SITE_URL,
     },
     image: [
-      `${SITE_URL}/images/official/official-buffet-ticket-pricing.webp`,
-      `${SITE_URL}/images/official/official-buffet-menu.webp`,
+      `${SITE_URL}/images/official/official-buffet-ticket-pricing-v2.webp`,
+      `${SITE_URL}/images/official/official-buffet-menu-v2.webp`,
     ],
     offers: [
       {

@@ -20,7 +20,7 @@ export const EVENT_STATS = [
   {
     value: "Hơn 40",
     unit: "Món Buffet thuần chay",
-    note: "16h00 – 20h00 | 02/01/2027",
+    note: "17h00 – 20h00 | 02/01/2027",
   },
   {
     value: "06",
@@ -33,9 +33,9 @@ export const EVENT_STORY = {
   eyebrow: "Khởi đầu xanh – Lan tỏa yêu thương",
   title: "Hòa bình bắt đầu từ những lựa chọn xanh",
   paragraphs: [
-    "Hội chợ Ẩm thực Thuần chay — VEGAN FOOD FAIR 2027 do Công ty TNHH TM&DV Genkan Vegan tổ chức và phối hợp cùng Thiện Nguyện Vegan Group, mang thông điệp chính 'Hòa bình bắt đầu từ những lựa chọn xanh' cùng tinh thần 'Ăn thuần chay – Tạo hòa bình'.",
+    "Hội chợ Ẩm thực Thuần chay — VEGAN FOOD FAIR 2027 với sự đồng hành của Đại diện tổ chức: Công ty TNHH TM&DV Genkan Vegan cùng đơn vị phối hợp Thiện Nguyện Vegan Group, mang thông điệp chính 'Hòa bình bắt đầu từ những lựa chọn xanh' cùng tinh thần 'Ăn thuần chay – Tạo hòa bình'.",
     "Trong ba ngày diễn ra từ 31/12/2026 đến 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị, người dân và du khách được vào cửa tự do để khám phá 30 gian hàng ẩm thực chay, sản phẩm xanh, OCOP và 06 nhóm hoạt động văn hóa – thiện nguyện – cộng đồng.",
-    "Riêng Đại tiệc Buffet Thuần chay — hơn 40 món diễn ra từ 16h00 – 20h00 ngày 02/01/2027 áp dụng vé đăng ký riêng (Người lớn 129.000 VNĐ, Trẻ em 59.000 VNĐ; hiện có thông báo ưu đãi Mua 5 tặng 1 đến hết ngày 30/12/2026).",
+    "Riêng Đại tiệc Buffet Thuần chay — hơn 40 món diễn ra từ 17h00 – 20h00 ngày 02/01/2027 áp dụng vé đăng ký riêng (Người lớn 129.000 VNĐ, Trẻ em 59.000 VNĐ; hiện có thông báo ưu đãi Mua 5 tặng 1 đến hết ngày 30/12/2026).",
   ],
 };
 
@@ -167,16 +167,16 @@ export const FEATURED_ACTIVITIES: ActivityItem[] = [
     slug: "dai-tiec-buffet-thuan-chay-40-mon",
     number: "06",
     title: "Đại tiệc Buffet Thuần chay",
-    subtitle: "Hơn 40 món thuần chay • 16h00 – 20h00 | 02/01/2027",
-    timeLabel: "16h00 – 20h00 | Thứ Bảy, 02/01/2027",
+    subtitle: "Hơn 40 món thuần chay • 17h00 – 20h00 | 02/01/2027",
+    timeLabel: "17h00 – 20h00 | Thứ Bảy, 02/01/2027",
     locationLabel: "Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới",
     summary:
       "Đại tiệc Buffet Thuần chay hơn 40 món đặc sắc. Đăng ký vé riêng: Người lớn 129.000đ (cao từ 1,3m trở lên), Trẻ em 59.000đ (từ đủ 3 tuổi, cao dưới 1,3m).",
     description:
-      "Chương trình ẩm thực đặc biệt diễn ra từ 16h00 – 20h00 ngày 02/01/2027 với thực đơn hơn 40 món thuần chay phong phú từ khai vị, món chính, món nước, nước uống đến tráng miệng.",
+      "Chương trình ẩm thực đặc biệt diễn ra từ 17h00 – 20h00 ngày 02/01/2027 với thực đơn hơn 40 món thuần chay phong phú từ khai vị, món chính, món nước, nước uống đến tráng miệng.",
     highlights: [
       "Hơn 40 món thuần chay (bảng thực đơn in chi tiết 41 mục).",
-      "Khung giờ chính thức: 16h00 – 20h00 ngày 02/01/2027.",
+      "Khung giờ chính thức: 17h00 – 20h00 ngày 02/01/2027.",
       "Giá vé người lớn 129.000đ • Giá vé trẻ em 59.000đ.",
       "Đăng ký vé riêng; ưu đãi Mua 5 tặng 1 đến hết 30/12/2026.",
     ],
@@ -396,9 +396,9 @@ export const SCHEDULE_DAYS: ScheduleDay[] = [
       },
       {
         id: "d3-3",
-        startTime: "16:00",
+        startTime: "17:00",
         endTime: "20:00",
-        time: "16:00 – 20:00 (Đã xác nhận)",
+        time: "17:00 – 20:00 (Đã xác nhận)",
         title: "Đại tiệc Buffet Thuần chay",
         description:
           "Hơn 40 món thuần chay. Vé Người lớn 129.000 VNĐ • Vé Trẻ em 59.000 VNĐ (đăng ký vé riêng).",

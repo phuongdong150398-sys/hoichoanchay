@@ -272,7 +272,7 @@ export async function syncOfficialPricingAndVenueAction() {
         code: "ADULT",
         name: "Vé Người lớn (Cao từ 1,3m trở lên)",
         description:
-          "Áp dụng cho 01 khách tham dự Đại tiệc Buffet Thuần chay 40 món (16h00 – 20h00, 02/01/2027)",
+          "Áp dụng cho 01 khách tham dự Đại tiệc Buffet Thuần chay 40 món (17h00 – 20h00, 02/01/2027)",
         price_vnd: 129000,
         is_active: true,
         is_price_confirmed: true,
@@ -281,7 +281,7 @@ export async function syncOfficialPricingAndVenueAction() {
         code: "CHILD",
         name: "Vé Trẻ em (Từ đủ 3 tuổi, cao dưới 1,3m)",
         description:
-          "Áp dụng cho 01 trẻ em tham dự Đại tiệc Buffet Thuần chay 40 món (16h00 – 20h00, 02/01/2027)",
+          "Áp dụng cho 01 trẻ em tham dự Đại tiệc Buffet Thuần chay 40 món (17h00 – 20h00, 02/01/2027)",
         price_vnd: 59000,
         is_active: true,
         is_price_confirmed: true,

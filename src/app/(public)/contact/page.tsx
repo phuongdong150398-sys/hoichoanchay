@@ -14,7 +14,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Kết nối với chúng tôi"
         title="Liên hệ Ban Tổ chức"
-        description={`Đơn vị tổ chức: ${SITE_CONFIG.organizer}`}
+        description={`Đại diện tổ chức: ${SITE_CONFIG.organizer}`}
       />
 
       <section className="bg-ivory py-16 sm:py-20">

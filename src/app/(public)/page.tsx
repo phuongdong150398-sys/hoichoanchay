@@ -120,7 +120,7 @@ export default async function HomePage() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border-green pt-6 text-xs sm:text-sm">
               <span className="font-bold text-heading">
-                Tổ chức: {SITE_CONFIG.organizer}
+                Đại diện tổ chức: {SITE_CONFIG.organizer}
               </span>
               <span className="text-muted">•</span>
               <span className="font-bold text-sage">
@@ -261,7 +261,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-2 text-sm text-muted">
                 Lễ Khai Mạc ngày 31/12/2026 từ 17h30 (điểm nhấn Nghi thức Thắp
-                sáng thịnh vượng lúc 18h45) • Đại tiệc Buffet 16h00 – 20h00 ngày
+                sáng thịnh vượng lúc 18h45) • Đại tiệc Buffet 17h00 – 20h00 ngày
                 02/01/2027.
               </p>
             </div>
@@ -585,7 +585,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 16. Đơn vị tổ chức và Đơn vị phối hợp */}
+      {/* 16. Đại diện tổ chức và Đơn vị phối hợp */}
       <section className="border-t border-border-green bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -595,7 +595,7 @@ export default async function HomePage() {
                 <span>Đơn vị thực hiện sự kiện</span>
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-heading sm:text-3xl">
-                Đơn vị Tổ chức & Đơn vị Phối hợp
+                Đại diện Tổ chức & Đơn vị Phối hợp
               </h2>
             </div>
             <Link

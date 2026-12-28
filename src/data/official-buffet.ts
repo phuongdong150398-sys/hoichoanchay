@@ -13,7 +13,7 @@ export interface BuffetMenuCategory {
 export const OFFICIAL_BUFFET_INFO = {
   title: "Đại tiệc Buffet Thuần chay — hơn 40 món | Vegan Food Fair 2027",
   shortTitle: "Đại tiệc Buffet Thuần chay — hơn 40 món",
-  timeLabel: "16h00 – 20h00, Thứ Bảy, 02/01/2027",
+  timeLabel: "17h00 – 20h00, Thứ Bảy, 02/01/2027",
   venueLabel:
     "Bảo tàng Quảng Trị – 08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị",
   slogan: "Hòa bình bắt đầu từ những lựa chọn xanh.",
@@ -25,8 +25,8 @@ export const OFFICIAL_BUFFET_INFO = {
     priceShort: "129K",
     condition: "Áp dụng cho khách cao từ 1,3m trở lên",
     perGuestNote: "Mỗi vé dành cho 01 khách",
-    timeLabel: "16h00 – 20h00, ngày 02/01/2027",
-    imageSrc: "/images/official/official-adult-ticket.webp",
+    timeLabel: "17h00 – 20h00, ngày 02/01/2027",
+    imageSrc: "/images/official/official-adult-ticket-v2.webp",
     imageAlt:
       "Mẫu vé người lớn 129.000 VNĐ Đại tiệc Buffet Thuần chay 40 món — Vegan Food Fair 2027 tại Bảo tàng Quảng Trị",
     width: 1024,
@@ -39,8 +39,8 @@ export const OFFICIAL_BUFFET_INFO = {
     priceShort: "59K",
     condition: "Áp dụng cho trẻ từ đủ 3 tuổi, cao dưới 1,3m",
     perGuestNote: "Mỗi vé dành cho 01 khách",
-    timeLabel: "16h00 – 20h00, ngày 02/01/2027",
-    imageSrc: "/images/official/official-child-ticket.webp",
+    timeLabel: "17h00 – 20h00, ngày 02/01/2027",
+    imageSrc: "/images/official/official-child-ticket-v2.webp",
     imageAlt:
       "Mẫu vé trẻ em 59.000 VNĐ Đại tiệc Buffet Thuần chay 40 món — Vegan Food Fair 2027 tại Bảo tàng Quảng Trị",
     width: 1024,
@@ -145,10 +145,10 @@ export const OFFICIAL_PUBLICATIONS: OfficialPublicationItem[] = [
   {
     id: "pub-menu",
     title: "Poster thực đơn Đại tiệc Buffet",
-    subtitle: "Thực đơn chính thức • 16h00 – 20h00, 02/01/2027",
+    subtitle: "Thực đơn chính thức • 17h00 – 20h00, 02/01/2027",
     description:
       "Ấn phẩm thực đơn Đại tiệc Buffet Thuần chay tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới kèm linh vật Lộc Lọc và mã QR chính thức.",
-    imageSrc: "/images/official/official-buffet-menu.webp",
+    imageSrc: "/images/official/official-buffet-menu-v2.webp",
     imageAlt:
       "Poster thực đơn chính thức Đại tiệc Buffet Thuần chay Vegan Food Fair 2027 tại Bảo tàng Quảng Trị",
     width: 582,
@@ -160,7 +160,7 @@ export const OFFICIAL_PUBLICATIONS: OfficialPublicationItem[] = [
     subtitle: "Vé Người lớn 129K • Vé Trẻ em 59K",
     description:
       "Thông báo giá vé Đại tiệc Buffet Thuần chay chính thức cùng thông tin thời gian, địa điểm, linh vật Lộc Lọc và hotline đặt vé.",
-    imageSrc: "/images/official/official-buffet-ticket-pricing.webp",
+    imageSrc: "/images/official/official-buffet-ticket-pricing-v2.webp",
     imageAlt:
       "Poster thông báo giá vé Đại tiệc Buffet Thuần chay 129.000 VNĐ người lớn và 59.000 VNĐ trẻ em Vegan Food Fair 2027",
     width: 684,
@@ -172,7 +172,7 @@ export const OFFICIAL_PUBLICATIONS: OfficialPublicationItem[] = [
     subtitle: "129.000 VNĐ • Khách cao từ 1,3m trở lên",
     description:
       "Mẫu vé in ấn dành cho 01 người lớn tham dự Đại tiệc Buffet Thuần chay và chương trình chính 3 ngày của lễ hội (mẫu tham khảo, không thay thế vé điện tử vào cửa).",
-    imageSrc: "/images/official/official-adult-ticket.webp",
+    imageSrc: "/images/official/official-adult-ticket-v2.webp",
     imageAlt:
       "Mẫu vé người lớn 129.000 VNĐ Đại tiệc Buffet Thuần chay Vegan Food Fair 2027 và lịch trình chính 3 ngày",
     width: 1024,
@@ -185,7 +185,7 @@ export const OFFICIAL_PUBLICATIONS: OfficialPublicationItem[] = [
     subtitle: "59.000 VNĐ • Trẻ từ đủ 3 tuổi, cao dưới 1,3m",
     description:
       "Mẫu vé in ấn dành cho 01 trẻ em tham dự Đại tiệc Buffet Thuần chay ngày 02/01/2027 (mẫu tham khảo, không thay thế vé điện tử vào cửa).",
-    imageSrc: "/images/official/official-child-ticket.webp",
+    imageSrc: "/images/official/official-child-ticket-v2.webp",
     imageAlt:
       "Mẫu vé trẻ em 59.000 VNĐ Đại tiệc Buffet Thuần chay Vegan Food Fair 2027 tại Bảo tàng Quảng Trị",
     width: 1024,

@@ -28,7 +28,7 @@ export function HomeBuffetHighlight() {
           </p>
 
           <p className="mt-6 text-base leading-relaxed text-ivory/90">
-            Diễn ra từ <strong>16h00 – 20h00, Thứ Bảy, 02/01/2027</strong> tại{" "}
+            Diễn ra từ <strong>17h00 – 20h00, Thứ Bảy, 02/01/2027</strong> tại{" "}
             <strong>{OFFICIAL_BUFFET_INFO.venueLabel}</strong>. Thực đơn hơn 40
             món đa dạng từ Khai vị, Món chính, Món nước, Nước uống đến Bánh ngọt
             – Tráng miệng kết hợp hương vị thuần chay Quảng Trị và hiện đại.
@@ -112,7 +112,7 @@ export function HomeBuffetHighlight() {
           >
             <div className="relative mx-auto aspect-[684/1024] max-h-[540px] w-full">
               <Image
-                src="/images/official/official-buffet-ticket-pricing.webp"
+                src="/images/official/official-buffet-ticket-pricing-v2.webp"
                 alt="Poster thông báo giá vé Đại tiệc Buffet Thuần chay 129.000 VNĐ và 59.000 VNĐ — Vegan Food Fair 2027"
                 fill
                 loading="lazy"
@@ -138,7 +138,7 @@ export function HomeBuffetHighlight() {
             title: "Poster thông báo giá vé Đại tiệc Buffet Thuần chay",
             subtitle: "Vé Người lớn 129.000 VNĐ • Vé Trẻ em 59.000 VNĐ",
             description: `${OFFICIAL_BUFFET_INFO.timeLabel} • ${OFFICIAL_BUFFET_INFO.venueLabel} • Hotline: 0989 631 186 – 0773 665 656`,
-            imageSrc: "/images/official/official-buffet-ticket-pricing.webp",
+            imageSrc: "/images/official/official-buffet-ticket-pricing-v2.webp",
             imageAlt:
               "Poster thông báo giá vé Đại tiệc Buffet Thuần chay 129.000 VNĐ và 59.000 VNĐ — Vegan Food Fair 2027",
             width: 684,

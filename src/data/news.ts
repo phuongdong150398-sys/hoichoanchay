@@ -27,7 +27,7 @@ export const OFFICIAL_NEWS_ARTICLES: EditorialNewsArticle[] = [
     metaTitle:
       "Chính thức ra mắt Hội chợ Ẩm thực Thuần chay 2027 tại Quảng Trị",
     metaDescription:
-      "Thông tin lễ ra mắt Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027 do Công ty TNHH TM&DV Genkan Vegan tổ chức phối hợp cùng Thiện Nguyện Vegan Group tại Đồng Hới.",
+      "Thông tin lễ ra mắt Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027 với Đại diện tổ chức: Công ty TNHH TM&DV Genkan Vegan và đơn vị phối hợp Thiện Nguyện Vegan Group tại Đồng Hới.",
     relatedSlugs: [
       "kham-pha-sau-hoat-dong-noi-bat-tai-vegan-food-fair-2027",
       "cong-bo-so-do-mat-bang-hoi-cho",
@@ -35,7 +35,7 @@ export const OFFICIAL_NEWS_ARTICLES: EditorialNewsArticle[] = [
     excerpt:
       "Sự kiện chào đón năm mới 2027 diễn ra từ 31/12/2026 đến 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới với 30 gian hàng xanh và nhiều hoạt động cộng đồng.",
     content: [
-      "Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027 được Công ty TNHH TM&DV Genkan Vegan phối hợp cùng Thiện Nguyện Vegan Group tổ chức, mang chủ đề 'Khởi đầu xanh – Lan tỏa yêu thương' và thông điệp 'Hòa bình bắt đầu từ những lựa chọn xanh'.",
+      "Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027 có Đại diện tổ chức: Công ty TNHH TM&DV Genkan Vegan phối hợp cùng Thiện Nguyện Vegan Group, mang chủ đề 'Khởi đầu xanh – Lan tỏa yêu thương' và thông điệp 'Hòa bình bắt đầu từ những lựa chọn xanh'.",
       "Sự kiện diễn ra trong 03 ngày liên tiếp từ 31/12/2026 đến 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, phường Đồng Hới, tỉnh Quảng Trị. Khu vực hội chợ mở cửa tự do cho toàn thể người dân và du khách tham quan dịp Tết Dương lịch 2027.",
       "Với quy mô 30 gian hàng ẩm thực thuần chay, sản phẩm xanh, sản phẩm OCOP và đặc sản vùng miền cùng chuỗi hoạt động văn hóa, nghệ thuật, thiện nguyện và Đại tiệc Buffet Thuần chay hơn 40 món, hội chợ hứa hẹn trở thành điểm hẹn văn hóa xanh ý nghĩa tại Đồng Hới.",
     ],
@@ -64,7 +64,7 @@ export const OFFICIAL_NEWS_ARTICLES: EditorialNewsArticle[] = [
     content: [
       "Chương trình Vegan Food Fair 2027 được cấu trúc thành 06 nhóm hoạt động trọng điểm xuyên suốt hành trình ba ngày Gieo Mầm – Lan Tỏa – Kết Nối.",
       "Các điểm nhấn gồm: không gian 30 gian hàng ẩm thực xanh & OCOP; chương trình Sắc màu văn hóa Việt trong Lễ Khai Mạc tối 31/12/2026 với nghệ thuật chào mừng, Trình diễn áo dài (18h35) và Nghi thức Thắp sáng thịnh vượng — trình diễn mô hình bánh bột lọc (18h45); hoạt động thiện nguyện Bánh mì yêu thương & Trao lộc đầu năm; không gian Kết nối cộng đồng qua Workshop Gian bếp xanh và Vẽ tranh vì hòa bình.",
-      "Khép lại lễ hội vào ngày 02/01/2027 là Workshop Đánh thức sinh khí (tham gia miễn phí) và Đại tiệc Buffet Thuần chay hơn 40 món diễn ra từ 16h00 – 20h00 (áp dụng vé đăng ký riêng).",
+      "Khép lại lễ hội vào ngày 02/01/2027 là Workshop Đánh thức sinh khí (tham gia miễn phí) và Đại tiệc Buffet Thuần chay hơn 40 món diễn ra từ 17h00 – 20h00 (áp dụng vé đăng ký riêng).",
     ],
   },
   {
@@ -73,7 +73,7 @@ export const OFFICIAL_NEWS_ARTICLES: EditorialNewsArticle[] = [
     publishedAt: "25/12/2026",
     category: "Đại tiệc Buffet",
     isProvisionalNotice: false,
-    imageSrc: "/images/official/official-buffet-menu.webp",
+    imageSrc: "/images/official/official-buffet-menu-v2.webp",
     imageAlt:
       "Poster thực đơn Đại tiệc Buffet Thuần chay hơn 40 món tại Bảo tàng Quảng Trị",
     sourceLabel: "Ấn phẩm thực đơn chính thức Genkan Vegan",
@@ -81,15 +81,15 @@ export const OFFICIAL_NEWS_ARTICLES: EditorialNewsArticle[] = [
     metaTitle:
       "Đại tiệc Buffet Thuần chay hơn 40 món — Thực đơn & Giá vé chính thức",
     metaDescription:
-      "Thưởng thức hơn 40 món thuần chay từ Khai vị, Món chính, Món nước đến Tráng miệng từ 16h00 – 20h00 ngày 02/01/2027 tại Bảo tàng Quảng Trị. Vé người lớn 129.000đ, trẻ em 59.000đ.",
+      "Thưởng thức hơn 40 món thuần chay từ Khai vị, Món chính, Món nước đến Tráng miệng từ 17h00 – 20h00 ngày 02/01/2027 tại Bảo tàng Quảng Trị. Vé người lớn 129.000đ, trẻ em 59.000đ.",
     relatedSlugs: [
       "uu-dai-mua-5-tang-1-den-30-12-2026",
       "kham-pha-sau-hoat-dong-noi-bat-tai-vegan-food-fair-2027",
     ],
     excerpt:
-      "Thực đơn đa dạng gồm Khai vị, Món chính, Món nước, Nước uống và Bánh ngọt – Tráng miệng chính thức phục vụ từ 16h00 – 20h00 Thứ Bảy, 02/01/2027.",
+      "Thực đơn đa dạng gồm Khai vị, Món chính, Món nước, Nước uống và Bánh ngọt – Tráng miệng chính thức phục vụ từ 17h00 – 20h00 Thứ Bảy, 02/01/2027.",
     content: [
-      "Khác với khu vực 30 gian hàng hội chợ mở cửa tự do, Đại tiệc Buffet Thuần chay là chương trình ẩm thực đặc biệt có vé riêng, diễn ra từ 16h00 – 20h00 ngày 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới.",
+      "Khác với khu vực 30 gian hàng hội chợ mở cửa tự do, Đại tiệc Buffet Thuần chay là chương trình ẩm thực đặc biệt có vé riêng, diễn ra từ 17h00 – 20h00 ngày 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới.",
       "Giá vé chính thức được công bố ở hai mức: Vé Người lớn 129.000 VNĐ (áp dụng cho khách cao từ 1,3m trở lên) và Vé Trẻ em 59.000 VNĐ (áp dụng cho trẻ từ đủ 3 tuổi, cao dưới 1,3m). Mỗi vé dành cho 01 khách.",
       "Bảng thực đơn chính thức quy tụ đầy đủ các món khai vị đặc sản như Thanh Nem Quảng Trị, 24 món chính giàu sáng tạo như Lộc Lọc Vị Quảng, Bít Tết Hoàng Kim, Bánh Chưng Xứ Quảng, cùng món nước, nước uống giải nhiệt và tráng miệng thanh đạm.",
     ],
@@ -101,7 +101,7 @@ export const OFFICIAL_NEWS_ARTICLES: EditorialNewsArticle[] = [
     category: "Ưu đãi vé Buffet",
     isProvisionalNotice: true,
     isPromoArticle: true,
-    imageSrc: "/images/official/promo-mua-5-tang-1.webp",
+    imageSrc: "/images/official/promo-mua-5-tang-1-v2.webp",
     imageAlt:
       "Poster ưu đãi đặc biệt Mua 5 tặng 1 Đại tiệc Buffet Thuần chay hơn 40 món",
     sourceLabel: "Fanpage Hội chợ Ẩm thực Thuần chay",

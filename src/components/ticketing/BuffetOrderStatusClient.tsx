@@ -174,7 +174,7 @@ export function BuffetOrderStatusClient({
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-muted">Thời gian:</dt>
-                  <dd>16h00 – 20h00 | 02/01/2027</dd>
+                  <dd>17h00 – 20h00 | 02/01/2027</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-muted">Địa điểm:</dt>

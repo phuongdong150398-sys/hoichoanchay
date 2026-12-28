@@ -20,7 +20,7 @@ export default function ActivitiesPage() {
       <PageHeader
         eyebrow={`${SITE_CONFIG.dateRangeLabel} • ${SITE_CONFIG.venue.shortAddress}`}
         title="Sáu nhóm hoạt động trọng điểm"
-        description="Hội chợ mở cửa tự do cho khách tham quan; riêng Đại tiệc Buffet Thuần chay hơn 40 món (16h00 – 20h00 ngày 02/01/2027) áp dụng vé đăng ký riêng."
+        description="Hội chợ mở cửa tự do cho khách tham quan; riêng Đại tiệc Buffet Thuần chay hơn 40 món (17h00 – 20h00 ngày 02/01/2027) áp dụng vé đăng ký riêng."
       />
 
       <section className="bg-surface-green py-16 sm:py-20">

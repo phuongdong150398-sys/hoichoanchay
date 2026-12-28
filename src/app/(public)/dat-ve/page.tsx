@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Giá vé & Đặt vé Đại tiệc Buffet Thuần chay 40 món",
   description:
-    "Đặt vé Đại tiệc Buffet Thuần chay 40 món — Vegan Food Fair 2027 (16h00 – 20h00, Thứ Bảy, 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới). Vé Người lớn 129.000 VNĐ, Vé Trẻ em 59.000 VNĐ.",
+    "Đặt vé Đại tiệc Buffet Thuần chay 40 món — Vegan Food Fair 2027 (17h00 – 20h00, Thứ Bảy, 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới). Vé Người lớn 129.000 VNĐ, Vé Trẻ em 59.000 VNĐ.",
   keywords: [
     "Đặt vé Buffet chay Đồng Hới",
     "Giá vé Vegan Food Fair 2027",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       "Vé Người lớn 129.000 VNĐ (từ 1,3m) • Vé Trẻ em 59.000 VNĐ (từ đủ 3 tuổi, dưới 1,3m). Hotline: 0989 631 186 – 0773 665 656.",
     images: [
       {
-        url: "/images/official/official-buffet-ticket-pricing.webp",
+        url: "/images/official/official-buffet-ticket-pricing-v2.webp",
         width: 684,
         height: 1024,
         alt: "Poster thông báo giá vé Đại tiệc Buffet Thuần chay Vegan Food Fair 2027",

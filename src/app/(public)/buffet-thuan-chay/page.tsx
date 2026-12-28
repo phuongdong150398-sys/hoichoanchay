@@ -19,7 +19,7 @@ import { buildBuffetEventJsonLd } from "@/lib/seo/structured-data";
 export const metadata: Metadata = {
   title: "Đại tiệc Buffet Thuần chay 40 món – Thực đơn & Giá vé",
   description:
-    "Khám phá thực đơn Đại tiệc Buffet Thuần chay 40 món tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới (16h00 – 20h00, Thứ Bảy, 02/01/2027). Vé Người lớn 129.000 VNĐ, Vé Trẻ em 59.000 VNĐ.",
+    "Khám phá thực đơn Đại tiệc Buffet Thuần chay 40 món tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới (17h00 – 20h00, Thứ Bảy, 02/01/2027). Vé Người lớn 129.000 VNĐ, Vé Trẻ em 59.000 VNĐ.",
   keywords: [
     "Buffet chay Đồng Hới",
     "Đại tiệc Buffet Thuần chay",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: `${OFFICIAL_BUFFET_INFO.timeLabel} • ${OFFICIAL_BUFFET_INFO.venueLabel}. Vé Người lớn 129.000 VNĐ – Vé Trẻ em 59.000 VNĐ.`,
     images: [
       {
-        url: "/images/official/official-buffet-menu.webp",
+        url: "/images/official/official-buffet-menu-v2.webp",
         width: 582,
         height: 1024,
         alt: "Poster thực đơn Đại tiệc Buffet Thuần chay Vegan Food Fair 2027",
@@ -134,7 +134,7 @@ export default function BuffetMenuPage() {
             <div className="rounded-2xl border-2 border-border-gold bg-cream p-4 shadow-xs sm:p-6">
               <div className="relative mx-auto aspect-[582/1024] max-h-[520px] w-full">
                 <Image
-                  src="/images/official/official-buffet-menu.webp"
+                  src="/images/official/official-buffet-menu-v2.webp"
                   alt="Poster thực đơn chính thức Đại tiệc Buffet Thuần chay — Vegan Food Fair 2027"
                   fill
                   loading="lazy"
@@ -163,7 +163,7 @@ export default function BuffetMenuPage() {
             </h2>
             <p className="mt-2 text-sm text-muted">
               Hội chợ khu vực gian hàng vào cửa tự do; riêng khu vực Đại tiệc
-              Buffet Thuần chay áp dụng vé tham dự từ 16h00 – 20h00 ngày
+              Buffet Thuần chay áp dụng vé tham dự từ 17h00 – 20h00 ngày
               02/01/2027.
             </p>
           </div>

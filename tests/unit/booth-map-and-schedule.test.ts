@@ -39,7 +39,7 @@ describe("V3 Vegan Food Fair 2027 Integrity", () => {
     expect(unmarked.every((b) => b.status === "pending")).toBe(true);
   });
 
-  it("matches official 3-day schedule and confirmed 16:00-20:00 Buffet slot on 02/01/2027", () => {
+  it("matches official 3-day schedule and confirmed 17:00-20:00 Buffet slot on 02/01/2027", () => {
     expect(SCHEDULE_DAYS).toHaveLength(3);
     expect(SCHEDULE_DAYS[0]?.themeName).toBe("GIEO MẦM");
     expect(SCHEDULE_DAYS[1]?.themeName).toBe("LAN TỎA");
@@ -48,7 +48,7 @@ describe("V3 Vegan Food Fair 2027 Integrity", () => {
     const day3Buffet = SCHEDULE_DAYS[2]?.slots.find((s) =>
       s.title.includes("Đại tiệc Buffet Thuần chay")
     );
-    expect(day3Buffet?.startTime).toBe("16:00");
+    expect(day3Buffet?.startTime).toBe("17:00");
     expect(day3Buffet?.endTime).toBe("20:00");
     expect(day3Buffet?.isTentative).toBe(false);
 

@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Đăng ký mua vé Buffet Thuần chay 40 món",
   description:
-    "Đặt vé Đại tiệc Buffet Thuần chay 40 món (129.000 VNĐ/Người lớn, 59.000 VNĐ/Trẻ em) từ 16h00 – 20h00 Thứ Bảy, 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới.",
+    "Đặt vé Đại tiệc Buffet Thuần chay 40 món (129.000 VNĐ/Người lớn, 59.000 VNĐ/Trẻ em) từ 17h00 – 20h00 Thứ Bảy, 02/01/2027 tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới.",
 };
 
 export default async function RegisterBuffetPage() {
@@ -99,7 +99,7 @@ export default async function RegisterBuffetPage() {
           <div className="space-y-6 lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden border border-forest/15 bg-white p-2">
               <Image
-                src="/images/official/official-buffet-ticket-pricing.webp"
+                src="/images/official/official-buffet-ticket-pricing-v2.webp"
                 alt="Poster thông báo giá vé Đại tiệc Buffet Thuần chay Vegan Food Fair 2027"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -115,7 +115,7 @@ export default async function RegisterBuffetPage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <Clock className="h-3.5 w-3.5 text-forest" />
-                  16h00 – 20h00
+                  17h00 – 20h00
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <MapPin className="h-3.5 w-3.5 text-forest" />
