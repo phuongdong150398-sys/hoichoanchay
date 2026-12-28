@@ -68,7 +68,12 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/activities" className="hover:text-gold">
-                  07 nhóm hoạt động trọng điểm
+                  Sáu nhóm hoạt động trọng điểm
+                </Link>
+              </li>
+              <li>
+                <Link href="/linh-vat-loc-loc" className="hover:text-gold">
+                  Lộc Lọc – Mầm xanh của hòa bình
                 </Link>
               </li>
               <li>

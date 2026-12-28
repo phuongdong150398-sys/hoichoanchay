@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/so-do-gian-hang",
     "/gian-hang",
     "/exhibitors",
+    "/linh-vat-loc-loc",
     "/tin-tuc",
     "/news",
     "/gallery",

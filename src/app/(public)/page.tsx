@@ -27,11 +27,14 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { HomeBuffetHighlight } from "@/components/sections/HomeBuffetHighlight";
 import { PromoOfferSection } from "@/components/promo/PromoOfferSection";
 import { MascotShowcaseSection } from "@/components/sections/MascotShowcaseSection";
+import { AvatarCampaignSection } from "@/components/sections/AvatarCampaignSection";
+import { PressCoverageSection } from "@/components/sections/PressCoverageSection";
 import { OfficialPublicationsSection } from "@/components/sections/OfficialPublicationsSection";
 import { LotusDivider } from "@/components/ui/HeritageOrnament";
 import { getScheduleDays } from "@/lib/data/event-queries";
 import {
   buildFestivalEventJsonLd,
+  buildOpeningCeremonyJsonLd,
   buildOrganizationJsonLd,
 } from "@/lib/seo/structured-data";
 
@@ -40,6 +43,7 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const scheduleDays = await getScheduleDays();
   const festivalJsonLd = buildFestivalEventJsonLd();
+  const openingCeremonyJsonLd = buildOpeningCeremonyJsonLd();
   const orgJsonLd = buildOrganizationJsonLd();
   const featuredNews = OFFICIAL_NEWS_ARTICLES.slice(0, 3);
 
@@ -52,6 +56,12 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(festivalJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(openingCeremonyJsonLd),
+        }}
       />
 
       {/* 3. Hero Banner */}
@@ -140,7 +150,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-sage">
-                07 nhóm hoạt động trọng điểm
+                06 nhóm hoạt động trọng điểm
               </span>
               <h2 className="mt-2 font-serif text-3xl font-bold text-heading sm:text-4xl lg:text-5xl">
                 Dấu ấn văn hóa, ẩm thực & cộng đồng
@@ -250,9 +260,9 @@ export default async function HomePage() {
                 Gieo Mầm — Lan Tỏa — Kết Nối
               </h2>
               <p className="mt-2 text-sm text-muted">
-                Khung giờ Đại tiệc Buffet đã xác nhận: 16h00 – 20h00 ngày
-                02/01/2027. Lịch chi tiết các hoạt động khác sẽ được Ban Tổ chức
-                cập nhật.
+                Lễ Khai Mạc ngày 31/12/2026 từ 17h30 (điểm nhấn Nghi thức Thắp
+                sáng thịnh vượng lúc 18h45) • Đại tiệc Buffet 16h00 – 20h00 ngày
+                02/01/2027.
               </p>
             </div>
             <Link
@@ -468,6 +478,12 @@ export default async function HomePage() {
 
       {/* 13. Linh vật Lộc Lọc */}
       <MascotShowcaseSection />
+
+      {/* 13b. Thay Avatar – Lan tỏa yêu thương */}
+      <AvatarCampaignSection />
+
+      {/* 13c. Báo chí & Truyền thông */}
+      <PressCoverageSection />
 
       {/* 14. Tin tức mới nhất */}
       <section className="border-t border-border-green bg-white py-20 sm:py-24">

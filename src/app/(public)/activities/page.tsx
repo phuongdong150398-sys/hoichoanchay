@@ -8,9 +8,9 @@ import { Badge } from "@/components/ui/Badge";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "07 nhóm hoạt động trọng điểm | Vegan Food Fair 2027",
+  title: "Sáu nhóm hoạt động trọng điểm | Vegan Food Fair 2027",
   description:
-    "Khám phá 07 nhóm hoạt động trọng điểm tại Hội chợ Ẩm thực Thuần chay 2027: 30 Gian hàng xanh, Sắc màu văn hóa Việt, Lan tỏa yêu thương, Kết nối cộng đồng, Workshop Đánh thức sinh khí, Đại tiệc Buffet hơn 40 món và Kỷ lục ẩm thực Bản đồ Việt Nam bằng Bánh Lọc Chay.",
+    "Khám phá 06 nhóm hoạt động trọng điểm tại Hội chợ Ẩm thực Thuần chay 2027: 30 Gian hàng xanh, Sắc màu văn hóa Việt (gồm Nghi thức Thắp sáng thịnh vượng lúc 18h45 ngày 31/12), Lan tỏa yêu thương, Kết nối cộng đồng, Workshop Đánh thức sinh khí và Đại tiệc Buffet hơn 40 món.",
   alternates: { canonical: "/activities" },
 };
 
@@ -19,7 +19,7 @@ export default function ActivitiesPage() {
     <>
       <PageHeader
         eyebrow={`${SITE_CONFIG.dateRangeLabel} • ${SITE_CONFIG.venue.shortAddress}`}
-        title="07 nhóm hoạt động trọng điểm"
+        title="Sáu nhóm hoạt động trọng điểm"
         description="Hội chợ mở cửa tự do cho khách tham quan; riêng Đại tiệc Buffet Thuần chay hơn 40 món (16h00 – 20h00 ngày 02/01/2027) áp dụng vé đăng ký riêng."
       />
 

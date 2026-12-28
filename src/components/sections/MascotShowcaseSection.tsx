@@ -3,37 +3,66 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Expand } from "lucide-react";
+import { ArrowRight, Expand, Sparkles } from "lucide-react";
+import { MASCOT_OFFICIAL } from "@/data/branding";
 import { Badge } from "@/components/ui/Badge";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 export function MascotShowcaseSection() {
-  const [posterOpen, setPosterOpen] = useState(false);
+  const [activeLightbox, setActiveLightbox] = useState<number | null>(null);
+
+  const lightboxItems = [
+    {
+      id: "mascot-event-badge",
+      title: MASCOT_OFFICIAL.title,
+      subtitle: "Phiên bản chính thức kèm bảng tên Linh Vật Sự Kiện",
+      description: MASCOT_OFFICIAL.storyParagraphs[0],
+      imageSrc: MASCOT_OFFICIAL.officialEventBadgeSrc,
+      imageAlt: MASCOT_OFFICIAL.altEventBadge,
+      width: 921,
+      height: 682,
+    },
+    {
+      id: "mascot-standalone",
+      title: "Linh vật Lộc Lọc — Phiên bản độc lập",
+      subtitle: MASCOT_OFFICIAL.slogan,
+      description: MASCOT_OFFICIAL.storyParagraphs[1],
+      imageSrc: MASCOT_OFFICIAL.officialStandaloneSrc,
+      imageAlt: MASCOT_OFFICIAL.altStandalone,
+      width: 815,
+      height: 1017,
+    },
+  ];
 
   return (
-    <section className="border-y border-border-green bg-surface-green py-20">
+    <section
+      id="linh-vat-loc-loc"
+      className="border-y border-border-green bg-surface-green py-20"
+    >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <button
             type="button"
-            onClick={() => setPosterOpen(true)}
-            className="group block w-full cursor-pointer rounded-2xl border-2 border-border-gold bg-white p-3 text-left shadow-sm transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-forest"
+            onClick={() => setActiveLightbox(0)}
+            className="group block w-full cursor-pointer rounded-3xl border-2 border-border-gold bg-cream p-5 text-left shadow-sm transition-all hover:border-gold hover:shadow-md focus-visible:outline-2 focus-visible:outline-forest"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-cream">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-white to-cream p-2">
               <Image
-                src="/images/official/official-adult-ticket.webp"
-                alt="Linh vật sự kiện Lộc Lọc trên ấn phẩm chính thức Vegan Food Fair 2027"
+                src={MASCOT_OFFICIAL.officialEventBadgeSrc}
+                alt={MASCOT_OFFICIAL.altEventBadge}
                 fill
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-contain"
+                className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
-            <div className="mt-2.5 flex items-center justify-between text-xs text-muted">
-              <span>Hình ảnh linh vật Lộc Lọc trên ấn phẩm chính thức</span>
+            <div className="mt-3 flex items-center justify-between text-xs text-muted">
+              <span className="font-semibold text-heading">
+                Linh vật chính thức Lộc Lọc
+              </span>
               <span className="inline-flex items-center gap-1 font-bold text-heading">
                 <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                Xem lớn
+                Xem chi tiết ảnh
               </span>
             </div>
           </button>
@@ -42,59 +71,58 @@ export function MascotShowcaseSection() {
         <div className="lg:col-span-7">
           <Badge variant="gold">Linh vật sự kiện chính thức</Badge>
           <h2 className="mt-4 font-serif text-3xl font-bold text-heading sm:text-4xl">
-            Linh vật Lộc Lọc — Đồng hành suốt lễ hội
+            {MASCOT_OFFICIAL.title}
           </h2>
-          <p className="mt-2 font-serif text-lg italic text-sage">
-            &ldquo;Chiếc bánh nhỏ, khát vọng xanh&rdquo;
-          </p>
-          <p className="mt-5 text-base leading-relaxed text-ink">
-            <strong>Lộc Lọc</strong> là linh vật chính thức xuất hiện xuyên suốt
-            trên poster thực đơn, bảng giá vé, mẫu vé người lớn – trẻ em và khu
-            vực check-in của Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027
-            tại Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới.
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-muted">
-            Do hình ảnh linh vật hiện nằm lồng trong poster chính thức, bộ file
-            PNG/SVG tách nền độc lập của Lộc Lọc đang chờ Ban Tổ chức bổ sung để
-            hiển thị rõ nét hơn.
-          </p>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {MASCOT_OFFICIAL.meaningHighlights.map((item) => (
+              <div
+                key={item.word}
+                className="rounded-2xl border border-border-gold bg-white p-4 shadow-xs"
+              >
+                <div className="inline-flex items-center gap-1.5 font-serif text-lg font-extrabold text-heading">
+                  <Sparkles className="h-4 w-4 text-gold-dark" aria-hidden="true" />
+                  <span className="text-gold-dark">{item.word}</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-ink/90 sm:text-sm">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 space-y-3 text-sm leading-relaxed text-ink sm:text-base">
+            <p>{MASCOT_OFFICIAL.storyParagraphs[0]}</p>
+            <p>{MASCOT_OFFICIAL.storyParagraphs[2]}</p>
+          </div>
+
+          <blockquote className="mt-4 rounded-2xl border-l-4 border-gold bg-white/90 px-5 py-3.5 text-sm italic leading-relaxed text-heading shadow-xs">
+            &ldquo;{MASCOT_OFFICIAL.storyParagraphs[3]}&rdquo;
+          </blockquote>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/dat-ve"
-              className="btn-primary-gold inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.12em]"
+              href="/linh-vat-loc-loc"
+              className="btn-primary-gold inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.12em]"
             >
-              Đặt vé Buffet
+              Đọc câu chuyện Lộc Lọc
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
-              href="/buffet-thuan-chay"
-              className="btn-secondary-green inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.12em]"
+              href="/dat-ve"
+              className="btn-secondary-green inline-flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.12em]"
             >
-              Khám phá thực đơn
+              Đặt vé Buffet
             </Link>
           </div>
         </div>
       </div>
 
       <ImageLightbox
-        items={[
-          {
-            id: "mascot-official-ticket",
-            title: "Linh vật Lộc Lọc trên ấn phẩm chính thức",
-            subtitle: "Chiếc bánh nhỏ, khát vọng xanh",
-            description:
-              "Xuất hiện tại góc phải trên mẫu vé Đại tiệc Buffet Thuần chay và poster chính thức của Vegan Food Fair 2027.",
-            imageSrc: "/images/official/official-adult-ticket.webp",
-            imageAlt:
-              "Linh vật sự kiện Lộc Lọc trên mẫu vé chính thức Vegan Food Fair 2027",
-            width: 1024,
-            height: 537,
-          },
-        ]}
-        activeIndex={posterOpen ? 0 : null}
-        onClose={() => setPosterOpen(false)}
-        onNavigate={() => {}}
+        items={lightboxItems}
+        activeIndex={activeLightbox}
+        onClose={() => setActiveLightbox(null)}
+        onNavigate={(next) => setActiveLightbox(next)}
       />
     </section>
   );

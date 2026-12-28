@@ -40,17 +40,17 @@ export const ACTIVITY_PROFILES: ActivityProfile[] = [
     imageAlt:
       "Ảnh concept minh họa trình diễn Áo dài Đoan Trang trong chương trình Sắc màu văn hóa Việt",
     overview: [
-      "Trong khuôn khổ Ngày 01 – Gieo Mầm (31/12/2026), chương trình Sắc màu văn hóa Việt là điểm nhấn nghệ thuật chào đón năm mới 2027 tại Bảo tàng Quảng Trị.",
-      "Hoạt động quy tụ phần biểu diễn văn nghệ dân tộc, chương trình trình diễn áo dài do nghệ nhân, nhà thiết kế Nguyễn Thị Đoan Trang thực hiện và nghi thức Thắp sáng hồn Việt.",
+      "Trong khuôn khổ Ngày 01 – Gieo Mầm (31/12/2026), chương trình Sắc màu văn hóa Việt là điểm nhấn nghệ thuật trong Lễ Khai Mạc Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027 tại Bảo tàng Quảng Trị.",
+      "Chương trình nổi bật với các tiết mục nghệ thuật chào mừng (18h00), phần trình diễn áo dài tôn vinh bản sắc văn hóa Việt (18h35) và Nghi thức Thắp sáng thịnh vượng — hoạt động trình diễn mô hình bánh bột lọc lúc 18h45.",
       "Không gian trình diễn kết nối vẻ đẹp thanh lịch của tà áo dài Việt Nam với thông điệp sống xanh 'Hòa bình bắt đầu từ những lựa chọn xanh'.",
     ],
     confirmedPoints: [
       "Thuộc nhóm Hoạt động 02 — Sắc màu văn hóa Việt.",
-      "Nội dung gồm: Văn nghệ dân tộc, Trình diễn áo dài Đoan Trang, Thắp sáng hồn Việt.",
-      "Giới thiệu nghệ nhân, nhà thiết kế Nguyễn Thị Đoan Trang.",
-      "Tổ chức ngày 31/12/2026 theo lịch trình chính thức.",
+      "18h00: Nghệ thuật chào mừng • 18h15: Phần lễ và phát biểu.",
+      "18h35: Trình diễn áo dài — Tôn vinh bản sắc văn hóa Việt.",
+      "18h45: Nghi thức Thắp sáng thịnh vượng (hoạt động mô hình bánh bột lọc).",
     ],
-    relatedSlugs: ["banh-mi-yeu-thuong", "gian-bep-xanh"],
+    relatedSlugs: ["ky-luc-ban-do-viet-nam-bang-banh-loc-chay", "banh-mi-yeu-thuong"],
     metaTitle: "Áo dài Đoan Trang — Sắc màu văn hóa Việt | Vegan Food Fair 2027",
     metaDescription:
       "Tìm hiểu hoạt động Trình diễn áo dài Đoan Trang (NTK Nguyễn Thị Đoan Trang), Văn nghệ dân tộc và Thắp sáng hồn Việt ngày 31/12/2026 tại Đồng Hới.",
@@ -66,9 +66,9 @@ export const ACTIVITY_PROFILES: ActivityProfile[] = [
     isTentative: true,
     pendingNote:
       "Số lượng phần quà, giá trị quà tặng, đối tượng tiếp nhận hoặc hình thức tài trợ chưa được công bố chính thức và sẽ chỉ cập nhật khi có xác nhận từ Ban Tổ chức.",
-    imageSrc: "/images/gallery-06-checkin.jpg",
+    imageSrc: "/images/activity-banh-mi-yeu-thuong.webp",
     imageAlt:
-      "Ảnh concept minh họa hoạt động thiện nguyện Bánh mì yêu thương tại Vegan Food Fair 2027",
+      "Ảnh minh họa hoạt động thiện nguyện Bánh mì yêu thương tại Vegan Food Fair 2027",
     overview: [
       "Thuộc nhóm Hoạt động 03 — Lan tỏa yêu thương, chương trình Bánh mì yêu thương kết hợp cùng hoạt động thiện nguyện và Trao lộc đầu năm thể hiện rõ chủ đề 'Khởi đầu xanh – Lan tỏa yêu thương' của lễ hội.",
       "Hoạt động có sự phối hợp của Thiện Nguyện Vegan Group cùng Công ty TNHH TM&DV Genkan Vegan nhằm lan tỏa tinh thần tương thân tương ái và lối sống thuần thực vật đầy nhân văn.",
@@ -95,9 +95,9 @@ export const ACTIVITY_PROFILES: ActivityProfile[] = [
     isTentative: true,
     pendingNote:
       "Thời gian cụ thể và thông tin người hướng dẫn Workshop Gian bếp xanh sẽ được Ban Tổ chức cập nhật khi xác nhận chính thức.",
-    imageSrc: "/images/gallery-03-buffet.jpg",
+    imageSrc: "/images/activity-gian-bep-xanh.webp",
     imageAlt:
-      "Ảnh concept minh họa trải nghiệm chế biến món chay tại Workshop Gian bếp xanh",
+      "Ảnh minh họa trải nghiệm chế biến món chay tại Workshop Gian bếp xanh",
     overview: [
       "Workshop Gian bếp xanh thuộc nhóm Hoạt động 04 — Kết nối cộng đồng, mang đến không gian trải nghiệm thực tế việc chế biến các món ăn thuần chay thanh đạm, gần gũi.",
       "Người tham dự có dịp giao lưu ẩm thực, trao đổi kinh nghiệm lựa chọn nguyên liệu xanh và cùng hướng tới thói quen ăn uống thân thiện với môi trường.",
@@ -123,9 +123,9 @@ export const ACTIVITY_PROFILES: ActivityProfile[] = [
     isTentative: true,
     pendingNote:
       "Hình thức tổ chức chi tiết và khung giờ cụ thể của hoạt động Vẽ tranh vì hòa bình sẽ được Ban Tổ chức thông báo trực tiếp tại lễ hội.",
-    imageSrc: "/images/gallery-06-checkin.jpg",
+    imageSrc: "/images/activity-ve-tranh-hoa-binh.webp",
     imageAlt:
-      "Ảnh concept minh họa hoạt động cộng đồng Vẽ tranh Vì Hòa Bình tại Bảo tàng Quảng Trị",
+      "Ảnh minh họa hoạt động cộng đồng Vẽ tranh Vì Hòa Bình tại Bảo tàng Quảng Trị",
     overview: [
       "Diễn ra vào ngày đầu năm mới 01/01/2027 trong khuôn khổ Ngày 02 – Lan Tỏa, hoạt động Vẽ tranh vì hòa bình là không gian hội họa cộng đồng mở dành cho người dân, trẻ em và du khách.",
       "Hoạt động gửi gắm trọn vẹn thông điệp 'Hòa bình bắt đầu từ những lựa chọn xanh' và 'Ăn thuần chay – Tạo hòa bình', kết nối yêu thương qua nghệ thuật hội họa.",
@@ -151,9 +151,9 @@ export const ACTIVITY_PROFILES: ActivityProfile[] = [
     isTentative: true,
     pendingNote:
       "Lịch giờ chi tiết, thông tin diễn giả/huấn luyện viên và quy trình đăng ký (nếu có) sẽ chỉ được công bố sau khi Ban Tổ chức xác nhận chính thức.",
-    imageSrc: "/images/activity-03-yoga.jpg",
+    imageSrc: "/images/activity-danh-thuc-sinh-khi.webp",
     imageAlt:
-      "Ảnh concept minh họa Workshop Đánh thức sinh khí và Yoga cộng đồng ngày 02/01/2027",
+      "Ảnh minh họa Workshop Đánh thức sinh khí và Yoga cộng đồng ngày 02/01/2027",
     overview: [
       "Workshop Đánh thức sinh khí nằm trong chương trình Ngày 03 – Kết Nối (02/01/2027), tập trung vào chủ đề dinh dưỡng và vận động trong không gian mở tại Bảo tàng Quảng Trị.",
       "Chương trình kết hợp giới thiệu hoạt động Yoga cộng đồng theo lịch trình ngày 02/01/2027, mở cửa tham gia miễn phí cho người dân và du khách yêu thích lối sống năng động, hài hòa với thiên nhiên.",
@@ -170,31 +170,34 @@ export const ACTIVITY_PROFILES: ActivityProfile[] = [
   },
   {
     slug: "ky-luc-ban-do-viet-nam-bang-banh-loc-chay",
-    eyebrow: "Hoạt động 07 • Kỷ lục ẩm thực • Bánh lọc chay – Hương vị quê Việt",
-    title: "Bản đồ Việt Nam bằng Bánh Lọc Chay",
-    subtitle: "Kỷ lục ẩm thực tôn vinh văn hóa, ẩm thực quê hương và lối sống xanh",
-    dateNote: "Trong khuôn khổ lễ hội (31/12/2026 – 02/01/2027 • Lịch giờ chi tiết cập nhật sau)",
-    location: "Bảo tàng Quảng Trị – 08 Hùng Vương, Đồng Hới",
+    eyebrow: "Sắc màu văn hóa Việt • Lễ Khai Mạc • 18h45 | 31/12/2026",
+    title: "Nghi thức Thắp sáng thịnh vượng",
+    subtitle:
+      "Hoạt động trình diễn mô hình bánh bột lọc — Điểm nhấn Lễ Khai Mạc VEGAN FOOD FAIR 2027",
+    dateNote: "18h45, Thứ Năm, ngày 31/12/2026 (Trong Lễ Khai Mạc)",
+    location:
+      "Lễ khai mạc Hội chợ Ẩm thực Thuần chay — Bảo tàng Quảng Trị, 08 Hùng Vương, Đồng Hới",
     isFreeAdmission: true,
-    isTentative: true,
+    isTentative: false,
     pendingNote:
-      "Khung giờ trình diễn cụ thể, số lượng bánh lọc và thông tin chi tiết về hồ sơ xác lập kỷ lục chính thức sẽ được Ban Tổ chức công bố bổ sung.",
-    imageSrc: "/images/banh-loc-ban-do-viet-nam.webp",
+      "Hình ảnh trên là ảnh phối cảnh mô hình bánh bột lọc do Ban Tổ chức cung cấp; số lượng bánh và kích thước thực tế sẽ được ghi nhận trực tiếp tại Lễ Khai Mạc lúc 18h45 ngày 31/12/2026.",
+    imageSrc: "/images/nghi-thuc-thap-sang-thinh-vuong.webp",
     imageAlt:
-      "Mô hình Bản đồ Việt Nam bằng Bánh Lọc Chay tại Hội chợ Ẩm thực Thuần chay 2027",
+      "Hình ảnh minh họa mô hình bánh bột lọc — Nghi thức Thắp sáng thịnh vượng lúc 18h45 ngày 31/12/2026",
     overview: [
-      "Hoạt động 'Kỷ lục ẩm thực — Bản đồ Việt Nam bằng Bánh Lọc Chay' chính thức được Ban Tổ chức xác nhận triển khai trong khuôn khổ Hội chợ Ẩm thực Thuần chay — Vegan Food Fair 2027.",
-      "Tác phẩm tái hiện hình ảnh bản đồ dải đất chữ S cùng biểu tượng cổng thành Bình Quan đặc trưng của quê hương Quảng Trị, kết tinh từ những chiếc bánh lọc chay mộc mạc gói trọn hương vị truyền thống.",
-      "Qua hoạt động điểm nhấn này, Ban Tổ chức gửi gắm thông điệp 'Bánh Lọc Chay – Hương Vị Quê Việt: Kết nối văn hóa, ẩm thực và lối sống xanh' tới người dân địa phương và du khách tham quan dịp đầu năm mới 2027.",
+      "Nghi thức Thắp sáng thịnh vượng là điểm nhấn trong lễ khai mạc VEGAN FOOD FAIR 2027, lấy cảm hứng từ bánh bột lọc – nét đẹp ẩm thực quê hương miền Trung, gửi gắm những mong ước về bình an, thịnh vượng và một năm mới tốt đẹp.",
+      "Hoạt động diễn ra vào lúc 18h45 ngày 31/12/2026 ngay sau phần Trình diễn áo dài (18h35), bổ sung chiều sâu bản sắc quê hương Quảng Bình – Quảng Trị vào nhóm hoạt động Sắc màu văn hóa Việt.",
+      "Khách tham quan và đại biểu được hòa mình vào không khí khai mạc ấm áp, sau đó cùng giao lưu, chụp ảnh lưu niệm (18h55) và trải nghiệm 30 gian hàng ẩm thực thuần chay (19h00).",
     ],
     confirmedPoints: [
-      "Được Ban Tổ chức xác nhận khôi phục thành Hoạt động 07 chính thức tại lễ hội.",
-      "Chủ đề: Kỷ lục ẩm thực Bản đồ Việt Nam bằng Bánh Lọc Chay — Hương vị quê Việt.",
-      "Mở cửa tham quan và chiêm ngưỡng miễn phí trong không gian Bảo tàng Quảng Trị.",
+      "Tên hoạt động chính thức: Nghi thức Thắp sáng thịnh vượng.",
+      "Thời gian: 18h45, Thứ Năm, ngày 31/12/2026.",
+      "Địa điểm: Lễ khai mạc Hội chợ Ẩm thực Thuần chay tại Bảo tàng Quảng Trị.",
+      "Thuộc nhóm hoạt động: Sắc màu văn hóa Việt.",
     ],
     relatedSlugs: ["ao-dai-doan-trang", "gian-bep-xanh"],
-    metaTitle: "Kỷ lục ẩm thực Bản đồ Việt Nam bằng Bánh Lọc Chay | Vegan Food Fair 2027",
+    metaTitle: "Nghi thức Thắp sáng thịnh vượng | Vegan Food Fair 2027",
     metaDescription:
-      "Hoạt động kỷ lục ẩm thực Bản đồ Việt Nam bằng Bánh Lọc Chay được Ban Tổ chức xác nhận khôi phục tại Hội chợ Ẩm thực Thuần chay 2027 ở Đồng Hới.",
+      "Nghi thức Thắp sáng thịnh vượng lúc 18h45 ngày 31/12/2026 — điểm nhấn mô hình bánh bột lọc trong Lễ Khai Mạc Vegan Food Fair 2027 tại Bảo tàng Quảng Trị.",
   },
 ];

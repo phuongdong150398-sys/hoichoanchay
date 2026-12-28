@@ -27,7 +27,7 @@ export function buildFestivalEventJsonLd() {
     "@context": "https://schema.org",
     "@type": "Festival",
     name: SITE_CONFIG.fullTitle,
-    description: `${SITE_CONFIG.theme} • ${SITE_CONFIG.mainMessage} Quy mô 30 gian hàng, 07 nhóm hoạt động trọng điểm (gồm Kỷ lục ẩm thực Bản đồ Việt Nam bằng Bánh Lọc Chay) và Đại tiệc Buffet Thuần chay hơn 40 món. Hội chợ vào cửa tự do.`,
+    description: `${SITE_CONFIG.theme} • ${SITE_CONFIG.mainMessage} Quy mô 30 gian hàng, 06 nhóm hoạt động trọng điểm và Đại tiệc Buffet Thuần chay hơn 40 món. Hội chợ vào cửa tự do.`,
     startDate: "2026-12-31T08:00:00+07:00",
     endDate: "2027-01-02T22:00:00+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -49,7 +49,10 @@ export function buildFestivalEventJsonLd() {
       name: SITE_CONFIG.organizer,
       url: SITE_URL,
     },
-    image: [`${SITE_URL}/images/hero-banner.jpg`],
+    image: [
+      `${SITE_URL}/images/og-cover-2027-v2.jpg`,
+      `${SITE_URL}/images/hero-banner.jpg`,
+    ],
     offers: {
       "@type": "Offer",
       name: "Vé tham quan khu vực Hội chợ (Vào cửa tự do)",
@@ -57,6 +60,46 @@ export function buildFestivalEventJsonLd() {
       priceCurrency: "VND",
       availability: "https://schema.org/InStock",
       url: `${SITE_URL}/so-do-hoi-cho`,
+    },
+  };
+}
+
+export function buildOpeningCeremonyJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "LỄ KHAI MẠC HỘI CHỢ ẨM THỰC THUẦN CHAY — VEGAN FOOD FAIR 2027",
+    description:
+      "Lễ Khai Mạc ngày 31/12/2026 tại Bảo tàng Quảng Trị từ 17:30 với nghệ thuật chào mừng, trình diễn áo dài (18:35) và Nghi thức Thắp sáng thịnh vượng — mô hình bánh bột lọc (18:45).",
+    startDate: "2026-12-31T17:30:00+07:00",
+    endDate: "2026-12-31T21:00:00+07:00",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    isAccessibleForFree: true,
+    location: {
+      "@type": "Place",
+      name: SITE_CONFIG.venue.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "08 Hùng Vương, phường Đồng Hới",
+        addressLocality: "Đồng Hới",
+        addressRegion: "Quảng Trị",
+        addressCountry: "VN",
+      },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: SITE_CONFIG.organizer,
+      url: SITE_URL,
+    },
+    image: [`${SITE_URL}/images/og-cover-2027-v2.jpg`],
+    subEvent: {
+      "@type": "Event",
+      name: "Nghi thức Thắp sáng thịnh vượng",
+      description:
+        "Nghi thức Thắp sáng thịnh vượng là điểm nhấn trong lễ khai mạc VEGAN FOOD FAIR 2027, lấy cảm hứng từ bánh bột lọc miền Trung.",
+      startDate: "2026-12-31T18:45:00+07:00",
+      url: `${SITE_URL}/hoat-dong/ky-luc-ban-do-viet-nam-bang-banh-loc-chay`,
     },
   };
 }

@@ -63,7 +63,7 @@ export default async function ActivityProfilePage({
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-heading hover:text-forest-hover"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Quay lại 07 nhóm hoạt động
+            Quay lại 06 nhóm hoạt động
           </Link>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-12">

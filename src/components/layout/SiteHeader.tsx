@@ -9,9 +9,10 @@ import { SITE_CONFIG } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
 
 const PROGRAM_SUBMENU = [
-  { label: "Lịch trình 3 ngày", href: "/lich-trinh" },
-  { label: "Các hoạt động trọng điểm (07)", href: "/activities" },
-  { label: "Bản đồ Bánh Lọc Chay", href: "/hoat-dong/ky-luc-ban-do-viet-nam-bang-banh-loc-chay" },
+  { label: "Lịch trình 3 ngày & Khai mạc", href: "/lich-trinh" },
+  { label: "Sáu hoạt động trọng điểm", href: "/activities" },
+  { label: "Nghi thức Thắp sáng thịnh vượng", href: "/hoat-dong/ky-luc-ban-do-viet-nam-bang-banh-loc-chay" },
+  { label: "Linh vật Lộc Lọc", href: "/linh-vat-loc-loc" },
   { label: "Sơ đồ hội chợ", href: "/so-do-hoi-cho" },
 ];
 

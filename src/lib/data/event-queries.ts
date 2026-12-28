@@ -48,8 +48,12 @@ export async function getScheduleDays(): Promise<ScheduleDay[]> {
   return Object.entries(dayMeta).map(([dateKey, meta]) => {
     const dayRows = rows.filter((r) => r.event_date === dateKey);
     const fallbackDay = SCHEDULE_DAYS.find((d) => d.dateKey === dateKey);
+    const hasConfirmedOpeningDay =
+      dateKey !== "2026-12-31" ||
+      dayRows.some((r) => r.start_time === "18:45");
+
     const slots: ScheduleSlot[] =
-      dayRows.length > 0
+      dayRows.length > 0 && hasConfirmedOpeningDay
         ? dayRows.map((r) => ({
             id: r.id,
             startTime: r.start_time,
@@ -73,6 +77,8 @@ export async function getScheduleDays(): Promise<ScheduleDay[]> {
     return {
       dateKey,
       ...meta,
+      ceremonyTitle: fallbackDay?.ceremonyTitle,
+      ceremonyVenue: fallbackDay?.ceremonyVenue,
       slots,
     };
   });

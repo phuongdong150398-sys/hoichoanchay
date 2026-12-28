@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
     days: 3,
     booths: 30,
     buffetLabel: "Hơn 40 món",
-    activities: 7,
+    activities: 6,
   },
   venue: {
     name: "Bảo tàng Quảng Trị",

@@ -142,10 +142,10 @@ export function PromoOfferSection() {
 
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-border-gold bg-cream p-3">
-              <div className="relative aspect-[684/1024] max-h-[430px] w-full">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-forest-dark">
                 <Image
-                  src="/images/official/official-buffet-ticket-pricing.webp"
-                  alt="Poster thông báo giá vé & chương trình ưu đãi Đại tiệc Buffet Thuần chay Vegan Food Fair 2027"
+                  src="/images/official/promo-mua-5-tang-1.webp"
+                  alt="Poster Ưu đãi đặc biệt Mua 5 tặng 1 — Đại tiệc Buffet Thuần chay hơn 40 món Vegan Food Fair 2027"
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 40vw"

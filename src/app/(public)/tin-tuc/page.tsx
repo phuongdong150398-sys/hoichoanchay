@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { OFFICIAL_NEWS_ARTICLES } from "@/data/news";
 import { NewsDirectoryClient } from "@/components/news/NewsDirectoryClient";
+import { PressCoverageSection } from "@/components/sections/PressCoverageSection";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -27,6 +28,12 @@ export default function TinTucPage() {
           <NewsDirectoryClient articles={OFFICIAL_NEWS_ARTICLES} />
         </div>
       </section>
+
+      <PressCoverageSection
+        compactHeader
+        eyebrow="Cơ quan báo chí chính thức"
+        title="Báo chí & Truyền thông"
+      />
     </>
   );
 }

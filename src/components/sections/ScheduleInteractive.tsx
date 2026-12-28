@@ -3,7 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CalendarPlus, Clock, LayoutGrid, List, MapPin } from "lucide-react";
+import {
+  Calendar,
+  CalendarPlus,
+  Camera,
+  Clock,
+  Flame,
+  LayoutGrid,
+  List,
+  MapPin,
+  Mic,
+  Music,
+  Sparkles,
+  Store,
+  Users,
+} from "lucide-react";
 import { SCHEDULE_DAYS } from "@/data/event-content";
 import type { ScheduleDay, ScheduleSlot } from "@/types/event";
 import { Badge } from "@/components/ui/Badge";
@@ -36,6 +50,221 @@ function buildIcsFile(dateKey: string, slot: ScheduleSlot) {
   a.download = `vff2027-${slot.id}.ics`;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+function SlotIcon({
+  name,
+  className,
+}: {
+  name?: ScheduleSlot["iconName"];
+  className?: string;
+}) {
+  switch (name) {
+    case "users":
+      return <Users className={className} aria-hidden="true" />;
+    case "music":
+      return <Music className={className} aria-hidden="true" />;
+    case "mic":
+      return <Mic className={className} aria-hidden="true" />;
+    case "sparkles":
+      return <Sparkles className={className} aria-hidden="true" />;
+    case "flame":
+      return <Flame className={className} aria-hidden="true" />;
+    case "camera":
+      return <Camera className={className} aria-hidden="true" />;
+    case "store":
+      return <Store className={className} aria-hidden="true" />;
+    default:
+      return <Calendar className={className} aria-hidden="true" />;
+  }
+}
+
+function TimelineSlotRow({
+  dateKey,
+  slot,
+  compact = false,
+}: {
+  dateKey: string;
+  slot: ScheduleSlot;
+  compact?: boolean;
+}) {
+  const isGold = Boolean(slot.isHighlight);
+
+  return (
+    <div className="relative pl-7 sm:pl-9">
+      {/* Timeline Node Dot */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute top-5 left-0 flex h-4 w-4 items-center justify-center rounded-full border-2 shadow-xs sm:left-0.5",
+          isGold
+            ? "border-gold bg-gold ring-4 ring-gold/25"
+            : "border-gold bg-forest"
+        )}
+      />
+
+      <article
+        className={cn(
+          "rounded-2xl border p-4 transition-all sm:p-5",
+          isGold
+            ? "bg-brand-gradient border-2 border-gold text-ivory shadow-md"
+            : "border-border-green bg-white text-ink shadow-xs hover:border-sage/45 hover:shadow-sm"
+        )}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+          {/* Green Brand Time Pill */}
+          <span
+            className={cn(
+              "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold tracking-wide shadow-xs",
+              isGold
+                ? "bg-gold-gradient text-forest-dark"
+                : "bg-brand-gradient text-ivory"
+            )}
+          >
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{slot.time}</span>
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-2.5">
+              <span
+                className={cn(
+                  "mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl",
+                  isGold
+                    ? "border border-gold/50 bg-gold/20 text-gold-light"
+                    : "bg-surface-green text-forest"
+                )}
+              >
+                <SlotIcon name={slot.iconName} className="h-4 w-4" />
+              </span>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4
+                    className={cn(
+                      "font-serif font-bold leading-snug",
+                      compact ? "text-lg" : "text-xl",
+                      isGold ? "text-gold-light uppercase tracking-wide" : "text-heading"
+                    )}
+                  >
+                    {slot.title}
+                  </h4>
+                  {isGold && (
+                    <span className="rounded-full border border-gold/60 bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-light">
+                      Điểm nhấn Khai mạc
+                    </span>
+                  )}
+                </div>
+
+                {slot.description && (
+                  <p
+                    className={cn(
+                      "mt-1 text-xs leading-relaxed sm:text-sm",
+                      isGold ? "text-ivory/95 font-medium" : "text-muted"
+                    )}
+                  >
+                    {slot.description}
+                  </p>
+                )}
+
+                {slot.subItems && slot.subItems.length > 0 && (
+                  <ul className="mt-2 grid gap-1 text-xs text-ink/90 sm:grid-cols-2 sm:text-sm">
+                    {slot.subItems.map((sub) => (
+                      <li key={sub} className="flex items-start gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark"
+                        />
+                        <span>{sub}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {(slot.registrationHref || (slot.startTime && !compact)) && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {slot.registrationHref && (
+                      <Link
+                        href={slot.registrationHref}
+                        className={cn(
+                          "inline-flex items-center rounded-[10px] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors",
+                          isGold
+                            ? "bg-gold-gradient text-forest-dark hover:brightness-105"
+                            : "border border-border-green bg-cream text-heading hover:bg-surface-green"
+                        )}
+                      >
+                        {slot.registrationLabel ?? "Xem chi tiết"}
+                      </Link>
+                    )}
+                    {slot.startTime && !compact && (
+                      <button
+                        type="button"
+                        onClick={() => buildIcsFile(dateKey, slot)}
+                        className={cn(
+                          "inline-flex cursor-pointer items-center gap-1 rounded-[10px] border px-2.5 py-1.5 text-[11px] font-semibold transition-colors",
+                          isGold
+                            ? "border-gold/50 text-gold-light hover:bg-gold/15"
+                            : "border-forest/20 text-muted hover:border-forest hover:text-forest"
+                        )}
+                      >
+                        <CalendarPlus className="h-3.5 w-3.5" />
+                        Thêm vào lịch
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function OpeningCeremonyTimeline({
+  day,
+  compact = false,
+}: {
+  day: ScheduleDay;
+  compact?: boolean;
+}) {
+  return (
+    <div className="space-y-5">
+      {!compact && day.ceremonyTitle && (
+        <div className="bg-brand-gradient rounded-2xl border-2 border-gold/60 p-6 text-ivory shadow-sm sm:p-7">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+            <div>
+              <span className="inline-block rounded-full border border-gold/50 bg-gold/20 px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-light">
+                Chương trình chính thức • Ngày 01 – Gieo Mầm
+              </span>
+              <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-ivory sm:text-2xl">
+                {day.ceremonyTitle}
+              </h3>
+            </div>
+            <div className="space-y-1 text-xs text-gold-soft sm:text-sm md:text-right">
+              <p className="font-bold text-gold-light">
+                {day.dayNumberLabel}, {day.dateLabel}
+              </p>
+              {day.ceremonyVenue && <p>{day.ceremonyVenue}</p>}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Vertical Timeline */}
+      <div className="relative space-y-4 before:absolute before:top-6 before:bottom-6 before:left-[7px] before:w-0.5 before:bg-forest/25 sm:before:left-[9px]">
+        {day.slots.map((slot) => (
+          <TimelineSlotRow
+            key={slot.id}
+            dateKey={day.dateKey}
+            slot={slot}
+            compact={compact}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function SlotCard({
@@ -141,7 +370,7 @@ export function ScheduleInteractive({
           Lịch trình có thể được điều chỉnh theo thông báo của Ban Tổ chức.
         </p>
         <div className="hidden items-center gap-1.5 lg:flex">
-            <button
+          <button
             type="button"
             onClick={() => setViewMode("columns")}
             className={cn(
@@ -170,7 +399,7 @@ export function ScheduleInteractive({
         </div>
       </div>
 
-      {/* 3-Column Desktop Timeline */}
+      {/* 3-Column Desktop View */}
       {viewMode === "columns" ? (
         <div className="grid gap-6 lg:grid-cols-3">
           {days.map((day) => (
@@ -189,15 +418,21 @@ export function ScheduleInteractive({
                   {day.themeSubtitle}
                 </p>
               </div>
-              <div className="flex-1 space-y-4 p-4">
-                {day.slots.map((slot) => (
-                  <SlotCard
-                    key={slot.id}
-                    dateKey={day.dateKey}
-                    slot={slot}
-                    compact
-                  />
-                ))}
+              <div className="flex-1 p-4">
+                {day.ceremonyTitle ? (
+                  <OpeningCeremonyTimeline day={day} compact />
+                ) : (
+                  <div className="space-y-4">
+                    {day.slots.map((slot) => (
+                      <SlotCard
+                        key={slot.id}
+                        dateKey={day.dateKey}
+                        slot={slot}
+                        compact
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </section>
           ))}
@@ -249,14 +484,20 @@ export function ScheduleInteractive({
             })}
           </div>
 
-          <div role="tabpanel" className="mt-8 grid gap-5 md:grid-cols-2">
-            {activeDay.slots.map((slot) => (
-              <SlotCard
-                key={slot.id}
-                dateKey={activeDay.dateKey}
-                slot={slot}
-              />
-            ))}
+          <div role="tabpanel" className="mt-8">
+            {activeDay.ceremonyTitle ? (
+              <OpeningCeremonyTimeline day={activeDay} />
+            ) : (
+              <div className="grid gap-5 md:grid-cols-2">
+                {activeDay.slots.map((slot) => (
+                  <SlotCard
+                    key={slot.id}
+                    dateKey={activeDay.dateKey}
+                    slot={slot}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

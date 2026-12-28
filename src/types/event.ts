@@ -24,6 +24,9 @@ export interface ScheduleSlot {
   time: string;
   title: string;
   description: string;
+  subItems?: string[];
+  iconName?: "users" | "music" | "mic" | "sparkles" | "flame" | "camera" | "store" | "calendar";
+  isHighlight?: boolean;
   location: string;
   category: string;
   isTentative: boolean;
@@ -40,6 +43,8 @@ export interface ScheduleDay {
   themeName: string;
   themeTitle: string;
   themeSubtitle: string;
+  ceremonyTitle?: string;
+  ceremonyVenue?: string;
   slots: ScheduleSlot[];
 }
 

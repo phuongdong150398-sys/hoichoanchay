@@ -4,6 +4,9 @@ import { FEATURED_ACTIVITIES, SCHEDULE_DAYS } from "@/data/event-content";
 import { ACTIVITY_PROFILES } from "@/data/activity-profiles";
 import { OFFICIAL_NEWS_ARTICLES } from "@/data/news";
 import { BUFFET_PROMO_CONFIG, isPromoActive } from "@/data/promotion";
+import { MASCOT_OFFICIAL } from "@/data/branding";
+import { PRESS_ARTICLES } from "@/data/press";
+import { AVATAR_CAMPAIGN } from "@/data/avatar-campaign";
 import {
   BUFFET_MENU_CATEGORIES,
   OFFICIAL_BUFFET_INFO,
@@ -48,17 +51,38 @@ describe("V3 Vegan Food Fair 2027 Integrity", () => {
     expect(day3Buffet?.startTime).toBe("16:00");
     expect(day3Buffet?.endTime).toBe("20:00");
     expect(day3Buffet?.isTentative).toBe(false);
+
+    const openingDay = SCHEDULE_DAYS[0];
+    expect(openingDay?.slots).toHaveLength(7);
+    expect(openingDay?.slots.map((s) => s.startTime)).toEqual([
+      "17:30",
+      "18:00",
+      "18:15",
+      "18:35",
+      "18:45",
+      "18:55",
+      "19:00",
+    ]);
+    const ritualSlot = openingDay?.slots.find((s) => s.startTime === "18:45");
+    expect(ritualSlot?.title).toBe("Nghi thức Thắp sáng thịnh vượng");
+    expect(ritualSlot?.isHighlight).toBe(true);
   });
 
-  it("includes 7 official activity groups (with confirmed Bánh Lọc map) and 6 activity profile pages", () => {
-    expect(FEATURED_ACTIVITIES).toHaveLength(7);
-    expect(
-      FEATURED_ACTIVITIES.some(
-        (a) => a.slug === "ky-luc-ban-do-viet-nam-bang-banh-loc-chay"
-      )
-    ).toBe(true);
+  it("preserves 6 official activity groups, official mascot story, press link and pending avatar URL rule", () => {
+    expect(FEATURED_ACTIVITIES).toHaveLength(6);
     expect(ACTIVITY_PROFILES).toHaveLength(6);
     expect(OFFICIAL_NEWS_ARTICLES).toHaveLength(10);
+
+    expect(MASCOT_OFFICIAL.title).toBe("LỘC LỌC – MẦM XANH CỦA HÒA BÌNH");
+    expect(PRESS_ARTICLES[0]?.url).toBe(
+      "https://baoquangtri.vn/xa-hoi/202612/ra-mat-hoi-cho-am-thuc-thuan-chay-vegan-food-fair-2027-9ea1973/"
+    );
+    expect(AVATAR_CAMPAIGN.khunghinhUrl).toBe(
+      "https://khunghinh.net/p/hoichoamthucthuanchay"
+    );
+    expect(AVATAR_CAMPAIGN.frameImageSrc).toBe(
+      "/images/branding/avatar-frame-khunghinh.png"
+    );
   });
 
   it("enforces Mua 5 Tang 1 promo expiry after 30/12/2026 23:59:59+07:00", () => {
